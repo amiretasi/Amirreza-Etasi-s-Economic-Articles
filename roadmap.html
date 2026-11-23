@@ -408,8 +408,9 @@
         };
 
         const booksData = [
+            { id: 287, title: 'دوزخ', author: 'ژان پل سارتر', translator: 'حمید سمندریان', originalPubDate: '۱۹۴۴', readYear: '1405/09/02', genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 286, title: 'داستان دو شهر', author: 'چارلز دیکنز', translator: 'ابراهیم یونسی', originalPubDate: '۱۸۵۹', readYear: '1405/09/07', genre: 'رمان', nationality: 'انگلیس' },
-            { id: 285, title: 'موسی و یکتاپرستی', author: 'زیگموند فروید', translator: 'صالح نجفی', originalPubDate: '۱۹۳۹', readYear: '1405/09/04', genre: 'روان‌شناسی', nationality: 'اتریش' },
+            { id: 285, title: 'موسی و یکتاپرستی', author: 'زیگموند فروید', translator: 'صالح نجفی', originalPubDate: '۱۹۳۹', readYear: '1405/09/02', genre: 'روان‌شناسی', nationality: 'اتریش' },
             { id: 284, title: 'گروه محکومین', author: 'فرانتس کافکا', translator: 'صادق هدایت', originalPubDate: '۱۹۱۹', readYear: '1405/09/01', genre: 'داستان کوتاه', nationality: 'اتریش' },
             { id: 283, title: 'زوربای یونانی', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', originalPubDate: '۱۹۴۶', readYear: '1405/09/01', genre: 'رمان', nationality: 'یونان' },
             { id: 282, title: 'سه رساله در مورد مسائل جنسی', author: 'زیگموند فروید', translator: 'هاشم رضی', originalPubDate: '۱۹۰۵', readYear: '1405/08/29', genre: 'روان‌شناسی', nationality: 'اتریش' },
@@ -424,7 +425,7 @@
             { id: 273, title: 'تنگسیر', author: 'صادق چوبک', translator: 'تألیفی', originalPubDate: '۱۳۴۲', readYear: '1405/08/14', genre: 'رمان', nationality: 'ایران' },
             { id: 272, title: 'سر و ته یک کرباس', author: 'محمدعلی جمال‌زاده', translator: 'تألیفی', originalPubDate: '۱۳۳۴', readYear: '1405/08/14', genre: 'رمان', nationality: 'ایران' },
             { id: 271, title: 'دمیان', author: 'هرمان هسه', translator: 'خسرو رضایی', originalPubDate: '۱۹۱۹', readYear: '1405/08/12', genre: 'رمان', nationality: 'آلمان' },
-            { id: 270, title: 'اتاق شماره ۶', author: 'آنتون چخوف', translator: 'سروژ استپانیان', originalPubDate: '۱۸۹۲', readYear: '1405/08/10', genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 270, title: 'بخش شماره ۶', author: 'آنتون چخوف', translator: 'سروژ استپانیان', originalPubDate: '۱۸۹۲', readYear: '1405/08/10', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 269, title: 'مرگ در ونیز', author: 'توماس مان', translator: 'حسن نکوروح', originalPubDate: '۱۹۱۲', readYear: '1405/08/09', genre: 'رمان', nationality: 'آلمان' },
             { id: 268, title: 'بلندی‌های بادگیر', author: 'امیلی برونته', translator: 'علی‌اصغر بهرام‌بیگی', originalPubDate: '۱۸۴۷', readYear: '1405/08/08', genre: 'رمان', nationality: 'انگلیس' },
             { id: 267, title: 'آرزوهای بزرگ', author: 'چارلز دیکنز', translator: 'ابراهیم یونسی', originalPubDate: '۱۸۶۱', readYear: '1405/08/07', genre: 'رمان', nationality: 'انگلیس' },
@@ -443,20 +444,20 @@
             { id: 254, title: 'رستاخیز', author: 'لئو تولستوی', translator: 'پرویز شهدی', originalPubDate: '۱۸۹۹', readYear: '1405/07/10', genre: 'رمان', nationality: 'روسیه' },          
             { id: 253, title: 'گروه محکومین', author: 'فرانتس کافکا', translator: 'صادق هدایت', originalPubDate: '۱۹۱۹', readYear: '1405/07/05', genre: 'داستان کوتاه', nationality: 'اتریش' },
             { id: 252, title: 'سیدارتا', author: 'هرمان هسه', translator: 'پرویز داریوش', originalPubDate: '۱۹۲۲', readYear: '1405/07/04', genre: 'رمان', nationality: 'آلمان' },
-            { id: 251, title: 'موش‌ها و آدم‌ها', author: 'جان اشتاین بک', translator: 'سروش حبیبی', originalPubDate: '۱۹۳۷', readYear: '1405/07/04', genre: 'رمان', nationality: 'آمریکا' },
-            { id: 250, title: 'شرق بهشت', author: 'جان اشتاین بک', translator: 'پرویز شهدی', originalPubDate: '۱۹۵۲', readYear: '1405/07/03', genre: 'رمان', nationality: 'آمریکا' },          
-            { id: 249, title: 'خوشه‌های خشم', author: 'جان اشتاین بک', translator: 'عبدالحسین شریفیان', originalPubDate: '۱۹۳۹', readYear: '1405/06/29', genre: 'رمان', nationality: 'آمریکا' },
-            { id: 248, title: '۱۹۸۴', author: 'جورج اورول', translator: 'صالح حسینی', originalPubDate: '۱۹۸۹', readYear: '1405/06/25', genre: 'رمان', nationality: 'انگلیس' },
-            { id: 247, title: 'چمدان', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۹۳۴', readYear: '1405/06/22', genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 246, title: '53 نفر', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۹۵۱', readYear: '1405/06/22', genre: 'رمان', nationality: 'ایران' },
-            { id: 245, title: 'میرزا', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۹۶۸', readYear: '1405/06/21', genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 244, title: 'ورق پاره‌های زندان', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۹۷۸', readYear: '1405/06/20', genre: 'رمان', nationality: 'ایران' },
-            { id: 243, title: 'سالاری‌ها', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۹۷۸', readYear: '1405/06/19', genre: 'رمان', nationality: 'ایران' },
-            { id: 242, title: 'گور به گور', author: 'ویلیام فاکنر', translator: 'نجف دریابندری', originalPubDate: '۱۹۳۶', readYear: '1405/06/18', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 251, title: 'موش‌ها و آدم‌ها', author: 'جان اشتاین‌بک', translator: 'سروش حبیبی', originalPubDate: '۱۹۳۷', readYear: '1405/07/04', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 250, title: 'شرق بهشت', author: 'جان اشتاین‌بک', translator: 'پرویز شهدی', originalPubDate: '۱۹۵۲', readYear: '1405/07/03', genre: 'رمان', nationality: 'آمریکا' },          
+            { id: 249, title: 'خوشه‌های خشم', author: 'جان اشتاین‌بک', translator: 'عبدالحسین شریفیان', originalPubDate: '۱۹۳۹', readYear: '1405/06/29', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 248, title: '۱۹۸۴', author: 'جورج اورول', translator: 'صالح حسینی', originalPubDate: '۱۹۴۹', readYear: '1405/06/25', genre: 'رمان', nationality: 'انگلیس' },
+            { id: 247, title: 'چمدان', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۱۳', readYear: '1405/06/22', genre: 'داستان کوتاه', nationality: 'ایران' },
+            { id: 246, title: '53 نفر', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۲۱', readYear: '1405/06/22', genre: 'رمان', nationality: 'ایران' },
+            { id: 245, title: 'میرزا', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۴۷', readYear: '1405/06/21', genre: 'داستان کوتاه', nationality: 'ایران' },
+            { id: 244, title: 'ورق پاره‌های زندان', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۲۰', readYear: '1405/06/20', genre: 'داستان کوتاه', nationality: 'ایران' },
+            { id: 243, title: 'سالاری‌ها', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۵۷', readYear: '1405/06/19', genre: 'رمان', nationality: 'ایران' },
+            { id: 242, title: 'گور به گور', author: 'ویلیام فاکنر', translator: 'نجف دریابندری', originalPubDate: '۱۹۳۰', readYear: '1405/06/18', genre: 'رمان', nationality: 'آمریکا' },
             { id: 241, title: 'گتسبی بزرگ', author: 'اف اسکات فیتزجرالد', translator: 'مهدی افشار', originalPubDate: '۱۹۲۵', readYear: '1405/06/16', genre: 'رمان', nationality: 'آمریکا' },
-            { id: 240, title: 'کلمات', author: 'ژان پل سارتر', translator: 'امیر جلال الدین اعلم', originalPubDate: '۱۹۶۳', readYear: '1405/06/14', genre: 'زندگی‌نامه', nationality: 'فرانسه' },
+            { id: 240, title: 'کلمات', author: 'ژان پل سارتر', translator: 'امیرجلال‌الدین اعلم', originalPubDate: '۱۹۶۳', readYear: '1405/06/14', genre: 'زندگی‌نامه', nationality: 'فرانسه' },
             { id: 239, title: 'کالیگولا', author: 'آلبر کامو', translator: 'پرویز شهدی', originalPubDate: '۱۹۴۴', readYear: '1405/06/12', genre: 'نمایشنامه', nationality: 'فرانسه' },
-            { id: 238, title: 'ناطور دشت', author: 'جی دی سلینجر', translator: 'محمد نجفی', originalPubDate: '۱۹۴۵', readYear: '1405/06/12', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 238, title: 'ناطور دشت', author: 'جی دی سلینجر', translator: 'محمد نجفی', originalPubDate: '۱۹۵۱', readYear: '1405/06/12', genre: 'رمان', nationality: 'آمریکا' },
             { id: 237, title: 'مرگ فروشنده', author: 'آرتور میلر', translator: 'عطاءالله نوریان', originalPubDate: '۱۹۴۹', readYear: '1405/06/10', genre: 'نمایشنامه', nationality: 'آمریکا' },
             { id: 236, title: 'حاجی مراد', author: 'لئو تولستوی', translator: 'سروش حبیبی', originalPubDate: '۱۹۱۲', readYear: '1405/06/09', genre: 'رمان', nationality: 'روسیه' },
             { id: 235, title: 'یادداشت‌های زمستانی، برداشت‌های تابستانی', author: 'فئودور داستایوفسکی', translator: 'سروش حبیبی', originalPubDate: '۱۸۶۳', readYear: '1405/06/08', genre: 'فلسفه', nationality: 'روسیه' },
@@ -563,23 +564,23 @@
             { id: 134, title: 'زوال کلنل', author: 'محمود دولت‌آبادی', translator: 'تألیفی', originalPubDate: '1387', readYear: '1404/08/24', genre: 'رمان', nationality: 'ایران' },
             { id: 133, title: 'گدا (عزاداران بیل)', author: 'غلامحسین ساعدی', translator: 'تألیفی', originalPubDate: '1343', readYear: '1404/08/22', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 132, title: 'گدا (عزاداران بیل)', author: 'غلامحسین ساعدی', translator: 'تألیفی', originalPubDate: '1343', readYear: '1404/08/22', genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 131, title: 'چنین گفت زرتشت', author: 'فردریش نیچه', translator: 'داریوش آشوری', originalPubDate: '۱۲۶۲', readYear: '1383', genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 130, title: 'بیچاره اسفندیار', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1369', readYear: '1404/08/21', genre: 'جامعه شناسی', nationality: 'ایران' },
+            { id: 131, title: 'چنین گفت زرتشت', author: 'فریدریش نیچه', translator: 'داریوش آشوری', originalPubDate: '۱۲۶۲', readYear: '1383', genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 130, title: 'بیچاره اسفندیار', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1369', readYear: '1404/08/21', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 129, title: 'داش آکل', author: 'صادق هدایت', translator: 'تألیفی', originalPubDate: '1311', readYear: '1404/08/21', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 128, title: 'انتر تریاکی', author: 'احمد محمود', translator: 'تألیفی', originalPubDate: '1350', readYear: '1404/08/21', genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 127, title: 'ضحاک ماردوش', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1354', readYear: '1404/08/18', genre: 'جامعه شناسی', nationality: 'ایران' },
-            { id: 126, title: 'در آستین مرقع', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1360', readYear: '1404/08/15', genre: 'جامعه شناسی', nationality: 'ایران' },
+            { id: 127, title: 'ضحاک ماردوش', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1354', readYear: '1404/08/18', genre: 'جامعه‌شناسی', nationality: 'ایران' },
+            { id: 126, title: 'در آستین مرقع', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1360', readYear: '1404/08/15', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 125, title: 'کباب غاز', author: 'محمدعلی جمال‌زاده', translator: 'تألیفی', originalPubDate: '۱۳۰۰', readYear: '1375', genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 124, title: 'خشم فرشتگان', author: 'سیدنی شلدون', translator: 'هادی عادل پور', originalPubDate: '۱۳۶۱', readYear: '1375', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 124, title: 'خشم فرشتگان', author: 'سیدنی شلدون', translator: 'هادی عادل پور', originalPubDate: '۱۹۸۰', readYear: '1375', genre: 'رمان', nationality: 'آمریکا' },
             { id: 123, title: 'دوبیتی‌های باباطاهر', author: 'باباطاهر', translator: 'تألیفی', originalPubDate: 'قرن ۵', readYear: '1376', genre: 'شعر', nationality: 'ایران' },
-            { id: 122, title: 'گاو (عزاداران بیل)', author: 'غلامحسین ساعدی', translator: 'تألیفی', originalPubDate: '۱۳۴۳', readYear: '1377', genre: 'رمان', nationality: 'ایران' },
+            { id: 122, title: 'گاو (عزاداران بیل)', author: 'غلامحسین ساعدی', translator: 'تألیفی', originalPubDate: '۱۳۴۳', readYear: '1377', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 121, title: 'تاریخ ادیان', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1378', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 120, title: 'روی ماه خداوند را ببوس', author: 'مصطفی مستور', translator: 'تألیفی', originalPubDate: '۱۳۷۹', readYear: '1379', genre: 'رمان', nationality: 'ایران' },
             { id: 119, title: 'شهادت', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1379', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 118, title: 'چه باید کرد؟', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1379', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 117, title: 'دیوان اشعار وحشی بافقی', author: 'وحشی بافقی', translator: 'تألیفی', originalPubDate: 'قرن ۱۰', readYear: '1380', genre: 'شعر', nationality: 'ایران' },
             { id: 116, title: 'مائده‌های زمینی', author: 'آندره ژید', translator: 'جلال آل احمد', originalPubDate: '۱۲۷۶', readYear: '1380', genre: 'رمان', nationality: 'فرانسه' },
-            { id: 115, title: 'کمدی الهی', author: 'دانته آلیگیری', translator: 'شجاع‌الدین شفا', originalPubDate: '۱۰۰۱', readYear: '1380', genre: 'فلسفه', nationality: 'ایتالیا' },
+            { id: 115, title: 'کمدی الهی', author: 'دانته آلیگیری', translator: 'شجاع‌الدین شفا', originalPubDate: 'قرن ۱۴', readYear: '1380', genre: 'فلسفه', nationality: 'ایتالیا' },
             { id: 114, title: 'شازده کوچولو', author: 'آنتوان دو سنت اگزوپری', translator: 'احمد شاملو', originalPubDate: '۱۳۲۲', readYear: '1380', genre: 'رمان', nationality: 'فرانسه' },
             { id: 113, title: 'قلعه حیوانات', author: 'جورج اورول', translator: 'امیر امیرشاهی', originalPubDate: '۱۳۲۴', readYear: '1380', genre: 'رمان', nationality: 'انگلیس' },
             { id: 112, title: 'خمسه (لیلی و مجنون)', author: 'نظامی گنجوی', translator: 'تصحیح وحید دستگردی', originalPubDate: 'قرن ۶', readYear: '1380', genre: 'شعر', nationality: 'ایران' },
@@ -605,7 +606,7 @@
             { id: 92, title: 'بتهوون', author: 'رومن رولان', translator: 'محمد مجلسی', originalPubDate: '۱۲۸۲', readYear: '1382', genre: 'زندگی‌نامه', nationality: 'فرانسه' },
             { id: 91, title: 'چند برگ از یلدا', author: 'هوشنگ ابتهاج (سایه)', translator: 'تألیفی', originalPubDate: '۱۳۴۴', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
             { id: 90, title: 'زمستان', author: 'مهدی اخوان ثالث', translator: 'تألیفی', originalPubDate: '۱۳۳۵', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
-            { id: 89, title: 'هملت', author: 'ویلیام شکسپیر', translator: 'مسعود فرزاد', originalPubDate: '۱۲۸۰', readYear: '1382', genre: 'نمایشنامه', nationality: 'انگلیس' },
+            { id: 89, title: 'هملت', author: 'ویلیام شکسپیر', translator: 'مسعود فرزاد', originalPubDate: '۱۶۰۰', readYear: '1382', genre: 'نمایشنامه', nationality: 'انگلیس' },
             { id: 88, title: 'مقدمه بر المشاعر', author: 'هانری کربن', translator: 'تألیفی', originalPubDate: '۱۳۴۳', readYear: '1382', genre: 'فلسفه', nationality: 'فرانسه' },
             { id: 87, title: 'بوستان', author: 'سعدی', translator: 'تصحیح فروغی', originalPubDate: '۶۳۶', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
             { id: 86, title: 'گلستان', author: 'سعدی', translator: 'تصحیح فروغی', originalPubDate: '۶۳۷', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
@@ -613,7 +614,7 @@
             { id: 84, title: 'کلیات شمس', author: 'مولانا', translator: 'تصحیح فروزانفر', originalPubDate: 'قرن ۷', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
             { id: 83, title: 'فیه ما فیه', author: 'مولانا', translator: 'تصحیح فروزانفر', originalPubDate: 'قرن ۷', readYear: '1382', genre: 'عرفان', nationality: 'ایران' },
             { id: 82, title: 'دیوان حافظ', author: 'حافظ شیرازی', translator: 'تصحیح قزوینی', originalPubDate: 'قرن ۸', readYear: '1382', genre: 'شعر', nationality: 'ایران' },
-            { id: 81, title: 'زندگینامه برتراند راسل', author: 'برتراند راسل', translator: 'نجف دریابندری', originalPubDate: '۱۳۴۶', readYear: '1382', genre: 'فلسفه', nationality: 'انگلیس' },
+            { id: 81, title: 'زندگینامه برتراند راسل', author: 'برتراند راسل', translator: 'نجف دریابندری', originalPubDate: '۱۳۴۶', readYear: '1382', genre: 'زندگی‌نامه', nationality: 'انگلیس' },
             { id: 80, title: 'آپولوژی', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۹۹ ق.م', readYear: '1382', genre: 'فلسفه', nationality: 'یونان' },
             { id: 79, title: 'زن در چشم و دل محمد', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1382', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 78, title: 'قمار عاشقانه', author: 'عبدالکریم سروش', translator: 'تألیفی', originalPubDate: '۱۳۷۵', readYear: '1383', genre: 'فلسفه دینی', nationality: 'ایران' },
@@ -638,10 +639,10 @@
             { id: 59, title: 'اخبار حلاج', author: 'لوئی ماسینیون', translator: 'حمید حمید', originalPubDate: '۱۳۰۱', readYear: '1384', genre: 'عرفان', nationality: 'فرانسه' },
             { id: 58, title: 'اسفار اربعه', author: 'ملاصدرا', translator: 'محمد خواجوی', originalPubDate: 'قرن ۱۱', readYear: '1384', genre: 'فلسفه', nationality: 'ایران' },
             { id: 57, title: 'در دفاع از روشنفکران', author: 'ژان پل سارتر', translator: 'رضا سیدحسینی', originalPubDate: '۱۳۴۴', readYear: '1384', genre: 'فلسفه', nationality: 'فرانسه' },
-            { id: 56, title: 'مگس‌ها', author: 'ژان پل سارتر', translator: 'صادق هدایت', originalPubDate: '۱۳۲۲', readYear: '1384', genre: 'فلسفه', nationality: 'فرانسه' },
-            { id: 55, title: 'شیطان و خدا', author: 'ژان پل سارتر', translator: 'امیرجلال‌الدین اعلم', originalPubDate: '۱۳۳۰', readYear: '1384', genre: 'فلسفه', nationality: 'فرانسه' },
+            { id: 56, title: 'مگس‌ها', author: 'ژان پل سارتر', translator: 'صادق هدایت', originalPubDate: '۱۳۲۲', readYear: '1384', genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 55, title: 'شیطان و خدا', author: 'ژان پل سارتر', translator: 'امیرجلال‌الدین اعلم', originalPubDate: '۱۳۳۰', readYear: '1384', genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 54, title: 'خارمیدس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1384', genre: 'فلسفه', nationality: 'یونان' },
-            { id: 53, title: 'گرگیاس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۸۰ ق.m', readYear: '1384', genre: 'فلسفه', nationality: 'یونان' },
+            { id: 53, title: 'گرگیاس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۸۰ ق.م', readYear: '1384', genre: 'فلسفه', nationality: 'یونان' },
             { id: 52, title: 'قرآن', author: 'محمد', translator: 'الهی قمشه‌ای', originalPubDate: 'قرن ۱', readYear: '1385', genre: 'فلسفه دینی', nationality: 'عربستان' },
             { id: 51, title: 'رباعیات خیام', author: 'عمر خیام', translator: 'تصحیح فروغی', originalPubDate: 'قرن ۵', readYear: '1385', genre: 'شعر', nationality: 'ایران' },
             { id: 50, title: 'آخرت و خدا، هدف بعثت انبیاء؟!', author: 'مهدی بازرگان', translator: 'تألیفی', originalPubDate: '۱۳۴۱', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
@@ -652,7 +653,7 @@
             { id: 45, title: 'شبگیر', author: 'هوشنگ ابتهاج (سایه)', translator: 'تألیفی', originalPubDate: '۱۳۳۲', readYear: '1385', genre: 'شعر', nationality: 'ایران' },
             { id: 44, title: 'تفسیر سوره نور', author: 'ملاصدرا', translator: 'محمد خواجوی', originalPubDate: 'قرن ۱۱', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 43, title: 'مقالات شمس', author: 'شمس تبریزی', translator: 'تصحیح موحد', originalPubDate: 'قرن ۷', readYear: '1385', genre: 'عرفان', nationality: 'ایران' },
-            { id: 42, title: 'دست‌های آلوده', author: 'ژان پل سارتر', translator: 'جلال آل احمد', originalPubDate: '۱۳۲۷', readYear: '1385', genre: 'فلسفه', nationality: 'فرانسه' },
+            { id: 42, title: 'دست‌های آلوده', author: 'ژان پل سارتر', translator: 'جلال آل احمد', originalPubDate: '۱۳۲۷', readYear: '1385', genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 41, title: 'ضیافت', author: 'افلاطون', translator: 'محمدعلی فروغی', originalPubDate: '۳۸۵ ق.م', readYear: '1385', genre: 'فلسفه', nationality: 'یونان' },
             { id: 40, title: 'نوروز', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 39, title: 'مذهب علیه مذهب', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
@@ -667,7 +668,7 @@
             { id: 30, title: 'تئوری موسیقی', author: 'پرویز منصوری', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1386', genre: 'موسیقی', nationality: 'ایران' },
             { id: 29, title: 'تئوری موسیقی', author: 'علینقی وزیری', translator: 'تألیفی', originalPubDate: '۱۳۱۳', readYear: '1386', genre: 'موسیقی', nationality: 'ایران' },
             { id: 28, title: 'تئوری موسیقی', author: 'مصطفی کمال پورتراب', translator: 'تألیفی', originalPubDate: '۱۳۴۵', readYear: '1386', genre: 'موسیقی', nationality: 'ایران' },
-            { id: 27, title: 'دوبیتی‌ها (خیام)', author: 'عمر خیام', translator: 'تصحیح فروغی', originalPubDate: 'قرن ۵', readYear: '1387', genre: 'شعر', nationality: 'ایران' },
+            { id: 27, title: 'رباعیات خیام', author: 'عمر خیام', translator: 'تصحیح فروغی', originalPubDate: 'قرن ۵', readYear: '1387', genre: 'شعر', nationality: 'ایران' },
             { id: 26, title: 'کتاب سال شیدا ۱۰ و ۱۱', author: 'محمدرضا لطفی', translator: 'تألیفی', originalPubDate: 'دهه ۷۰', readYear: '1387', genre: 'موسیقی', nationality: 'ایران' },
             { id: 25, title: 'کتاب سال شیدا ۸ و ۹', author: 'محمدرضا لطفی', translator: 'تألیفی', originalPubDate: 'دهه ۷۰', readYear: '1387', genre: 'موسیقی', nationality: 'ایران' },
             { id: 24, title: 'من دانای کل هستم', author: 'مصطفی مستور', translator: 'تألیفی', originalPubDate: '۱۳۸۸', readYear: '1388', genre: 'رمان', nationality: 'ایران' },
@@ -678,22 +679,22 @@
             { id: 19, title: 'آپولوژی', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۹۹ ق.م', readYear: '1397', genre: 'فلسفه', nationality: 'یونان' },
             { id: 18, title: 'پروتاگراس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۸۰ ق.م', readYear: '1399', genre: 'فلسفه', nationality: 'یونان' },
             { id: 17, title: 'چرا مسیحی نیستم', author: 'برتراند راسل', translator: 'نجف دریابندری', originalPubDate: '۱۳۳۶', readYear: '1400', genre: 'فلسفه', nationality: 'انگلیس' },
-            { id: 16, title: 'برزخ', author: 'ژان پل سارتر', translator: 'حمید سمندریان', originalPubDate: '۱۳۲۳', readYear: '1402', genre: 'فلسفه', nationality: 'فرانسه' },
-            { id: 15, title: 'جامعه‌شناسی خودکامگی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۶۳', readYear: '1404/04/08', genre: 'جامعه شناسی', nationality: 'ایران' },
+            { id: 16, title: 'دوزخ', author: 'ژان پل سارتر', translator: 'حمید سمندریان', originalPubDate: '۱۹۴۴', readYear: '1402', genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 15, title: 'جامعه‌شناسی خودکامگی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۶۳', readYear: '1404/04/08', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 14, title: 'هیپیاس کوچک', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/06/20', genre: 'فلسفه', nationality: 'یونان' },
             { id: 13, title: 'هیپیاس بزرگ', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/06/20', genre: 'فلسفه', nationality: 'یونان' },
-            { id: 12, title: 'جامعه‌شناسی نخبه‌کشی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۷۷', readYear: '1404/07/26', genre: 'جامعه شناسی', nationality: 'ایران' },
-            { id: 11, title: 'جامعه‌شناسی خودکامگی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۶۳', readYear: '1404/08/07', genre: 'جامعه شناسی', nationality: 'ایران' },
+            { id: 12, title: 'جامعه‌شناسی نخبه‌کشی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۷۷', readYear: '1404/07/26', genre: 'جامعه‌شناسی', nationality: 'ایران' },
+            { id: 11, title: 'جامعه‌شناسی خودکامگی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۶۳', readYear: '1404/08/07', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 10, title: 'بیگانه', author: 'آلبر کامو', translator: 'جلال آل احمد', originalPubDate: '۱۳۲۱', readYear: '1404/08/08', genre: 'رمان', nationality: 'فرانسه' },
             { id: 9, title: 'دیوار', author: 'ژان پل سارتر', translator: 'صادق هدایت', originalPubDate: '۱۳۱۸', readYear: '1404/08/08', genre: 'رمان', nationality: 'فرانسه' },
             { id: 8, title: 'سقوط', author: 'آلبر کامو', translator: 'پرویز شهدی', originalPubDate: '۱۳۳۵', readYear: '1404/08/09', genre: 'رمان', nationality: 'فرانسه' },
             { id: 7, title: 'لوسیس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/08/10', genre: 'فلسفه', nationality: 'یونان' },
             { id: 6, title: 'پروتاگراس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: '۳۸۰ ق.م', readYear: '1404/08/10', genre: 'فلسفه', nationality: 'یونان' },
             { id: 5, title: 'لاخس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/08/11', genre: 'فلسفه', nationality: 'یونان' },
-            { id: 4, title: 'ضحاک ماردوش', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1354', readYear: '1404/08/12', genre: 'جامعه شناسی', nationality: 'ایران' },
-            { id: 3, title: 'سیمای دو زن', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1369', readYear: '1404/08/13', genre: 'جامعه شناسی', nationality: 'ایران' },
-            { id: 2, title: 'ای کوته آستینان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1370', readYear: '1404/08/14', genre: 'جامعه شناسی', nationality: 'ایران' },
-            { id: 1, title: 'شیخ صنعان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1357', readYear: '1404/08/16', genre: 'جامعه شناسی', nationality: 'ایران' }
+            { id: 4, title: 'ضحاک ماردوش', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1354', readYear: '1404/08/12', genre: 'جامعه‌شناسی', nationality: 'ایران' },
+            { id: 3, title: 'سیمای دو زن', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1369', readYear: '1404/08/13', genre: 'جامعه‌شناسی', nationality: 'ایران' },
+            { id: 2, title: 'ای کوته آستینان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1370', readYear: '1404/08/14', genre: 'جامعه‌شناسی', nationality: 'ایران' },
+            { id: 1, title: 'شیخ صنعان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1357', readYear: '1404/08/16', genre: 'جامعه‌شناسی', nationality: 'ایران' }
         ];
 
         // داده‌های کتاب‌های برنامه (شاهکارهای جهانی)
@@ -737,11 +738,9 @@
             { id: 37, title: 'قصه‌های سواستوپل', author: 'لئو تولستوی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 184, genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 38, title: 'قرارداد اجتماعی', author: 'ژان ژاک روسو', translator: 'مرتضی کلانتریان', publisher: 'نشر آگه', pages: 248, genre: 'فلسفه سیاسی', nationality: 'سوئیس' },
             { id: 39, title: 'دماغ', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 88, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 40, title: 'درِ بسته', author: 'ژان پل سارتر', translator: 'حمید سمندریان', publisher: 'نشر قطره', pages: 104, genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 41, title: 'روزگار سپری‌شده مردم سالخورده', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 1200, genre: 'رمان', nationality: 'ایران' },
             { id: 42, title: 'زایش تراژدی', author: 'فریدریش نیچه', translator: 'سیدرضا ولی‌یاری', publisher: 'نشر مرکز', pages: 264, genre: 'فلسفه', nationality: 'آلمان' },
             { id: 43, title: 'آدم اول', author: 'آلبر کامو', translator: 'منوچهر بدیعی', publisher: 'انتشارات نیلوفر', pages: 360, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 44, title: 'جن‌زدگان (شیاطین)', author: 'فئودور داستایوفسکی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 900, genre: 'رمان', nationality: 'روسیه' },
             { id: 45, title: 'هنر چیست؟', author: 'لئو تولستوی', translator: 'کاوه دهگان', publisher: 'امیرکبیر', pages: 312, genre: 'فلسفه', nationality: 'روسیه' },
             { id: 46, title: 'نامه به پدر', author: 'فرانتس کافکا', translator: 'فرامرز بهزاد', publisher: 'انتشارات خوارزمی', pages: 128, genre: 'زندگی‌نامه', nationality: 'اتریش' },
             { id: 47, title: 'بوریس گودونوف', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', publisher: 'نشر هرمس', pages: 216, genre: 'نمایشنامه', nationality: 'روسیه' },
@@ -797,7 +796,6 @@
             { id: 99, title: 'راسته کنروسازی', author: 'جان اشتاین‌بک', translator: 'سیروس طاهباز', publisher: 'ماهی', pages: 210, genre: 'رمان', nationality: 'آمریکا' },
             { id: 100, title: 'تورتیلا فلت', author: 'جان اشتاین‌بک', translator: 'صفدر تقی‌زاده', publisher: 'علمی فرهنگی', pages: 280, genre: 'رمان', nationality: 'آمریکا' },
             { id: 102, title: 'دزیره', author: 'آن ماری سلینکو', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 710, genre: 'رمان', nationality: 'اتریش' },
-            { id: 104, title: 'دختر کشیش', author: 'جورج اورول', translator: 'غلامحسین سالمی', publisher: 'نشر مجید', pages: 380, genre: 'رمان', nationality: 'انگلیس' },
             { id: 105, title: 'آس و پاس در پاریس و لندن', author: 'جورج اورول', translator: 'بهمن دارالشفایی', publisher: 'ماهی', pages: 250, genre: 'رمان', nationality: 'انگلیس' },
             { id: 106, title: 'روزهای برمه', author: 'جورج اورول', translator: 'زهرا کریمی', publisher: 'نشر مجید', pages: 340, genre: 'رمان', nationality: 'انگلیس' },
             { id: 107, title: 'هوای تازه', author: 'جورج اورول', translator: 'الهه هاشمی', publisher: 'مجید', pages: 320, genre: 'رمان', nationality: 'انگلیس' },
@@ -1015,7 +1013,7 @@
                 178, 179, 181, 185, 188, 198, 199, 204, 205, 208, 215, 216, 217, 218, 219, 220, 224, 225, 
                 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 242, 243, 244, 246, 247, 
                 249, 250, 251, 252, 253, 254, 255, 256, 259, 260, 261, 262, 263, 265, 267, 268, 269, 271, 
-                272, 273, 274, 275, 276, 277, 278, 279, 280, 282
+                272, 273, 274, 275, 276, 277, 278, 279, 280, 282, 284, 285
             ]);
             
             const userRatings = {
@@ -1033,22 +1031,56 @@
                 221: 4, 222: 5, 223: 5, 224: 5, 225: 4, 226: 4, 227: 4, 228: 5, 229: 4, 230: 3, 231: 3, 232: 3, 233: 3, 234: 3, 235: 3, 236: 3, 237: 5, 238: 4, 239: 5, 240: 4,
                 241: 3, 242: 4, 243: 5, 244: 4, 245: 4, 246: 4, 247: 4, 248: 5, 249: 4, 250: 5, 251: 5, 252: 3, 253: 4, 254: 4, 255: 3, 256: 5, 257: 5, 258: 5, 259: 3, 260: 4,
                 261: 4, 262: 2, 263: 5, 264: 5, 265: 4, 266: 5, 267: 1, 268: 3, 269: 5, 270: 5, 271: 3, 272: 3, 273: 3, 274: 4, 275: 5, 276: 3, 277: 1, 278: 3, 279: 5, 280: 3,
-                281: 5, 282: 3, 283: 5
+                281: 5, 282: 3, 283: 5, 284: 4, 285: 4, 287: 5
             };
 
             booksData.forEach(book => {
                 book.owned = !notOwnedIds.has(book.id);
                 book.rating = userRatings[book.id] || null;
             });
-            // -------------------------------------------------------------
+
+            // --- محاسبه خودکار شماره تکرار خوانش برای کتاب‌های یکسان (عنوان + نویسنده) ---
+            const PERSIAN_ORDINALS = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
+            const getBaseTitle = (title) => (title || '').replace(/\s*\(بار\s+[^)]+\)\s*/g, '').trim();
 
             const processedData = booksData.map(book => {
                 const dateInfo = parseReadDate(book.readYear);
-                return { ...book, ...dateInfo };
-            }).sort((a, b) => {
-                if (a.full.length !== b.full.length) return b.full.length - a.full.length; 
-                return b.full.localeCompare(a.full); 
+                return {
+                    ...book,
+                    ...dateInfo,
+                    baseTitle: getBaseTitle(book.title)
+                };
             });
+
+            // گروه‌بندی کتاب‌های هم‌عنوان و هم‌نویسنده و مرتب‌سازی صعودی بر اساس تاریخ خوانش
+            const bookGroups = {};
+            processedData.forEach(book => {
+                const key = `${book.baseTitle}__${(book.author || '').trim()}`;
+                if (!bookGroups[key]) bookGroups[key] = [];
+                bookGroups[key].push(book);
+            });
+
+            Object.values(bookGroups).forEach(group => {
+                group.sort((a, b) => {
+                    if (a.full !== b.full) return a.full.localeCompare(b.full);
+                    return (a.id || 0) - (b.id || 0);
+                });
+                group.forEach((book, idx) => {
+                    book.readNumber = idx + 1;
+                    book.totalReadsOfBook = group.length;
+                    book.readOrdinal = PERSIAN_ORDINALS[idx] || String(idx + 1);
+                    book.displayTitle = group.length > 1
+                        ? `${book.baseTitle} (بار ${book.readOrdinal})`
+                        : book.title;
+                });
+            });
+
+            processedData.sort((a, b) => {
+                if (a.full.length !== b.full.length) return b.full.length - a.full.length; 
+                if (b.full !== a.full) return b.full.localeCompare(a.full);
+                return (b.id || 0) - (a.id || 0);
+            });
+            // -------------------------------------------------------------
 
             populateKPIs(processedData);
             populateMustReadTable(mustReadBooksData);
@@ -1079,7 +1111,7 @@
         });
 
         function populateKPIs(data) {
-            const uniqueTitles = new Set(data.map(b => b.title));
+            const uniqueTitles = new Set(data.map(b => `${b.baseTitle}__${(b.author || '').trim()}`));
             document.getElementById('total-books').textContent = uniqueTitles.size;
 
             const authors = [...new Set(data.map(a => a.author))];
@@ -1117,7 +1149,7 @@
             if (!tableBody) return; 
             tableBody.innerHTML = ''; 
             data.forEach((book, index) => {
-                const rowNum = mustReadSortColumn === 'id' && mustReadSortOrder === 'asc' ? book.id : (index + 1);
+                const rowNum = index + 1;
                 const tableRow = `
                     <tr class="bg-white border-b border-indigo-50 hover:bg-indigo-50/50 transition-colors">
                         <td class="px-4 py-4 font-medium">${rowNum}</td>
@@ -1149,10 +1181,14 @@
                     ratingHtml = '<span class="text-amber-400 tracking-widest text-lg">' + '★'.repeat(book.rating) + '<span class="text-slate-200">' + '★'.repeat(5 - book.rating) + '</span></span>';
                 }
 
+                const titleHtml = book.totalReadsOfBook > 1
+                    ? `${book.baseTitle} <span class="inline-block text-xs font-medium bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full mr-1">بار ${book.readOrdinal}</span>`
+                    : book.displayTitle;
+
                 const tableRow = `
                     <tr class="bg-white border-b hover:bg-slate-50">
                         <td class="px-4 py-4 font-medium text-slate-900">${rowNum}</td>
-                        <td class="px-4 py-4 font-semibold text-slate-800">${book.title}</td>
+                        <td class="px-4 py-4 font-semibold text-slate-800">${titleHtml}</td>
                         <td class="px-4 py-4">${book.author}</td>
                         <td class="px-4 py-4">${book.translator || '---'}</td>
                         <td class="px-4 py-4">${book.originalPubDate}</td>
@@ -1216,12 +1252,19 @@
                     let monthName = (monthKey !== 'نامشخص') ? JALALI_MONTHS[parseInt(monthKey, 10) - 1] : '';
                     let yearMonthTitle = monthName ? `${monthName} ${year}` : `سال ${year}`;
                     yearMonthTitle += ` <span class="text-teal-600 text-sm md:text-base font-semibold">(${books.length} کتاب)</span>`;
-                    
-                    books.sort((a, b) => b.full.localeCompare(a.full));
+
+                    books.sort((a, b) => {
+                        if (b.full !== a.full) return b.full.localeCompare(a.full);
+                        return (b.id || 0) - (a.id || 0);
+                    });
                     
                     let monthBooksHTML = books.map(book => {
                         const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
-                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${book.title}</strong> - ${book.author}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
+                        const repeatBadge = book.totalReadsOfBook > 1
+                            ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">بار ${book.readOrdinal}</span>`
+                            : '';
+                        const titleText = book.totalReadsOfBook > 1 ? book.baseTitle : book.displayTitle;
+                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${titleText}</strong>${repeatBadge} - ${book.author}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
                     }).join('');
 
                     timelineHTML += `
@@ -1253,8 +1296,8 @@
             }, {});
 
             const sortedAuthors = Object.keys(groupedByAuthor).sort((a, b) => {
-                 const uniqueTitlesA = new Set(groupedByAuthor[a].map(b => b.title)).size;
-                 const uniqueTitlesB = new Set(groupedByAuthor[b].map(b => b.title)).size;
+                 const uniqueTitlesA = new Set(groupedByAuthor[a].map(b => b.baseTitle)).size;
+                 const uniqueTitlesB = new Set(groupedByAuthor[b].map(b => b.baseTitle)).size;
                  if (uniqueTitlesB !== uniqueTitlesA) {
                     return uniqueTitlesB - uniqueTitlesA;
                  }
@@ -1267,10 +1310,11 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    if (!acc[book.title]) {
-                        acc[book.title] = { book: book, readYears: [] };
+                    const key = book.baseTitle;
+                    if (!acc[key]) {
+                        acc[key] = { book: book, readYears: [] };
                     }
-                    acc[book.title].readYears.push(book.readYear);
+                    acc[key].readYears.push(book.readYear);
                     return acc;
                 }, {});
 
@@ -1299,11 +1343,15 @@
                     const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
                     const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
+                    const countBadge = group.readYears.length > 1
+                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
+                        : '';
+                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.title}</strong>${translatorText} - ${datesText}
+                                    <strong>${titleText}</strong>${countBadge}${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1341,8 +1389,8 @@
             }, {});
 
             const sortedTranslators = Object.keys(groupedByTranslator).sort((a, b) => {
-                 const uniqueTitlesA = new Set(groupedByTranslator[a].map(b => b.title)).size;
-                 const uniqueTitlesB = new Set(groupedByTranslator[b].map(b => b.title)).size;
+                 const uniqueTitlesA = new Set(groupedByTranslator[a].map(b => `${b.baseTitle}__${b.author}`)).size;
+                 const uniqueTitlesB = new Set(groupedByTranslator[b].map(b => `${b.baseTitle}__${b.author}`)).size;
                  if (uniqueTitlesB !== uniqueTitlesA) {
                     return uniqueTitlesB - uniqueTitlesA;
                  }
@@ -1355,10 +1403,11 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    if (!acc[book.title]) {
-                        acc[book.title] = { book: book, readYears: [] };
+                    const key = `${book.baseTitle}__${book.author}`;
+                    if (!acc[key]) {
+                        acc[key] = { book: book, readYears: [] };
                     }
-                    acc[book.title].readYears.push(book.readYear);
+                    acc[key].readYears.push(book.readYear);
                     return acc;
                 }, {});
 
@@ -1370,11 +1419,15 @@
                     const book = group.book;
                     const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
+                    const countBadge = group.readYears.length > 1
+                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
+                        : '';
+                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.title}</strong> (نویسنده: ${book.author}) - ${datesText}
+                                    <strong>${titleText}</strong>${countBadge} (نویسنده: ${book.author}) - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1421,10 +1474,11 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    if (!acc[book.title]) {
-                        acc[book.title] = { book: book, readYears: [] };
+                    const key = `${book.baseTitle}__${book.author}`;
+                    if (!acc[key]) {
+                        acc[key] = { book: book, readYears: [] };
                     }
-                    acc[book.title].readYears.push(book.readYear);
+                    acc[key].readYears.push(book.readYear);
                     return acc;
                 }, {});
 
@@ -1438,11 +1492,15 @@
                     const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
                     const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
+                    const countBadge = group.readYears.length > 1
+                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
+                        : '';
+                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.title}</strong> (نویسنده: ${book.author})${translatorText} - ${datesText}
+                                    <strong>${titleText}</strong>${countBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1491,10 +1549,11 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    if (!acc[book.title]) {
-                        acc[book.title] = { book: book, readYears: [] };
+                    const key = `${book.baseTitle}__${book.author}`;
+                    if (!acc[key]) {
+                        acc[key] = { book: book, readYears: [] };
                     }
-                    acc[book.title].readYears.push(book.readYear);
+                    acc[key].readYears.push(book.readYear);
                     return acc;
                 }, {});
 
@@ -1507,11 +1566,20 @@
                     const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
                     const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
+                    let repeatBadge = '';
+                    let titleText = book.displayTitle;
+                    if (group.readYears.length > 1) {
+                        titleText = book.baseTitle;
+                        repeatBadge = ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`;
+                    } else if (book.totalReadsOfBook > 1) {
+                        titleText = book.baseTitle;
+                        repeatBadge = ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">بار ${book.readOrdinal}</span>`;
+                    }
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.title}</strong> (نویسنده: ${book.author})${translatorText} - ${datesText}
+                                    <strong>${titleText}</strong>${repeatBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1559,16 +1627,17 @@
             sortedRatings.forEach((rating, index) => {
                 const books = groupedByRating[rating];
                 
-                // گروه‌بندی بر اساس عنوان برای جلوگیری از تکرار کتاب‌هایی که دو بار خوانده شده‌اند
+                // گروه‌بندی بر اساس عنوان پایه و نویسنده برای جلوگیری از تکرار کتاب‌هایی که چند بار خوانده شده‌اند
                 const booksByTitle = books.reduce((acc, book) => {
-                    if (!acc[book.title]) {
-                        acc[book.title] = { book: book };
+                    const key = `${book.baseTitle}__${book.author}`;
+                    if (!acc[key]) {
+                        acc[key] = { book: book };
                     }
                     return acc;
                 }, {});
 
                 const uniqueBooks = Object.values(booksByTitle).map(g => g.book);
-                uniqueBooks.sort((a, b) => a.title.localeCompare(b.title, 'fa'));
+                uniqueBooks.sort((a, b) => a.baseTitle.localeCompare(b.baseTitle, 'fa'));
 
                 const headerId = `shopping-header-${index}`;
                 const contentId = `shopping-content-${index}`;
@@ -1578,7 +1647,7 @@
                     return `<li class="text-indigo-800 py-2 border-b border-indigo-50 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-indigo-600 font-bold min-w-[20px]">${idx + 1}.</span>
                                 <div>
-                                    <strong>${book.title}</strong> (نویسنده: ${book.author})${translatorText}
+                                    <strong>${book.baseTitle}</strong> (نویسنده: ${book.author})${translatorText}
                                     <span class="text-xs text-slate-500 mr-2">ملیت: ${book.nationality || 'نامشخص'}</span>
                                 </div>
                             </li>`;
