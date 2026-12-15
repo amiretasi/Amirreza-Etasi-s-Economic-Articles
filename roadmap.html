@@ -99,16 +99,16 @@
             transition: max-height 0.5s ease-in-out;
         }
         .collapsible-content.open {
-            max-height: 10000px;
+            max-height: 25000px;
         }
         .accordion-toggle-icon {
-             transition: transform 0.3s ease-in-out;
+            transition: transform 0.3s ease-in-out;
         }
         .accordion-header.closed .accordion-toggle-icon {
-             transform: rotate(0deg); 
+            transform: rotate(0deg); 
         }
-         .accordion-header:not(.closed) .accordion-toggle-icon {
-             transform: rotate(135deg);
+        .accordion-header:not(.closed) .accordion-toggle-icon {
+            transform: rotate(135deg);
         }
         
         .accordion-header-rtl {
@@ -170,18 +170,19 @@
 </head>
 <body class="antialiased">
 
+    <!-- نوار ناوبری بالای صفحه -->
     <nav class="sticky top-0 bg-white/95 backdrop-blur-sm shadow-sm z-50 border-b border-slate-200">
         <div class="container mx-auto flex justify-between items-center p-4">
             <h1 class="text-xl font-bold text-slate-800">کتابخانه من</h1>
-            <ul class="flex space-x-6 space-x-reverse font-semibold hidden md:flex">
+            <ul class="flex space-x-5 space-x-reverse font-semibold hidden lg:flex text-sm">
                 <li><a href="#kpis" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">شاخص‌ها</a></li>
                 <li><a href="#must-read-section" class="text-slate-600 hover:text-indigo-600 transition-colors duration-200">آنچه باید بخوانم</a></li>
                 <li><a href="#full-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">لیست کامل</a></li>
                 <li><a href="#author-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">نویسندگان</a></li>
                 <li><a href="#translator-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">مترجمان</a></li>
                 <li><a href="#genre-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">ژانرها</a></li>
-                <li><a href="#rating-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">امتیازها</a></li>
-                <li><a href="#shopping-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">لیست خرید</a></li>
+                <li><a href="#rating-list-section" class="text-slate-600 hover:text-amber-600 transition-colors duration-200">امتیازها</a></li>
+                <li><a href="#shopping-list-section" class="text-slate-600 hover:text-indigo-600 transition-colors duration-200">لیست خرید</a></li>
                 <li><a href="#analytical-charts-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">نمودارها</a></li>
                 <li><a href="#timeline-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">خط زمانی</a></li>
             </ul>
@@ -190,94 +191,99 @@
 
     <div class="container mx-auto p-4 sm:p-6 lg:p-8">
 
+        <!-- هدر اصلی -->
         <header class="text-center mb-12">
             <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">کتابخانه امیررضا اعطاسی</h2>
             <p class="text-lg text-slate-600 mt-2">تحلیل آماری و رصد استراتژیک مطالعات</p>
         </header>
 
+        <!-- کارت‌های شاخص کلیدی (KPIs) -->
         <section id="kpis" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 mb-16">
             <div class="kpi-card reveal-on-scroll">
-                <h3 class="font-semibold text-slate-500">کل کتاب‌ها (عناوین یکتا)</h3>
+                <h3 class="font-semibold text-slate-500 text-sm">کل کتاب‌ها (عناوین یکتا)</h3>
                 <p id="total-books" class="text-3xl lg:text-4xl font-bold text-teal-600 mt-2">0</p>
             </div>
             <div class="kpi-card reveal-on-scroll">
-                <h3 class="font-semibold text-slate-500">کل نویسندگان</h3>
+                <h3 class="font-semibold text-slate-500 text-sm">کل نویسندگان</h3>
                 <p id="total-authors" class="text-3xl lg:text-4xl font-bold text-teal-600 mt-2">0</p>
             </div>
             <div class="kpi-card reveal-on-scroll">
-                <h3 class="font-semibold text-slate-500">تعداد کل مطالعه</h3>
+                <h3 class="font-semibold text-slate-500 text-sm">تعداد کل مطالعه</h3>
                 <p id="total-reads" class="text-3xl lg:text-4xl font-bold text-teal-600 mt-2">0</p>
             </div>
             <div class="kpi-card reveal-on-scroll">
-                <h3 id="current-year-label" class="font-semibold text-slate-500">کتاب‌های سال جاری</h3>
+                <h3 id="current-year-label" class="font-semibold text-slate-500 text-sm">کتاب‌های سال جاری</h3>
                 <p id="current-year-books" class="text-3xl lg:text-4xl font-bold text-teal-600 mt-2">0</p>
             </div>
             <div class="kpi-card reveal-on-scroll">
-                <h3 class="font-semibold text-slate-500">کل ساعات مطالعه</h3>
+                <h3 class="font-semibold text-slate-500 text-sm">کل ساعات مطالعه</h3>
                 <p id="total-hours" class="text-3xl lg:text-4xl font-bold text-indigo-600 mt-2">0</p>
             </div>
             <div class="kpi-card reveal-on-scroll">
-                <h3 class="font-semibold text-slate-500">متوسط روزانه (ساعت)</h3>
+                <h3 class="font-semibold text-slate-500 text-sm">متوسط روزانه (ساعت)</h3>
                 <p id="daily-avg-hours" class="text-3xl lg:text-4xl font-bold text-indigo-600 mt-2">0</p>
             </div>
         </section>
 
+        <!-- بخش آنچه باید بخوانم -->
         <div id="must-read-section" class="bg-indigo-50 rounded-xl shadow-sm border border-indigo-200 p-6 md:p-8 mb-16 reveal-on-scroll">
-             <div id="must-read-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
-                  <h2 class="accordion-title text-2xl font-bold text-indigo-900">آنچه باید بخوانم (شاهکارهای جهانی)</h2>
-                  <span class="accordion-toggle-icon text-2xl font-bold text-indigo-600 transition-transform duration-300 transform">+</span>
-              </div>
-              <div id="must-read-accordion-content" class="collapsible-content">
-                  <div class="mt-8 scrollable-table-container border-indigo-100">
-                      <table class="w-full text-sm text-right text-indigo-800">
-                          <thead class="text-xs text-indigo-900 uppercase bg-indigo-100 sticky-header">
-                              <tr>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('id')">ردیف<span id="icon-id" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('title')">عنوان کتاب<span id="icon-title" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('author')">نویسنده<span id="icon-author" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('translator')">بهترین مترجم<span id="icon-translator" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('publisher')">ناشر<span id="icon-publisher" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('pages')">صفحات<span id="icon-pages" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('genre')">ژانر<span id="icon-genre" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                                  <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('nationality')">ملیت<span id="icon-nationality" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
-                              </tr>
-                          </thead>
-                          <tbody id="must-read-table-body">
-                          </tbody>
-                      </table>
-                  </div>
-               </div>
+            <div id="must-read-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
+                <h2 class="accordion-title text-2xl font-bold text-indigo-900">آنچه باید بخوانم (شاهکارهای جهانی)</h2>
+                <span class="accordion-toggle-icon text-2xl font-bold text-indigo-600 transition-transform duration-300 transform">+</span>
+            </div>
+            <div id="must-read-accordion-content" class="collapsible-content">
+                <div class="mt-8 scrollable-table-container border-indigo-100">
+                    <table class="w-full text-sm text-right text-indigo-800">
+                        <thead class="text-xs text-indigo-900 uppercase bg-indigo-100 sticky-header">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('id')">ردیف<span id="icon-id" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('title')">عنوان کتاب<span id="icon-title" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('author')">نویسنده<span id="icon-author" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('translator')">بهترین مترجم<span id="icon-translator" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('publisher')">ناشر<span id="icon-publisher" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('pages')">صفحات<span id="icon-pages" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('genre')">ژانر<span id="icon-genre" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                                <th scope="col" class="px-4 py-3 cursor-pointer hover:bg-indigo-200 transition-colors" onclick="sortMustReadTable('nationality')">ملیت<span id="icon-nationality" class="text-[10px] ml-1 opacity-50 inline-block">&#9650;&#9660;</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="must-read-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
+        <!-- لیست کامل کتاب‌های مطالعه شده -->
         <div id="full-list-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
-             <div id="main-table-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
-                  <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کامل کتاب‌های مطالعه شده</h2>
-                  <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
-              </div>
-              <div id="main-table-accordion-content" class="collapsible-content">
-                  <div class="mt-8 scrollable-table-container">
-                      <table class="w-full text-sm text-right text-slate-500">
-                          <thead class="text-xs text-slate-700 uppercase bg-slate-50 sticky-header">
-                              <tr>
-                                  <th scope="col" class="px-4 py-3 w-[5%]">ردیف</th>
-                                  <th scope="col" class="px-4 py-3 w-[25%]">عنوان کتاب</th>
-                                  <th scope="col" class="px-4 py-3 w-[15%]">نویسنده</th>
-                                  <th scope="col" class="px-4 py-3 w-[12%]">مترجم</th>
-                                  <th scope="col" class="px-4 py-3">نگارش</th>
-                                  <th scope="col" class="px-4 py-3">مطالعه</th>
-                                  <th scope="col" class="px-4 py-3 text-center">موجود</th>
-                                  <th scope="col" class="px-4 py-3 text-center">علاقه</th>
-                                  <th scope="col" class="px-4 py-3">ژانر</th>
-                                  <th scope="col" class="px-4 py-3">ملیت</th>
-                              </tr>
-                          </thead>
-                          <tbody id="books-table-body">
-                          </tbody>
-                      </table>
-                  </div>
-               </div>
+            <div id="main-table-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
+                <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کامل کتاب‌های مطالعه شده</h2>
+                <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
+            </div>
+            <div id="main-table-accordion-content" class="collapsible-content">
+                <div class="mt-8 scrollable-table-container">
+                    <table class="w-full text-sm text-right text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50 sticky-header">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 w-[5%]">ردیف</th>
+                                <th scope="col" class="px-4 py-3 w-[23%]">عنوان کتاب</th>
+                                <th scope="col" class="px-4 py-3 w-[15%]">نویسنده</th>
+                                <th scope="col" class="px-4 py-3 w-[13%]">مترجم</th>
+                                <th scope="col" class="px-4 py-3">تاریخ نگارش</th>
+                                <th scope="col" class="px-4 py-3">تاریخ مطالعه</th>
+                                <th scope="col" class="px-4 py-3">ژانر</th>
+                                <th scope="col" class="px-4 py-3">ملیت</th>
+                                <th scope="col" class="px-4 py-3 text-center">موجودی</th>
+                                <th scope="col" class="px-4 py-3 text-center">علاقه</th>
+                            </tr>
+                        </thead>
+                        <tbody id="books-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
         
+        <!-- نمودارهای آماری -->
         <section id="charts-section" class="space-y-8 mb-16">
             <div class="chart-container reveal-on-scroll">
                 <h3 class="text-lg font-semibold text-center mb-4">فراوانی کتاب‌ها (بر اساس مطالعه) بر اساس نویسنده</h3>
@@ -302,6 +308,7 @@
             </div>
         </section>
 
+        <!-- لیست بر اساس نویسنده -->
         <section id="author-list-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <div id="author-list-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
                 <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کتاب‌ها بر اساس نویسنده</h2>
@@ -313,6 +320,7 @@
             </div>
         </section>
 
+        <!-- لیست بر اساس مترجم -->
         <section id="translator-list-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <div id="translator-list-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
                 <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کتاب‌ها بر اساس مترجم</h2>
@@ -324,6 +332,7 @@
             </div>
         </section>
         
+        <!-- لیست بر اساس ژانر -->
         <section id="genre-list-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <div id="genre-list-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
                 <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کتاب‌ها بر اساس ژانر</h2>
@@ -335,10 +344,11 @@
             </div>
         </section>
 
+        <!-- باکس ۱: لیست کتاب‌ها بر اساس ستاره‌ها به تفکیک -->
         <section id="rating-list-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <div id="rating-list-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
-                <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کتاب‌ها بر اساس امتیاز (ستاره)</h2>
-                <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
+                <h2 class="accordion-title text-2xl font-bold text-slate-900">لیست کتاب‌ها بر اساس امتیاز (ستاره‌ها)</h2>
+                <span class="accordion-toggle-icon text-2xl font-bold text-amber-500 transition-transform duration-300 transform">+</span>
             </div>
             <div id="rating-list-accordion-content" class="collapsible-content">
                 <div id="rating-accordion-container" class="space-y-4 mt-8">
@@ -346,9 +356,10 @@
             </div>
         </section>
 
-        <section id="shopping-list-section" class="bg-indigo-50 rounded-xl shadow-md border border-indigo-200 p-6 md:p-8 mb-16 reveal-on-scroll">
+        <!-- باکس ۲: لیست خرید (کتاب‌های ۳، ۴ و ۵ ستاره ناموجود) -->
+        <section id="shopping-list-section" class="bg-indigo-50 rounded-xl shadow-sm border border-indigo-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <div id="shopping-list-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer closed">
-                <h2 class="accordion-title text-2xl font-bold text-indigo-900">لیست خرید (کتاب‌های ۳، ۴ و ۵ ستاره ناموجود)</h2>
+                <h2 class="accordion-title text-2xl font-bold text-indigo-900">لیست خرید (کتاب‌های ۳، ۴ و ۵ ستاره ناموجود در کتابخانه)</h2>
                 <span class="accordion-toggle-icon text-2xl font-bold text-indigo-600 transition-transform duration-300 transform">+</span>
             </div>
             <div id="shopping-list-accordion-content" class="collapsible-content">
@@ -357,6 +368,7 @@
             </div>
         </section>
 
+        <!-- نمودارهای تحلیلی تاریخی و ساعات مطالعه -->
         <section id="analytical-charts-section" class="mb-16">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div class="chart-container reveal-on-scroll bg-white rounded-xl shadow-md border border-slate-200">
@@ -375,6 +387,7 @@
             </div>
         </section>
 
+        <!-- خط زمانی مطالعه کتاب‌ها -->
         <section id="timeline-section" class="bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 mb-16 reveal-on-scroll">
             <h2 class="text-2xl font-bold text-center mb-8 text-slate-900">خط زمانی مطالعه کتاب‌ها</h2>
             <div id="timeline-container" class="relative max-w-3xl mx-auto">
@@ -390,36 +403,41 @@
     <script>
         const JALALI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
 
-        // داده‌های ساعات مطالعه
+        // داده‌های ساعات مطالعه ماهانه
         const readingHoursData = {
-            '1404/12': 90, // اسفند 1404
+            '1404/12': 90,  // اسفند 1404
             '1405/01': 100, // فروردین 1405
-            '1405/02': 40, // اردیبهشت 1405
-            '1405/03': 48, // خرداد 1405
-            '1405/04': 62, // تیر 1405
+            '1405/02': 40,  // اردیبهشت 1405
+            '1405/03': 48,  // خرداد 1405
+            '1405/04': 62,  // تیر 1405
             '1405/05': 64,  // مرداد 1405
-            '1405/06': 108,  // شهریور 1405
-            '1405/07': 148,  // مهر 1405
-            '1405/08': 134,  // آبان 1405
-            '1405/09': 120,  // آذر 1405
-            '1405/10': 0,  // دی 1405
-            '1405/11': 0,  // بهمن 1405
-            '1405/12': 0,  // اسفند 1405
+            '1405/06': 108, // شهریور 1405
+            '1405/07': 148, // مهر 1405
+            '1405/08': 134, // آبان 1405
+            '1405/09': 120, // آذر 1405
+            '1405/10': 0,   // دی 1405
+            '1405/11': 0,   // بهمن 1405
+            '1405/12': 0    // اسفند 1405
         };
 
+        // داده‌های کامل کتاب‌های مطالعه شده (۳۰۹ رکورد)
         const booksData = [
+            { id: 309, title: 'پولیکوشکا', author: 'لئو تولستوی', translator: 'سروش حبیبی', originalPubDate: '۱۸۶۳', readYear: '1405/09/24', genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 308, title: 'تراس', author: 'ژان کلود کریر', translator: 'اصغر نوری', originalPubDate: '۱۹۹۷', readYear: '1405/09/24', genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 307, title: 'کاندید یا خوش‌بین', author: 'ولتر', translator: 'جهانگیر افکاری', originalPubDate: '۱۷۵۹', readYear: '1405/09/24', genre: 'رمان', nationality: 'فرانسه' },
+            { id: 306, title: 'کمدی اشتباهات', author: 'ویلیام شکسپیر', translator: 'علاءالدین پازارگادی', originalPubDate: '۱۵۹۴', readYear: '1405/09/23', genre: 'نمایشنامه', nationality: 'انگلیس' },
             { id: 305, title: 'دشمنان', author: 'آنتون چخوف', translator: 'سیمین دانشور', originalPubDate: '۱۸۸۷', readYear: '1405/09/23', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 304, title: 'به سوی فانوس دریایی', author: 'ویرجینیا وولف', translator: 'صالح حسینی', originalPubDate: '۱۹۲۷', readYear: '1405/09/22', genre: 'رمان', nationality: 'انگلیس' },
             { id: 303, title: 'عشق و آگوستین قدیس', author: 'هانا آرنت', translator: 'مریم خدادادی', originalPubDate: '۱۹۲۹', readYear: '1405/09/21', genre: 'فلسفه', nationality: 'آلمان' },
             { id: 302, title: 'رویای آدم مضحک', author: 'فئودور داستایوفسکی', translator: 'سروش حبیبی', originalPubDate: '۱۸۷۷', readYear: '1405/09/20', genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 301, title: 'تخم‌مرغ‌های شوم', author: 'میخائیل بولگاکف', translator: 'آبتین گلکار', originalPubDate: '۱۹۲۵', readYear: '1405/09/20', genre: 'رمان', nationality: 'روسیه' },
+            { id: 301, title: 'تخم‌مرغ‌های شوم', author: 'میخائیل بولگاکف', translator: 'آبتین گلکار', originalPubDate: '۱۹۲۵', readYear: '1405/09/20', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 300, title: 'نون والقلم', author: 'جلال آل‌احمد', translator: 'تألیفی', originalPubDate: '۱۳۴۰', readYear: '1405/09/21', genre: 'رمان', nationality: 'ایران' },
             { id: 299, title: 'مدیر مدرسه', author: 'جلال آل‌احمد', translator: 'تألیفی', originalPubDate: '۱۳۳۷', readYear: '1405/09/18', genre: 'رمان', nationality: 'ایران' },
             { id: 298, title: 'سه‌تار', author: 'جلال آل‌احمد', translator: 'تألیفی', originalPubDate: '۱۳۲۷', readYear: '1405/09/17', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 297, title: 'از رنجی که می‌بریم', author: 'جلال آل‌احمد', translator: 'تألیفی', originalPubDate: '۱۳۲۶', readYear: '1405/09/16', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 296, title: 'زن زیادی', author: 'جلال آل‌احمد', translator: 'تألیفی', originalPubDate: '۱۳۳۱', readYear: '1405/09/16', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 295, title: 'مرگ در ونیز', author: 'توماس مان', translator: 'حسن نکوروح', originalPubDate: '۱۹۱۲', readYear: '1405/09/15', genre: 'رمان', nationality: 'آلمان' },
-            { id: 294, title: 'حکمت شادان', author: 'فریدریش نیچه', translator: 'جمال آل احمد', originalPubDate: '۱۸۸۲', readYear: '1405/09/14', genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 294, title: 'حکمت شادان', author: 'فریدریش نیچه', translator: 'جمال آل‌احمد', originalPubDate: '۱۸۸۲', readYear: '1405/09/14', genre: 'فلسفه', nationality: 'آلمان' },
             { id: 293, title: 'وداع با اسلحه', author: 'ارنست همینگوی', translator: 'نجف دریابندری', originalPubDate: '۱۹۲۹', readYear: '1405/09/12', genre: 'رمان', nationality: 'آمریکا' },
             { id: 292, title: 'بامداد اسلام', author: 'عبدالحسین زرین‌کوب', translator: 'تألیفی', originalPubDate: '۱۳۴۶', readYear: '1405/09/10', genre: 'تاریخ تحلیلی', nationality: 'ایران' },
             { id: 291, title: 'بوف کور', author: 'صادق هدایت', translator: 'تألیفی', originalPubDate: '۱۳۱۵', readYear: '1405/09/08', genre: 'رمان', nationality: 'ایران' },
@@ -428,7 +446,7 @@
             { id: 288, title: 'فواید گیاه‌خواری', author: 'صادق هدایت', translator: 'تألیفی', originalPubDate: '۱۳۰۶', readYear: '1405/08/15', genre: 'فلسفه', nationality: 'ایران' },
             { id: 287, title: 'دوزخ', author: 'ژان پل سارتر', translator: 'حمید سمندریان', originalPubDate: '۱۹۴۴', readYear: '1405/09/02', genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 286, title: 'داستان دو شهر', author: 'چارلز دیکنز', translator: 'ابراهیم یونسی', originalPubDate: '۱۸۵۹', readYear: '1405/09/07', genre: 'رمان', nationality: 'انگلیس' },
-            { id: 285, title: 'موسی و یکتاپرستی', author: 'زیگموند فروید', translator: 'صالح نجفی', originalPubDate: '۱۹۳۹', readYear: '1405/09/02', genre: 'روان‌شناسی', nationality: 'اتریش' },
+            { id: 285, title: 'موسی و یکتاپرستی', author: 'زیگموند فروید', translator: 'قاسم خاتمی', originalPubDate: '۱۹۳۹', readYear: '1405/09/02', genre: 'روان‌شناسی', nationality: 'اتریش' },
             { id: 284, title: 'گروه محکومین', author: 'فرانتس کافکا', translator: 'صادق هدایت', originalPubDate: '۱۹۱۹', readYear: '1405/09/01', genre: 'داستان کوتاه', nationality: 'اتریش' },
             { id: 283, title: 'زوربای یونانی', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', originalPubDate: '۱۹۴۶', readYear: '1405/09/01', genre: 'رمان', nationality: 'یونان' },
             { id: 282, title: 'سه رساله در مورد مسائل جنسی', author: 'زیگموند فروید', translator: 'هاشم رضی', originalPubDate: '۱۹۰۵', readYear: '1405/08/29', genre: 'روان‌شناسی', nationality: 'اتریش' },
@@ -436,8 +454,8 @@
             { id: 280, title: 'عشق در زمان وبا', author: 'گابریل گارسیا مارکز', translator: 'بهمن فرزانه', originalPubDate: '۱۹۸۵', readYear: '1405/08/26', genre: 'رمان', nationality: 'کلمبیا' },
             { id: 279, title: 'دختر کشیش', author: 'جورج اورول', translator: 'غلامحسین سالمی', originalPubDate: '۱۹۳۵', readYear: '1405/08/22', genre: 'رمان', nationality: 'انگلیس' },
             { id: 278, title: 'حدیث خوش سعدی', author: 'عبدالحسین زرین‌کوب', translator: 'تألیفی', originalPubDate: '۱۳۷۹', readYear: '1405/08/20', genre: 'نقد ادبی', nationality: 'ایران' },
-            { id: 277, title: 'امپراتوری ایران', author: 'دان ناردو', translator: 'مرتضی ثاقب‌فر', originalPubDate: '۱۹۹۹', readYear: '1405/08/17', genre: 'تاریخ تحلیلی', nationality: 'آمریکا' },
-            { id: 276, title: 'هزارپیشه', author: 'چارلز بوکوفسکی', translator: 'پیمان خاکسار', originalPubDate: '۱۹۷۵', readYear: '1405/08/16', genre: 'رمان', nationality: 'آمریکا' },
+            { id: 277, title: 'امپراتوری ایران', author: 'دان ناردو', translator: 'مرتضی ثاقب‌فر', originalPubDate: '۱۹۹۴', readYear: '1405/08/17', genre: 'تاریخی', nationality: 'آمریکا' },
+            { id: 276, title: 'هزارپیشه', author: 'محمدعلی جمال‌زاده', translator: 'تألیفی', originalPubDate: '۱۳۲۶', readYear: '1405/08/16', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 275, title: 'سمفونی مردگان', author: 'عباس معروفی', translator: 'تألیفی', originalPubDate: '۱۳۶۸', readYear: '1405/08/15', genre: 'رمان', nationality: 'ایران' },
             { id: 274, title: 'سال بلوا', author: 'عباس معروفی', translator: 'تألیفی', originalPubDate: '۱۳۷۱', readYear: '1405/08/15', genre: 'رمان', nationality: 'ایران' },
             { id: 273, title: 'تنگسیر', author: 'صادق چوبک', translator: 'تألیفی', originalPubDate: '۱۳۴۲', readYear: '1405/08/14', genre: 'رمان', nationality: 'ایران' },
@@ -459,11 +477,11 @@
             { id: 257, title: 'پیرمرد و دریا', author: 'ارنست همینگوی', translator: 'نجف دریابندری', originalPubDate: '۱۹۵۲', readYear: '1405/07/10', genre: 'رمان', nationality: 'آمریکا' },
             { id: 256, title: 'دل سگ', author: 'میخائیل بولگاکف', translator: 'آبتین گلکار', originalPubDate: '۱۹۲۵', readYear: '1405/07/10', genre: 'رمان', nationality: 'روسیه' },
             { id: 255, title: 'یادداشت‌های یک پزشک جوان', author: 'میخائیل بولگاکف', translator: 'آبتین گلکار', originalPubDate: '۱۹۲۵', readYear: '1405/07/10', genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 254, title: 'رستاخیز', author: 'لئو تولستوی', translator: 'پرویز شهدی', originalPubDate: '۱۸۹۹', readYear: '1405/07/10', genre: 'رمان', nationality: 'روسیه' },          
+            { id: 254, title: 'رستاخیز', author: 'لئو تولستوی', translator: 'پرویز شهدی', originalPubDate: '۱۸۹۹', readYear: '1405/07/10', genre: 'رمان', nationality: 'روسیه' },
             { id: 253, title: 'گروه محکومین', author: 'فرانتس کافکا', translator: 'صادق هدایت', originalPubDate: '۱۹۱۹', readYear: '1405/07/05', genre: 'داستان کوتاه', nationality: 'اتریش' },
             { id: 252, title: 'سیدارتا', author: 'هرمان هسه', translator: 'پرویز داریوش', originalPubDate: '۱۹۲۲', readYear: '1405/07/04', genre: 'رمان', nationality: 'آلمان' },
             { id: 251, title: 'موش‌ها و آدم‌ها', author: 'جان اشتاین‌بک', translator: 'سروش حبیبی', originalPubDate: '۱۹۳۷', readYear: '1405/07/04', genre: 'رمان', nationality: 'آمریکا' },
-            { id: 250, title: 'شرق بهشت', author: 'جان اشتاین‌بک', translator: 'پرویز شهدی', originalPubDate: '۱۹۵۲', readYear: '1405/07/03', genre: 'رمان', nationality: 'آمریکا' },          
+            { id: 250, title: 'شرق بهشت', author: 'جان اشتاین‌بک', translator: 'پرویز شهدی', originalPubDate: '۱۹۵۲', readYear: '1405/07/03', genre: 'رمان', nationality: 'آمریکا' },
             { id: 249, title: 'خوشه‌های خشم', author: 'جان اشتاین‌بک', translator: 'عبدالحسین شریفیان', originalPubDate: '۱۹۳۹', readYear: '1405/06/29', genre: 'رمان', nationality: 'آمریکا' },
             { id: 248, title: '۱۹۸۴', author: 'جورج اورول', translator: 'صالح حسینی', originalPubDate: '۱۹۴۹', readYear: '1405/06/25', genre: 'رمان', nationality: 'انگلیس' },
             { id: 247, title: 'چمدان', author: 'بزرگ علوی', translator: 'تألیفی', originalPubDate: '۱۳۱۳', readYear: '1405/06/22', genre: 'داستان کوتاه', nationality: 'ایران' },
@@ -552,7 +570,7 @@
             { id: 164, title: 'پدر سرگی', author: 'لئو تولستوی', translator: 'سروش حبیبی', originalPubDate: '۱۹۱۱', readYear: '1404/11/17', genre: 'رمان', nationality: 'روسیه' },
             { id: 163, title: 'ارباب و بنده', author: 'لئو تولستوی', translator: 'سروش حبیبی', originalPubDate: '۱۸۹۵', readYear: '1404/11/15', genre: 'رمان', nationality: 'روسیه' },
             { id: 162, title: 'خشونت', author: 'هانا آرنت', translator: 'عزت‌الله فولادوند', originalPubDate: '۱۹۷۰', readYear: '1404/11/15', genre: 'فلسفه سیاسی', nationality: 'آلمان' },
-            { id: 161, title: 'اسطوره سیزیف', author: 'آلبر کامو', translator: 'حبیبی', originalPubDate: '۱۹۴۲', readYear: '1404/11/11', genre: 'فلسفه', nationality: 'فرانسه' },
+            { id: 161, title: 'اسطوره سیزیف', author: 'آلبر کامو', translator: 'سروش حبیبی', originalPubDate: '۱۹۴۲', readYear: '1404/11/11', genre: 'فلسفه', nationality: 'فرانسه' },
             { id: 160, title: 'اعتراف', author: 'لئو تولستوی', translator: 'آزیتا همپارتیان', originalPubDate: '۱۸۸۲', readYear: '1404/11/06', genre: 'فلسفه', nationality: 'روسیه' },
             { id: 159, title: 'سگ ولگرد', author: 'صادق هدایت', translator: 'تألیفی', originalPubDate: '۱۳۲۱', readYear: '1404/10/29', genre: 'داستان کوتاه', nationality: 'ایران' },
             { id: 158, title: 'مرده‌خورها', author: 'صادق هدایت', translator: 'تألیفی', originalPubDate: '۱۳۰۹', readYear: '1404/10/29', genre: 'داستان کوتاه', nationality: 'ایران' },
@@ -597,7 +615,7 @@
             { id: 119, title: 'شهادت', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1379', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 118, title: 'چه باید کرد؟', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1379', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 117, title: 'دیوان اشعار وحشی بافقی', author: 'وحشی بافقی', translator: 'تألیفی', originalPubDate: 'قرن ۱۰', readYear: '1380', genre: 'شعر', nationality: 'ایران' },
-            { id: 116, title: 'مائده‌های زمینی', author: 'آندره ژید', translator: 'جلال آل احمد', originalPubDate: '۱۲۷۶', readYear: '1380', genre: 'رمان', nationality: 'فرانسه' },
+            { id: 116, title: 'مائده‌های زمینی', author: 'آندره ژید', translator: 'جلال آل‌احمد', originalPubDate: '۱۲۷۶', readYear: '1380', genre: 'رمان', nationality: 'فرانسه' },
             { id: 115, title: 'کمدی الهی', author: 'دانته آلیگیری', translator: 'شجاع‌الدین شفا', originalPubDate: 'قرن ۱۴', readYear: '1380', genre: 'فلسفه', nationality: 'ایتالیا' },
             { id: 114, title: 'شازده کوچولو', author: 'آنتوان دو سنت اگزوپری', translator: 'احمد شاملو', originalPubDate: '۱۳۲۲', readYear: '1380', genre: 'رمان', nationality: 'فرانسه' },
             { id: 113, title: 'قلعه حیوانات', author: 'جورج اورول', translator: 'امیر امیرشاهی', originalPubDate: '۱۳۲۴', readYear: '1380', genre: 'رمان', nationality: 'انگلیس' },
@@ -671,7 +689,7 @@
             { id: 45, title: 'شبگیر', author: 'هوشنگ ابتهاج (سایه)', translator: 'تألیفی', originalPubDate: '۱۳۳۲', readYear: '1385', genre: 'شعر', nationality: 'ایران' },
             { id: 44, title: 'تفسیر سوره نور', author: 'ملاصدرا', translator: 'محمد خواجوی', originalPubDate: 'قرن ۱۱', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 43, title: 'مقالات شمس', author: 'شمس تبریزی', translator: 'تصحیح موحد', originalPubDate: 'قرن ۷', readYear: '1385', genre: 'عرفان', nationality: 'ایران' },
-            { id: 42, title: 'دست‌های آلوده', author: 'ژان پل سارتر', translator: 'جلال آل احمد', originalPubDate: '۱۳۲۷', readYear: '1385', genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 42, title: 'دست‌های آلوده', author: 'ژان پل سارتر', translator: 'جلال آل‌احمد', originalPubDate: '۱۳۲۷', readYear: '1385', genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 41, title: 'ضیافت', author: 'افلاطون', translator: 'محمدعلی فروغی', originalPubDate: '۳۸۵ ق.م', readYear: '1385', genre: 'فلسفه', nationality: 'یونان' },
             { id: 40, title: 'نوروز', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
             { id: 39, title: 'مذهب علیه مذهب', author: 'علی شریعتی', translator: 'تألیفی', originalPubDate: 'دهه ۵۰', readYear: '1385', genre: 'فلسفه دینی', nationality: 'ایران' },
@@ -703,7 +721,7 @@
             { id: 13, title: 'هیپیاس بزرگ', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/06/20', genre: 'فلسفه', nationality: 'یونان' },
             { id: 12, title: 'جامعه‌شناسی نخبه‌کشی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۷۷', readYear: '1404/07/26', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 11, title: 'جامعه‌شناسی خودکامگی', author: 'علی رضاقلی', translator: 'تألیفی', originalPubDate: '۱۳۶۳', readYear: '1404/08/07', genre: 'جامعه‌شناسی', nationality: 'ایران' },
-            { id: 10, title: 'بیگانه', author: 'آلبر کامو', translator: 'جلال آل احمد', originalPubDate: '۱۳۲۱', readYear: '1404/08/08', genre: 'رمان', nationality: 'فرانسه' },
+            { id: 10, title: 'بیگانه', author: 'آلبر کامو', translator: 'جلال آل‌احمد', originalPubDate: '۱۳۲۱', readYear: '1404/08/08', genre: 'رمان', nationality: 'فرانسه' },
             { id: 9, title: 'دیوار', author: 'ژان پل سارتر', translator: 'صادق هدایت', originalPubDate: '۱۳۱۸', readYear: '1404/08/08', genre: 'رمان', nationality: 'فرانسه' },
             { id: 8, title: 'سقوط', author: 'آلبر کامو', translator: 'پرویز شهدی', originalPubDate: '۱۳۳۵', readYear: '1404/08/09', genre: 'رمان', nationality: 'فرانسه' },
             { id: 7, title: 'لوسیس', author: 'افلاطون', translator: 'محمدحسن لطفی', originalPubDate: 'قرن ۴ ق.م', readYear: '1404/08/10', genre: 'فلسفه', nationality: 'یونان' },
@@ -714,6 +732,36 @@
             { id: 2, title: 'ای کوته آستینان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1370', readYear: '1404/08/14', genre: 'جامعه‌شناسی', nationality: 'ایران' },
             { id: 1, title: 'شیخ صنعان', author: 'علی اکبر سعیدی سیرجانی', translator: 'تألیفی', originalPubDate: '1357', readYear: '1404/08/16', genre: 'جامعه‌شناسی', nationality: 'ایران' }
         ];
+
+        // لیست ردیف کتاب‌هایی که در کتابخانه فیزیکی موجود نیستند
+        const notOwnedIds = new Set([
+            110, 129, 130, 132, 133, 135, 143, 148, 153, 154, 158, 159, 160, 163, 168, 172, 173, 174, 177, 
+            178, 179, 181, 185, 188, 198, 199, 204, 205, 208, 215, 216, 217, 218, 219, 220, 224, 225, 
+            226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 242, 243, 244, 246, 247, 
+            249, 250, 251, 252, 253, 254, 255, 256, 259, 260, 261, 262, 263, 265, 267, 268, 269, 271, 
+            272, 273, 274, 275, 276, 277, 278, 279, 280, 282, 284, 285, 286, 289, 290, 291, 292, 293, 
+            295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309
+        ]);
+
+        // امتیازات ستاره‌ای (۱ تا ۵ ستاره) برای کتاب‌ها بر اساس شماره ردیف
+        const userRatings = {
+            1: 2, 2: 5, 3: 4, 4: 5, 5: 5, 6: 3, 7: 3, 8: 3, 9: 5, 10: 5, 11: 4, 12: 3, 13: 4, 14: 3, 15: 5, 16: 5, 17: 5, 18: 4, 19: 5, 20: 5,
+            21: 4, 22: 3, 23: 4, 24: 5, 25: 3, 26: 5, 27: 3, 28: 4, 29: 5, 30: 4, 31: 4, 32: 3, 33: 4, 34: 2, 35: 5, 36: 5, 37: 4, 38: 4, 39: 4, 40: 5,
+            41: 4, 42: 4, 43: 4, 44: 4, 45: 4, 46: 4, 47: 4, 48: 5, 49: 4, 50: 4, 51: 4, 52: 4, 53: 5, 54: 4, 55: 4, 56: 5, 57: 3, 58: 5, 59: 4, 60: 4,
+            61: 4, 62: 4, 63: 4, 64: 4, 65: 3, 66: 5, 67: 3, 68: 3, 69: 4, 70: 5, 71: 4, 72: 4, 73: 4, 74: 4, 75: 4, 76: 3, 77: 5, 78: 3, 79: 4, 80: 3,
+            81: 3, 82: 3, 83: 3, 84: 3, 85: 3, 86: 4, 87: 3, 88: 2, 89: 3, 90: 3, 91: 3, 92: 3, 93: 3, 94: 3, 95: 3, 96: 3, 97: 3, 98: 3, 99: 3, 100: 3,
+            101: 3, 102: 3, 103: 4, 104: 4, 105: 4, 106: 4, 107: 5, 108: 5, 109: 5, 110: 5, 111: 5, 112: 5, 113: 3, 114: 3, 115: 5, 116: 5, 117: 5, 118: 5, 119: 5, 120: 5,
+            121: 4, 122: 4, 123: 5, 124: 5, 125: 4, 126: 4, 127: 5, 128: 5, 129: 3, 130: 3, 131: 5, 132: 3, 133: 3, 134: 4, 135: 3, 136: 5, 137: 4, 138: 5, 139: 5, 140: 5,
+            141: 3, 142: 4, 143: 5, 144: 4, 145: 4, 146: 5, 147: 4, 148: 5, 149: 4, 150: 5, 151: 5, 152: 5, 153: 3, 154: 3, 155: 5, 156: 4, 157: 5, 158: 4, 159: 4, 160: 5,
+            161: 5, 162: 5, 163: 5, 164: 4, 165: 5, 166: 5, 167: 5, 168: 5, 169: 5, 170: 3, 171: 5, 172: 3, 173: 3, 174: 4, 175: 5, 176: 5, 177: 4, 178: 4, 179: 5, 180: 5,
+            181: 5, 182: 5, 183: 5, 184: 3, 185: 4, 186: 5, 187: 5, 188: 5, 189: 5, 190: 5, 191: 5, 192: 5, 193: 5, 194: 5, 195: 5, 196: 5, 197: 5, 198: 4, 199: 3, 200: 4,
+            201: 5, 202: 4, 203: 4, 204: 5, 205: 5, 206: 5, 207: 4, 208: 5, 209: 4, 210: 4, 211: 5, 212: 5, 213: 5, 214: 3, 215: 3, 216: 3, 217: 3, 218: 3, 219: 3, 220: 3,
+            221: 4, 222: 5, 223: 5, 224: 5, 225: 4, 226: 4, 227: 4, 228: 5, 229: 4, 230: 3, 231: 3, 232: 3, 233: 3, 234: 3, 235: 3, 236: 3, 237: 5, 238: 4, 239: 5, 240: 4,
+            241: 3, 242: 4, 243: 5, 244: 4, 245: 4, 246: 4, 247: 4, 248: 5, 249: 4, 250: 5, 251: 5, 252: 3, 253: 4, 254: 4, 255: 3, 256: 5, 257: 5, 258: 5, 259: 3, 260: 4,
+            261: 4, 262: 2, 263: 5, 264: 5, 265: 4, 266: 5, 267: 1, 268: 3, 269: 5, 270: 5, 271: 3, 272: 3, 273: 3, 274: 4, 275: 5, 276: 3, 277: 1, 278: 3, 279: 5, 280: 3,
+            281: 5, 282: 3, 283: 5, 284: 4, 285: 4, 286: 3, 287: 5, 289: 5, 290: 2, 291: 5, 292: 3, 293: 3, 294: 5, 295: 5, 296: 3, 297: 4, 298: 3, 299: 3, 300: 3, 301: 5,
+            302: 5, 303: 4, 304: 4, 305: 4, 306: 5, 307: 5, 308: 5, 309: 4
+        };
 
         // داده‌های کتاب‌های برنامه (شاهکارهای جهانی)
         const mustReadBooksData = [
@@ -749,203 +797,209 @@
             { id: 30, title: 'کودکی، نوجوانی، جوانی', author: 'لئو تولستوی', translator: 'سروش حبیبی', publisher: 'نشر چشمه', pages: 464, genre: 'رمان', nationality: 'روسیه' },
             { id: 31, title: 'عذاب روح', author: 'ژان پل سارتر', translator: 'مصطفی رحیمی', publisher: 'انتشارات نیلوفر', pages: 472, genre: 'رمان', nationality: 'فرانسه' },
             { id: 32, title: 'دوران کودکی', author: 'ماکسیم گورکی', translator: 'کریم کشاورز', publisher: 'انتشارات نگاه', pages: 352, genre: 'زندگی‌نامه', nationality: 'روسیه' },
-            { id: 34, title: 'کتاب خنده و فراموشی', author: 'میلان کوندرا', translator: 'فروغ پوریاوری', publisher: 'نشر روشنگران', pages: 360, genre: 'رمان', nationality: 'چک' },
-            { id: 35, title: 'آمریکا', author: 'فرانتس کافکا', translator: 'علی‌اصغر حداد', publisher: 'نشر ماهی', pages: 368, genre: 'رمان', nationality: 'اتریش' },
-            { id: 36, title: 'همسر مردی دیگر و شوهر زیر تخت', author: 'فئودور داستایوفسکی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 112, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 37, title: 'قصه‌های سواستوپل', author: 'لئو تولستوی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 184, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 38, title: 'قرارداد اجتماعی', author: 'ژان ژاک روسو', translator: 'مرتضی کلانتریان', publisher: 'نشر آگه', pages: 248, genre: 'فلسفه سیاسی', nationality: 'سوئیس' },
-            { id: 39, title: 'دماغ', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 88, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 41, title: 'روزگار سپری‌شده مردم سالخورده', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 1200, genre: 'رمان', nationality: 'ایران' },
-            { id: 42, title: 'زایش تراژدی', author: 'فریدریش نیچه', translator: 'سیدرضا ولی‌یاری', publisher: 'نشر مرکز', pages: 264, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 43, title: 'آدم اول', author: 'آلبر کامو', translator: 'منوچهر بدیعی', publisher: 'انتشارات نیلوفر', pages: 360, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 45, title: 'هنر چیست؟', author: 'لئو تولستوی', translator: 'کاوه دهگان', publisher: 'امیرکبیر', pages: 312, genre: 'فلسفه', nationality: 'روسیه' },
-            { id: 46, title: 'نامه به پدر', author: 'فرانتس کافکا', translator: 'فرامرز بهزاد', publisher: 'انتشارات خوارزمی', pages: 128, genre: 'زندگی‌نامه', nationality: 'اتریش' },
-            { id: 47, title: 'بوریس گودونوف', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', publisher: 'نشر هرمس', pages: 216, genre: 'نمایشنامه', nationality: 'روسیه' },
-            { id: 48, title: 'در جستجوی نان', author: 'ماکسیم گورکی', translator: 'احمد صادق', publisher: 'انتشارات نگاه', pages: 416, genre: 'زندگی‌نامه', nationality: 'روسیه' },
-            { id: 49, title: 'امیل', author: 'ژان ژاک روسو', translator: 'غلامحسین زیرک‌زاده', publisher: 'نشر ناهید', pages: 520, genre: 'فلسفه', nationality: 'سوئیس' },
-            { id: 50, title: 'کوری', author: 'ژوزه ساراماگو', translator: 'مینو مشیری', publisher: 'نشر علم', pages: 360, genre: 'رمان', nationality: 'پرتغال' },
-            { id: 51, title: 'پروین دختر ساسان', author: 'صادق هدایت', translator: 'تألیفی', publisher: 'نشر مجید', pages: 112, genre: 'نمایشنامه', nationality: 'ایران' },
-            { id: 52, title: 'دجال', author: 'فریدریش نیچه', translator: 'عبدالعلی دستغیب', publisher: 'نشر پرسش', pages: 160, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 53, title: 'مرگ الیویه بکای', author: 'امیل زولا', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 120, genre: 'داستان کوتاه', nationality: 'فرانسه' },
-            { id: 54, title: 'روسپی بزرگوار', author: 'ژان پل سارتر', translator: 'عبدالحسین نوشین', publisher: 'نشر قطره', pages: 110, genre: 'نمایشنامه', nationality: 'فرانسه' },
-            { id: 55, title: 'نامه‌های داستایوفسکی', author: 'فئودور داستایوفسکی', translator: 'اصغر رستگار', publisher: 'انتشارات نگاه', pages: 512, genre: 'زندگی‌نامه', nationality: 'روسیه' },
-            { id: 56, title: 'ملکوت خداوند درون شماست', author: 'لئو تولستوی', translator: 'شهرام نقش‌تبریزی', publisher: 'نشر نی', pages: 360, genre: 'فلسفه دینی', nationality: 'روسیه' },
-            { id: 57, title: 'داستان‌های بلکین', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌‌برآب', publisher: 'نشر هرمس', pages: 190, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 58, title: 'کالسکه', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 72, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 59, title: 'همه پسران من', author: 'آرتور میلر', translator: 'حسن ملکی', publisher: 'نشر قطره', pages: 160, genre: 'نمایشنامه', nationality: 'آمریکا' },
-            { id: 60, title: 'سلوک', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 224, genre: 'رمان', nationality: 'ایران' },
-            { id: 61, title: 'اینک آن انسان', author: 'فریدریش نیچه', translator: 'بهروز صفدری', publisher: 'نشر بازتاب نگار', pages: 208, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 62, title: 'سوارکار مفرغی', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', publisher: 'نشر هرمس', pages: 120, genre: 'شعر', nationality: 'روسیه' },
-            { id: 63, title: 'وی', author: 'نیکلای گوگول', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 96, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 64, title: 'دانشکده‌های من', author: 'ماکسیم گورکی', translator: 'علی مازندرانی', publisher: 'انتشارات نگاه', pages: 300, genre: 'زندگی‌نامه', nationality: 'روسیه' },
-            { id: 65, title: 'پاییز پدرسالار', author: 'گابریل گارسیا مارکز', translator: 'حسین مهری', publisher: 'امیرکبیر', pages: 320, genre: 'رمان', nationality: 'کلمبیا' },
-            { id: 66, title: 'ژرمینال', author: 'امیل زولا', translator: 'سروش حبیبی', publisher: 'انتشارات نیلوفر', pages: 650, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 67, title: 'اراده معطوف به قدرت', author: 'فریدریش نیچه', translator: 'مجید شریف', publisher: 'نشر جامی', pages: 800, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 68, title: 'گوشه‌نشینان آلتونا', author: 'ژان پل سارتر', translator: 'ابوالحسن نجفی', publisher: 'انتشارات نیلوفر', pages: 350, genre: 'نمایشنامه', nationality: 'فرانسه' },
-            { id: 69, title: 'وغ‌وغ ساهاب', author: 'صادق هدایت', translator: 'تألیفی', publisher: 'نشر مجید', pages: 180, genre: 'داستان کوتاه', nationality: 'ایران' },
-            { id: 70, title: 'رویاهای یک رهگذر تنها', author: 'ژان ژاک روسو', translator: 'مهستی بحرینی', publisher: 'انتشارات نیلوفر', pages: 200, genre: 'فلسفه', nationality: 'سوئیس' },
-            { id: 71, title: 'زندگی کلیم سامگین', author: 'ماکسیم گورکی', translator: 'علی‌اصغر خبره‌زاده', publisher: 'انتشارات نگاه', pages: 1200, genre: 'رمان', nationality: 'روسیه' },
-            { id: 72, title: 'صد سال تنهایی', author: 'گابریل گارسیا مارکز', translator: 'بهمن فرزانه', publisher: 'امیرکبیر', pages: 400, genre: 'رمان', nationality: 'کلمبیا' },
-            { id: 73, title: 'سور بز', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'نشر علم', pages: 650, genre: 'رمان', nationality: 'پرو' },
-            { id: 74, title: 'بینایی', author: 'ژوزه ساراماگو', translator: 'اسدالله امرایی', publisher: 'نشر مروارید', pages: 350, genre: 'رمان', nationality: 'پرتغال' },
-            { id: 75, title: 'رساله الهی-سیاسی', author: 'باروخ اسپینوزا', translator: 'علی فردوسی', publisher: 'شرکت سهامی انتشار', pages: 480, genre: 'فلسفه سیاسی', nationality: 'هلند' },
-            { id: 76, title: 'هنرمند گرسنگی', author: 'فرانتس کافکا', translator: 'علی‌اصغر حداد', publisher: 'نشر ماهی', pages: 80, genre: 'داستان کوتاه', nationality: 'اتریش' },
-            { id: 77, title: 'طریق بسمل', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 140, genre: 'رمان', nationality: 'ایران' },
-            { id: 78, title: 'موهبت آزادی', author: 'آیزایا برلین', translator: 'عزت‌الله فولادوند', publisher: 'نشر ماهی', pages: 450, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
-            { id: 79, title: 'کلیدر (جلدهای پایانی)', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'فرهنگ معاصر', pages: 2000, genre: 'رمان', nationality: 'ایران' },
-            { id: 80, title: 'وضع بشر', author: 'هانا آرنت', translator: 'مسعود علیا', publisher: 'نشر ققنوس', pages: 520, genre: 'فلسفه سیاسی', nationality: 'آلمان' },
-            { id: 81, title: 'مفهوم اضطراب', author: 'سورن کی‌یرکگور', translator: 'صالح نجفی', publisher: 'نشر مرکز', pages: 310, genre: 'فلسفه', nationality: 'دانمارک' },
-            { id: 83, title: 'خورشید همچنان می‌دمد', author: 'ارنست همینگوی', translator: 'احمد کسایی‌‌پور', publisher: 'هرمس', pages: 320, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 84, title: 'برف‌های کلیمانجارو', author: 'ارنست همینگوی', translator: 'اسدالله امرایی', publisher: 'افق', pages: 210, genre: 'داستان کوتاه', nationality: 'آمریکا' },
-            { id: 85, title: 'داشتن و نداشتن', author: 'ارنست همینگوی', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 280, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 86, title: 'بینوایان', author: 'ویکتور هوگو', translator: 'حسینقلی مستعان', publisher: 'امیرکبیر', pages: 1650, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 87, title: 'گوژپشت نتردام', author: 'ویکتور هوگو', translator: 'جواد محیی', publisher: 'جاودان خرد', pages: 620, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 88, title: 'مردی که می‌خندد', author: 'ویکتور هوگو', translator: 'رضا فکور', publisher: 'نگاه', pages: 550, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 89, title: 'کارگران دریا', author: 'ویکتور هوگو', translator: 'محمد قاضی', publisher: 'نگاه', pages: 480, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 90, title: 'نود و سه', author: 'ویکتور هوگو', translator: 'محمد قاضی', publisher: 'نگاه', pages: 510, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 92, title: 'دیوید کاپرفیلد', author: 'چارلز دیکنز', translator: 'مسعود رجب‌نیا', publisher: 'خوارزمی', pages: 850, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 94, title: 'اولیور توئیست', author: 'چارلز دیکنز', translator: 'محمدرضا جعفری', publisher: 'نشر نو', pages: 420, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 95, title: 'مروارید', author: 'جان اشتاین‌بک', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 120, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 96, title: 'در نبردی مشکوک (مزدور)', author: 'جان اشتاین‌بک', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 410, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 97, title: 'دشت بهشت', author: 'جان اشتاین‌بک', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 290, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 98, title: 'به خدای ناشناخته', author: 'جان اشتاین‌بک', translator: 'شهرزاد لولاچی', publisher: 'افق', pages: 350, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 99, title: 'راسته کنروسازی', author: 'جان اشتاین‌بک', translator: 'سیروس طاهباز', publisher: 'ماهی', pages: 210, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 100, title: 'تورتیلا فلت', author: 'جان اشتاین‌بک', translator: 'صفدر تقی‌زاده', publisher: 'علمی فرهنگی', pages: 280, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 102, title: 'دزیره', author: 'آن ماری سلینکو', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 710, genre: 'رمان', nationality: 'اتریش' },
-            { id: 105, title: 'آس و پاس در پاریس و لندن', author: 'جورج اورول', translator: 'بهمن دارالشفایی', publisher: 'ماهی', pages: 250, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 106, title: 'روزهای برمه', author: 'جورج اورول', translator: 'زهرا کریمی', publisher: 'نشر مجید', pages: 340, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 107, title: 'هوای تازه', author: 'جورج اورول', translator: 'الهه هاشمی', publisher: 'مجید', pages: 320, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 108, title: 'به سوی کاتالونیا', author: 'جورج اورول', translator: 'تورج دارایی', publisher: 'علمی فرهنگی', pages: 290, genre: 'زندگی‌نامه', nationality: 'انگلیس' },
-            { id: 109, title: 'تس دوربرویل', author: 'توماس هاردی', translator: 'ابراهیم یونسی', publisher: 'نشر نو', pages: 580, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 110, title: 'جود گمنام', author: 'توماس هاردی', translator: 'ابراهیم یونسی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 111, title: 'مادام بوواری', author: 'گوستاو فلوبر', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 480, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 112, title: 'تربیت احساسات', author: 'گوستاو فلوبر', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 520, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 113, title: 'بابا گوریو', author: 'انوره دو بالزاک', translator: 'م.ا. به‌آذین', publisher: 'نیلوفر', pages: 350, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 114, title: 'اوژنی گرانده', author: 'انوره دو بالزاک', translator: 'عبدالله توکل', publisher: 'ناهید', pages: 290, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 115, title: 'چرم ساغری', author: 'انوره دو بالزاک', translator: 'محمود اعتمادزاده', publisher: 'ناهید', pages: 310, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 116, title: 'سرخ و سیاه', author: 'استاندال', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 720, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 117, title: 'صومعه پارم', author: 'استاندال', translator: 'اردشیر نیک‌پور', publisher: 'نیلوفر', pages: 680, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 118, title: 'کنت مونت کریستو', author: 'الکساندر دوما', translator: 'محسن فرزاد', publisher: 'افق', pages: 1200, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 119, title: 'سه تفنگدار', author: 'الکساندر دوما', translator: 'محمدطاهر میرزا', publisher: 'هرمس', pages: 1150, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 120, title: 'در جستجوی زمان از دست رفته', author: 'مارسل پروست', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 3500, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 121, title: 'سفر به انتهای شب', author: 'لویی فردینان سلین', translator: 'فرهاد غبرایی', publisher: 'جامی', pages: 610, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 122, title: 'دن کیشوت', author: 'میگل د سروانتس', translator: 'محمد قاضی', publisher: 'ثالث', pages: 1300, genre: 'رمان', nationality: 'اسپانیا' },
-            { id: 123, title: 'گرگ بیابان', author: 'هرمان هسه', translator: 'قاسم کبیری', publisher: 'فردوس', pages: 320, genre: 'رمان', nationality: 'آلمان' },
-            { id: 125, title: 'کوه جادو', author: 'توماس مان', translator: 'حسن نکوروح', publisher: 'نگاه', pages: 950, genre: 'رمان', nationality: 'آلمان' },
-            { id: 126, title: 'بودنبروک‌ها', author: 'توماس مان', translator: 'علی‌اصغر حداد', publisher: 'ماهی', pages: 850, genre: 'رمان', nationality: 'آلمان' },
-            { id: 129, title: 'مسیح باز مصلوب', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', publisher: 'خوارزمی', pages: 550, genre: 'رمان', nationality: 'یونان' },
-            { id: 130, title: 'آخرین وسوسه مسیح', author: 'نیکوس کازانتزاکیس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'یونان' },
-            { id: 131, title: 'آزادی یا مرگ', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', publisher: 'خوارزمی', pages: 580, genre: 'رمان', nationality: 'یونان' },
-            { id: 132, title: 'گزارش به گرکو', author: 'نیکوس کازانتزاکیس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 670, genre: 'زندگی‌نامه', nationality: 'یونان' },
-            { id: 133, title: 'نام گل سرخ', author: 'اومبرتو اکو', translator: 'شهرام طاهری', publisher: 'شباویز', pages: 650, genre: 'رمان', nationality: 'ایتالیا' },
-            { id: 134, title: 'آونگ فوکو', author: 'اومبرتو اکو', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 800, genre: 'رمان', nationality: 'ایتالیا' },
-            { id: 135, title: 'اولیس', author: 'جیمز جویس', translator: 'اکرم پدرام‌نیا', publisher: 'نیلوفر', pages: 1100, genre: 'رمان', nationality: 'ایرلند' },
-            { id: 136, title: 'دوبلینی‌ها', author: 'جیمز جویس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 290, genre: 'داستان کوتاه', nationality: 'ایرلند' },
-            { id: 137, title: 'سیمای مرد هنرمند در جوانی', author: 'جیمز جویس', translator: 'منوچهر بدیعی', publisher: 'نیلوفر', pages: 350, genre: 'رمان', nationality: 'ایرلند' },
-            { id: 139, title: 'خانم دالووی', author: 'ویرجینیا وولف', translator: 'فرزانه طاهری', publisher: 'نیلوفر', pages: 260, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 140, title: 'اتاقی از آن خود', author: 'ویرجینیا وولف', translator: 'صفورا نوربخش', publisher: 'نیلوفر', pages: 180, genre: 'فلسفه', nationality: 'انگلیس' },
-            { id: 141, title: 'تصویر دوریان گری', author: 'اسکار وایلد', translator: 'ابوالحسن تهامی', publisher: 'نگاه', pages: 310, genre: 'رمان', nationality: 'ایرلند' },
-            { id: 142, title: 'اهمیت ارنست بودن', author: 'اسکار وایلد', translator: 'ایوب آقاخانی', publisher: 'قطره', pages: 120, genre: 'نمایشنامه', nationality: 'ایرلند' },
-            { id: 143, title: 'غرور و تعصب', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 450, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 144, title: 'اما', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 520, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 145, title: 'عقل و احساس', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 410, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 146, title: 'جین ایر', author: 'شارلوت برونته', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 620, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 147, title: 'موبی دیک', author: 'هرمان ملویل', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 850, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 148, title: 'ماجراهای هاکلبری فین', author: 'مارک تواین', translator: 'نجف دریابندری', publisher: 'خوارزمی', pages: 420, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 149, title: 'کشتن مرغ مینا', author: 'هارپر لی', translator: 'فخرالدین میررمضانی', publisher: 'امیرکبیر', pages: 380, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 150, title: 'سلاخ‌خانه شماره پنج', author: 'کورت ونه‌گوت', translator: 'علی‌اصغر بهرامی', publisher: 'روشنگران', pages: 270, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 151, title: 'گهواره گربه', author: 'کورت ونه‌گوت', translator: 'علی‌اصغر بهرامی', publisher: 'افق', pages: 290, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 152, title: 'تبصره ۲۲', author: 'جوزف هلر', translator: 'احسان نوروزی', publisher: 'چشمه', pages: 540, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 153, title: 'گفتگو در کاتدرال', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'لوح فکر', pages: 710, genre: 'رمان', nationality: 'پرو' },
-            { id: 154, title: 'عصر قهرمان', author: 'ماریو بارگاس یوسا', translator: 'مهدی غبرایی', publisher: 'چشمه', pages: 450, genre: 'رمان', nationality: 'پرو' },
-            { id: 155, title: 'جنگ آخرالزمان', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'آگه', pages: 850, genre: 'رمان', nationality: 'پرو' },
-            { id: 156, title: 'مرگ آرتمیو کروز', author: 'کارلوس فوئنتس', translator: 'مهدی سحابی', publisher: 'تندر', pages: 380, genre: 'رمان', nationality: 'مکزیک' },
-            { id: 157, title: 'لی‌‌لی‌بازی', author: 'خولیو کورتاسار', translator: 'کیومرث پارسای', publisher: 'آریابان', pages: 750, genre: 'رمان', nationality: 'آرژانتین' },
-            { id: 158, title: 'پدرو پارامو', author: 'خوان رولفو', translator: 'احمد گلشیری', publisher: 'آفرینگان', pages: 180, genre: 'رمان', nationality: 'مکزیک' },
-            { id: 159, title: 'خانه ارواح', author: 'ایزابل آلنده', translator: 'حشمت کامرانی', publisher: 'قطره', pages: 540, genre: 'رمان', nationality: 'شیلی' },
-            { id: 160, title: 'دنیای قشنگ نو', author: 'آلدوس هاکسلی', translator: 'سعید حمیدیان', publisher: 'نیلوفر', pages: 290, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 161, title: 'فارنهایت ۴۵۱', author: 'ری بردبری', translator: 'علی شیعه‌علی', publisher: 'سبزان', pages: 220, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 162, title: 'سرگذشت ندیمه', author: 'مارگارت اتوود', translator: 'سهیل سمی', publisher: 'ققنوس', pages: 380, genre: 'رمان', nationality: 'کانادا' },
-            { id: 163, title: 'کافکا در کرانه', author: 'هاروکی موراکامی', translator: 'مهدی غبرایی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'ژاپن' },
-            { id: 164, title: 'جنگل نروژی', author: 'هاروکی موراکامی', translator: 'مهدی غبرایی', publisher: 'نیکا', pages: 420, genre: 'رمان', nationality: 'ژاپن' },
-            { id: 165, title: 'تعقیب گوسفند وحشی', author: 'هاروکی موراکامی', translator: 'محمود مرادی', publisher: 'ثالث', pages: 350, genre: 'رمان', nationality: 'ژاپن' },
-            { id: 166, title: 'نام من سرخ', author: 'اورهان پاموک', translator: 'عین‌له غریب', publisher: 'چشمه', pages: 580, genre: 'رمان', nationality: 'ترکیه' },
-            { id: 167, title: 'موزه معصومیت', author: 'اورهان پاموک', translator: 'مریم طباطبایی', publisher: 'پوینده', pages: 650, genre: 'رمان', nationality: 'ترکیه' },
-            { id: 168, title: 'قلعه سفید', author: 'اورهان پاموک', translator: 'ارسلان فصیحی', publisher: 'ققنوس', pages: 240, genre: 'رمان', nationality: 'ترکیه' },
-            { id: 169, title: 'بار هستی', author: 'میلان کوندرا', translator: 'پرویز همایون‌پور', publisher: 'قطره', pages: 320, genre: 'رمان', nationality: 'چک' },
-            { id: 170, title: 'شوخی', author: 'میلان کوندرا', translator: 'فروغ پوریاوری', publisher: 'روشنگران', pages: 390, genre: 'رمان', nationality: 'چک' },
-            { id: 171, title: 'جاودانگی', author: 'میلان کوندرا', translator: 'حشمت کامرانی', publisher: 'قطره', pages: 410, genre: 'رمان', nationality: 'چک' },
-            { id: 172, title: 'نانا', author: 'امیل زولا', translator: 'علی‌اکبر کسمایی', publisher: 'امیرکبیر', pages: 450, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 173, title: 'پول', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 520, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 174, title: 'شاهکار', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 490, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 175, title: 'لولیتا', author: 'ولادیمیر نابوکوف', translator: 'اکرم پدرام‌نیا', publisher: 'زریاب', pages: 420, genre: 'رمان', nationality: 'روسیه' },
-            { id: 176, title: 'دعوت به مراسم گردن‌زنی', author: 'ولادیمیر نابوکوف', translator: 'احمد اخوت', publisher: 'فردا', pages: 250, genre: 'رمان', nationality: 'روسیه' },
-            { id: 177, title: 'دفاع لوژین', author: 'ولادیمیر نابوکوف', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 280, genre: 'رمان', nationality: 'روسیه' },
-            { id: 178, title: 'ابشالوم، ابشالوم!', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 470, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 179, title: 'روشنایی ماه اوت', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 520, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 180, title: 'حریم', author: 'ویلیام فاکنر', translator: 'فرهاد غبرایی', publisher: 'نیلوفر', pages: 340, genre: 'رمان', nationality: 'آمریکا' },
-            { id: 181, title: 'بازمانده روز', author: 'کازوئو ایشی‌گورو', translator: 'نجف دریابندری', publisher: 'کارنامه', pages: 310, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 182, title: 'هرگز رهایم مکن', author: 'کازوئو ایشی‌گورو', translator: 'مهدی غبرایی', publisher: 'افق', pages: 350, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 183, title: 'غول مدفون', author: 'کازوئو ایشی‌گورو', translator: 'امیرمهدی حقیقت', publisher: 'چشمه', pages: 340, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 184, title: 'خداحافظ گاری کوپر', author: 'رومن گاری', translator: 'سروش حبیبی', publisher: 'نیلوفر', pages: 280, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 185, title: 'زندگی در پیش رو', author: 'رومن گاری', translator: 'لیلی گلستان', publisher: 'امیرکبیر', pages: 250, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 186, title: 'میعاد در سپیده‌دم', author: 'رومن گاری', translator: 'مهدی غبرایی', publisher: 'کتاب‌سرای تندیس', pages: 410, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 187, title: 'سیمای زنی در میان جمع', author: 'هاینریش بل', translator: 'مرتضی کلانتریان', publisher: 'آگه', pages: 450, genre: 'رمان', nationality: 'آلمان' },
-            { id: 188, title: 'قطار به موقع رسید', author: 'هاینریش بل', translator: 'کیکاووس جهانداری', publisher: 'چشمه', pages: 180, genre: 'رمان', nationality: 'آلمان' },
-            { id: 189, title: 'طبل حلبی', author: 'گونتر گراس', translator: 'عبدالرحمن صدریه', publisher: 'نیلوفر', pages: 720, genre: 'رمان', nationality: 'آلمان' },
-            { id: 190, title: 'موش و گربه', author: 'گونتر گراس', translator: 'کامران جمالی', publisher: 'نیلوفر', pages: 210, genre: 'رمان', nationality: 'آلمان' },
-            { id: 191, title: 'سال‌های سگ', author: 'گونتر گراس', translator: 'حسن نقره‌چی', publisher: 'نیلوفر', pages: 680, genre: 'رمان', nationality: 'آلمان' },
-            { id: 192, title: 'مرد بدون ویژگی‌ها', author: 'روبرت موزیل', translator: 'محمود حدادی', publisher: 'نیلوفر', pages: 1200, genre: 'رمان', nationality: 'اتریش' },
-            { id: 193, title: 'کیمیاگر', author: 'پائولو کوئیلو', translator: 'آرش حجازی', publisher: 'کاروان', pages: 220, genre: 'رمان', nationality: 'برزیل' },
-            { id: 194, title: 'ملت عشق', author: 'الیف شافاک', translator: 'ارسلان فصیحی', publisher: 'ققنوس', pages: 510, genre: 'رمان', nationality: 'ترکیه' },
-            { id: 195, title: 'دستیار', author: 'روبرت والزر', translator: 'ناصر غیاثی', publisher: 'چشمه', pages: 290, genre: 'رمان', nationality: 'سوئیس' },
-            { id: 196, title: 'بیابان تاتارها', author: 'دینو بوتزاتی', translator: 'سروش حبیبی', publisher: 'کتاب خورشید', pages: 260, genre: 'رمان', nationality: 'ایتالیا' },
-            { id: 197, title: 'شطرنج‌‌باز', author: 'اشتفان تسوایگ', translator: 'علی‌اصغر حداد', publisher: 'ماهی', pages: 110, genre: 'داستان کوتاه', nationality: 'اتریش' },
-            { id: 198, title: 'دنیای دیروز', author: 'اشتفان تسوایگ', translator: 'مهشید میرمعزی', publisher: 'ثالث', pages: 480, genre: 'زندگی‌نامه', nationality: 'اتریش' },
-            { id: 199, title: 'وجدان زنو', author: 'ایتالو اسوو', translator: 'مرتضی کلانتریان', publisher: 'آگه', pages: 510, genre: 'رمان', nationality: 'ایتالیا' },
-            { id: 200, title: 'عشق اول', author: 'ایوان تورگنیف', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 140, genre: 'رمان', nationality: 'روسیه' },
-            { id: 201, title: 'پدران و پسران', author: 'ایوان تورگنیف', translator: 'مهری آهی', publisher: 'ناهید', pages: 320, genre: 'رمان', nationality: 'روسیه' },
-            { id: 202, title: 'آبلوموف', author: 'ایوان گنچاروف', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 650, genre: 'رمان', nationality: 'روسیه' },
-            { id: 203, title: 'مرگ قسطی', author: 'لویی فردینان سلین', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 680, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 204, title: 'گارد سفید', author: 'میخائیل بولگاکف', translator: 'پروانه فخام‌زاده', publisher: 'نشر نو', pages: 410, genre: 'رمان', nationality: 'روسیه' },
-            { id: 205, title: 'مرفین', author: 'میخائیل بولگاکف', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 110, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 206, title: 'انسان در جستجوی معنا', author: 'ویکتور فرانکل', translator: 'نهضت صالحیان', publisher: 'درسا', pages: 210, genre: 'روان‌شناسی', nationality: 'اتریش' },
-            { id: 207, title: 'انسان خردمند', author: 'یووال نوح هراری', translator: 'نیک گرگین', publisher: 'فرهنگ نشر نو', pages: 620, genre: 'جامعه‌شناسی', nationality: 'اسرائیل' },
-            { id: 208, title: 'تاریخ جنون', author: 'میشل فوکو', translator: 'فاطمه ولیانی', publisher: 'هرمس', pages: 410, genre: 'فلسفه', nationality: 'فرانسه' },
-            { id: 209, title: 'مراقبت و تنبیه', author: 'میشل فوکو', translator: 'نیکو سرخوش', publisher: 'نشر نی', pages: 430, genre: 'فلسفه', nationality: 'فرانسه' },
-            { id: 210, title: 'سرمایه (جلد اول)', author: 'کارل مارکس', translator: 'حسن مرتضوی', publisher: 'لاهیتا', pages: 950, genre: 'فلسفه سیاسی', nationality: 'آلمان' },
-            { id: 211, title: 'لویاتان', author: 'توماس هابز', translator: 'حسین بشیریه', publisher: 'نشر نی', pages: 710, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
-            { id: 212, title: 'تأملات', author: 'مارکوس اورلیوس', translator: 'عرفان ثابتی', publisher: 'ققنوس', pages: 220, genre: 'فلسفه', nationality: 'روم' },
-            { id: 213, title: 'درباره آزادی', author: 'جان استوارت میل', translator: 'جواد شیخ‌الاسلامی', publisher: 'علمی فرهنگی', pages: 250, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
-            { id: 214, title: 'فلسفه تاریخ', author: 'گئورگ ویلهلم فریدریش هگل', translator: 'محمود عنایت', publisher: 'شفیعی', pages: 410, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 215, title: 'هستی و زمان', author: 'مارتین هایدگر', translator: 'سیاوش جمادی', publisher: 'ققنوس', pages: 850, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 216, title: 'نقد عقل محض', author: 'ایمانوئل کانت', translator: 'بهروز نظری', publisher: 'ققنوس', pages: 920, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 217, title: 'سیاست', author: 'ارسطو', translator: 'حمید عنایت', publisher: 'خوارزمی', pages: 390, genre: 'فلسفه سیاسی', nationality: 'یونان' },
-            { id: 218, title: 'اخلاق نیکوماخوسی', author: 'ارسطو', translator: 'محمدحسن لطفی', publisher: 'طرح نو', pages: 410, genre: 'فلسفه', nationality: 'یونان' },
-            { id: 219, title: 'شاهنامه', author: 'فردوسی', translator: 'تصحیح جلال خالقی مطلق', publisher: 'دایره المعارف', pages: 3500, genre: 'شعر', nationality: 'ایران' },
-            { id: 220, title: 'هزار و یک شب', author: 'نامشخص', translator: 'عبداللطیف طسوجی', publisher: 'هرمس', pages: 1800, genre: 'داستان کوتاه', nationality: 'ایران/عربی' },
-            { id: 221, title: 'تاریخ بیهقی', author: 'ابوالفضل بیهقی', translator: 'تصحیح علی‌اکبر فیاض', publisher: 'علم', pages: 1100, genre: 'تاریخی', nationality: 'ایران' },
-            { id: 222, title: 'ما', author: 'یوگنی زامیاتین', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 290, genre: 'رمان', nationality: 'روسیه' },
-            { id: 223, title: 'کوتوله', author: 'پار لاگرکویست', translator: 'حسین درویش', publisher: 'نگاه', pages: 210, genre: 'رمان', nationality: 'سوئد' },
-            { id: 224, title: 'دن آرام (۴ جلد)', author: 'میخائیل شولوخوف', translator: 'م.ا. به‌آذین', publisher: 'فردوس', pages: 2100, genre: 'رمان', nationality: 'روسیه' },
-            { id: 225, title: 'خاطرات یک کشیش روستا', author: 'ژرژ برنانوس', translator: 'قاسم غریفی', publisher: 'نیلوفر', pages: 340, genre: 'رمان', nationality: 'فرانسه' },
-            { id: 226, title: 'سیلماریلیون', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 550, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 227, title: 'ارباب حلقه‌ها (۳ جلد)', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 1400, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 228, title: 'هابیت', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 420, genre: 'رمان', nationality: 'انگلیس' },
-            { id: 229, title: 'هنر جنگ', author: 'سون تزو', translator: 'حسن حبیبی', publisher: 'ققنوس', pages: 120, genre: 'فلسفه', nationality: 'چین' },
-            { id: 230, title: 'مکبث', author: 'ویلیام شکسپیر', translator: 'داریوش آشوری', publisher: 'آگه', pages: 180, genre: 'نمایشنامه', nationality: 'انگلیس' },
-            { id: 231, title: 'اتلو', author: 'ویلیام شکسپیر', translator: 'م.ا. به‌آذین', publisher: 'نیلوفر', pages: 190, genre: 'نمایشنامه', nationality: 'انگلیس' },
-            { id: 232, title: 'شاه لیر', author: 'ویلیام شکسپیر', translator: 'جواد پیمان', publisher: 'علمی فرهنگی', pages: 210, genre: 'نمایشنامه', nationality: 'انگلیس' },
-            { id: 233, title: 'بهشت گمشده', author: 'جان میلتون', translator: 'شجاع‌الدین شفا', publisher: 'امیرکبیر', pages: 610, genre: 'شعر', nationality: 'انگلیس' },
-            { id: 235, title: 'سنگ صبور', author: 'صادق چوبک', translator: 'تألیفی', publisher: 'جاویدان', pages: 410, genre: 'رمان', nationality: 'ایران' },
-            { id: 236, title: 'شازده احتجاب', author: 'هوشنگ گلشیری', translator: 'تألیفی', publisher: 'نیلوفر', pages: 120, genre: 'رمان', nationality: 'ایران' },
-            { id: 237, title: 'سووشون', author: 'سیمین دانشور', translator: 'تألیفی', publisher: 'خوارزمی', pages: 310, genre: 'رمان', nationality: 'ایران' },
-            { id: 241, title: 'زنان بدون مردان', author: 'شهرنوش پارسی‌پور', translator: 'تألیفی', publisher: 'علم', pages: 180, genre: 'رمان', nationality: 'ایران' }
+            { id: 33, title: 'کتاب خنده و فراموشی', author: 'میلان کوندرا', translator: 'فروغ پوریاوری', publisher: 'نشر روشنگران', pages: 360, genre: 'رمان', nationality: 'چک' },
+            { id: 34, title: 'آمریکا', author: 'فرانتس کافکا', translator: 'علی‌اصغر حداد', publisher: 'نشر ماهی', pages: 368, genre: 'رمان', nationality: 'اتریش' },
+            { id: 35, title: 'همسر مردی دیگر و شوهر زیر تخت', author: 'فئودور داستایوفسکی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 112, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 36, title: 'قصه‌های سواستوپل', author: 'لئو تولستوی', translator: 'سروش حبیبی', publisher: 'نشر نی', pages: 184, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 37, title: 'قرارداد اجتماعی', author: 'ژان ژاک روسو', translator: 'مرتضی کلانتریان', publisher: 'نشر آگه', pages: 248, genre: 'فلسفه سیاسی', nationality: 'سوئیس' },
+            { id: 38, title: 'دماغ', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 88, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 39, title: 'روزگار سپری‌شده مردم سالخورده', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 1200, genre: 'رمان', nationality: 'ایران' },
+            { id: 40, title: 'زایش تراژدی', author: 'فریدریش نیچه', translator: 'سیدرضا ولی‌یاری', publisher: 'نشر مرکز', pages: 264, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 41, title: 'آدم اول', author: 'آلبر کامو', translator: 'منوچهر بدیعی', publisher: 'انتشارات نیلوفر', pages: 360, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 42, title: 'هنر چیست؟', author: 'لئو تولستوی', translator: 'کاوه دهگان', publisher: 'امیرکبیر', pages: 312, genre: 'فلسفه', nationality: 'روسیه' },
+            { id: 43, title: 'نامه به پدر', author: 'فرانتس کافکا', translator: 'فرامرز بهزاد', publisher: 'انتشارات خوارزمی', pages: 128, genre: 'زندگی‌نامه', nationality: 'اتریش' },
+            { id: 44, title: 'بوریس گودونوف', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', publisher: 'نشر هرمس', pages: 216, genre: 'نمایشنامه', nationality: 'روسیه' },
+            { id: 45, title: 'در جستجوی نان', author: 'ماکسیم گورکی', translator: 'احمد صادق', publisher: 'انتشارات نگاه', pages: 416, genre: 'زندگی‌نامه', nationality: 'روسیه' },
+            { id: 46, title: 'امیل', author: 'ژان ژاک روسو', translator: 'غلامحسین زیرک‌زاده', publisher: 'نشر ناهید', pages: 520, genre: 'فلسفه', nationality: 'سوئیس' },
+            { id: 47, title: 'کوری', author: 'ژوزه ساراماگو', translator: 'مینو مشیری', publisher: 'نشر علم', pages: 360, genre: 'رمان', nationality: 'پرتغال' },
+            { id: 48, title: 'پروین دختر ساسان', author: 'صادق هدایت', translator: 'تألیفی', publisher: 'نشر مجید', pages: 112, genre: 'نمایشنامه', nationality: 'ایران' },
+            { id: 49, title: 'دجال', author: 'فریدریش نیچه', translator: 'عبدالعلی دستغیب', publisher: 'نشر پرسش', pages: 160, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 50, title: 'مرگ الیویه بکای', author: 'امیل زولا', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 120, genre: 'داستان کوتاه', nationality: 'فرانسه' },
+            { id: 51, title: 'روسپی بزرگوار', author: 'ژان پل سارتر', translator: 'عبدالحسین نوشین', publisher: 'نشر قطره', pages: 110, genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 52, title: 'نامه‌های داستایوفسکی', author: 'فئودور داستایوفسکی', translator: 'اصغر رستگار', publisher: 'انتشارات نگاه', pages: 512, genre: 'زندگی‌نامه', nationality: 'روسیه' },
+            { id: 53, title: 'ملکوت خداوند درون شماست', author: 'لئو تولستوی', translator: 'شهرام نقش‌تبریزی', publisher: 'نشر نی', pages: 360, genre: 'فلسفه دینی', nationality: 'روسیه' },
+            { id: 54, title: 'داستان‌های بلکین', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌‌برآب', publisher: 'نشر هرمس', pages: 190, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 55, title: 'کالسکه', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 72, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 56, title: 'همه پسران من', author: 'آرتور میلر', translator: 'حسن ملکی', publisher: 'نشر قطره', pages: 160, genre: 'نمایشنامه', nationality: 'آمریکا' },
+            { id: 57, title: 'سلوک', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 224, genre: 'رمان', nationality: 'ایران' },
+            { id: 58, title: 'اینک آن انسان', author: 'فریدریش نیچه', translator: 'بهروز صفدری', publisher: 'نشر بازتاب نگار', pages: 208, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 59, title: 'سوارکار مفرغی', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', publisher: 'نشر هرمس', pages: 120, genre: 'شعر', nationality: 'روسیه' },
+            { id: 60, title: 'وی', author: 'نیکلای گوگول', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 96, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 61, title: 'دانشکده‌های من', author: 'ماکسیم گورکی', translator: 'علی مازندرانی', publisher: 'انتشارات نگاه', pages: 300, genre: 'زندگی‌نامه', nationality: 'روسیه' },
+            { id: 62, title: 'پاییز پدرسالار', author: 'گابریل گارسیا مارکز', translator: 'حسین مهری', publisher: 'امیرکبیر', pages: 320, genre: 'رمان', nationality: 'کلمبیا' },
+            { id: 63, title: 'ژرمینال', author: 'امیل زولا', translator: 'سروش حبیبی', publisher: 'انتشارات نیلوفر', pages: 650, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 64, title: 'اراده معطوف به قدرت', author: 'فریدریش نیچه', translator: 'مجید شریف', publisher: 'نشر جامی', pages: 800, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 65, title: 'گوشه‌نشینان آلتونا', author: 'ژان پل سارتر', translator: 'ابوالحسن نجفی', publisher: 'انتشارات نیلوفر', pages: 350, genre: 'نمایشنامه', nationality: 'فرانسه' },
+            { id: 66, title: 'وغ‌وغ ساهاب', author: 'صادق هدایت', translator: 'تألیفی', publisher: 'نشر مجید', pages: 180, genre: 'داستان کوتاه', nationality: 'ایران' },
+            { id: 67, title: 'رویاهای یک رهگذر تنها', author: 'ژان ژاک روسو', translator: 'مهستی بحرینی', publisher: 'انتشارات نیلوفر', pages: 200, genre: 'فلسفه', nationality: 'سوئیس' },
+            { id: 68, title: 'زندگی کلیم سامگین', author: 'ماکسیم گورکی', translator: 'علی‌اصغر خبره‌زاده', publisher: 'انتشارات نگاه', pages: 1200, genre: 'رمان', nationality: 'روسیه' },
+            { id: 69, title: 'صد سال تنهایی', author: 'گابریل گارسیا مارکز', translator: 'بهمن فرزانه', publisher: 'امیرکبیر', pages: 400, genre: 'رمان', nationality: 'کلمبیا' },
+            { id: 70, title: 'سور بز', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'نشر علم', pages: 650, genre: 'رمان', nationality: 'پرو' },
+            { id: 71, title: 'بینایی', author: 'ژوزه ساراماگو', translator: 'اسدالله امرایی', publisher: 'نشر مروارید', pages: 350, genre: 'رمان', nationality: 'پرتغال' },
+            { id: 72, title: 'رساله الهی-سیاسی', author: 'باروخ اسپینوزا', translator: 'علی فردوسی', publisher: 'شرکت سهامی انتشار', pages: 480, genre: 'فلسفه سیاسی', nationality: 'هلند' },
+            { id: 73, title: 'هنرمند گرسنگی', author: 'فرانتس کافکا', translator: 'علی‌اصغر حداد', publisher: 'نشر ماهی', pages: 80, genre: 'داستان کوتاه', nationality: 'اتریش' },
+            { id: 74, title: 'طریق بسمل', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 140, genre: 'رمان', nationality: 'ایران' },
+            { id: 75, title: 'موهبت آزادی', author: 'آیزایا برلین', translator: 'عزت‌الله فولادوند', publisher: 'نشر ماهی', pages: 450, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
+            { id: 76, title: 'کلیدر (جلدهای پایانی)', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'فرهنگ معاصر', pages: 2000, genre: 'رمان', nationality: 'ایران' },
+            { id: 77, title: 'وضع بشر', author: 'هانا آرنت', translator: 'مسعود علیا', publisher: 'نشر ققنوس', pages: 520, genre: 'فلسفه سیاسی', nationality: 'آلمان' },
+            { id: 78, title: 'مفهوم اضطراب', author: 'سورن کی‌یرکگور', translator: 'صالح نجفی', publisher: 'نشر مرکز', pages: 310, genre: 'فلسفه', nationality: 'دانمارک' },
+            { id: 79, title: 'خورشید همچنان می‌دمد', author: 'ارنست همینگوی', translator: 'احمد کسایی‌‌پور', publisher: 'هرمس', pages: 320, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 80, title: 'برف‌های کلیمانجارو', author: 'ارنست همینگوی', translator: 'اسدالله امرایی', publisher: 'افق', pages: 210, genre: 'داستان کوتاه', nationality: 'آمریکا' },
+            { id: 81, title: 'داشتن و نداشتن', author: 'ارنست همینگوی', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 280, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 82, title: 'بینوایان', author: 'ویکتور هوگو', translator: 'حسینقلی مستعان', publisher: 'امیرکبیر', pages: 1650, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 83, title: 'گوژپشت نتردام', author: 'ویکتور هوگو', translator: 'جواد محیی', publisher: 'جاودان خرد', pages: 620, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 84, title: 'مردی که می‌خندد', author: 'ویکتور هوگو', translator: 'رضا فکور', publisher: 'نگاه', pages: 550, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 85, title: 'کارگران دریا', author: 'ویکتور هوگو', translator: 'محمد قاضی', publisher: 'نگاه', pages: 480, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 86, title: 'نود و سه', author: 'ویکتور هوگو', translator: 'محمد قاضی', publisher: 'نگاه', pages: 510, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 87, title: 'دیوید کاپرفیلد', author: 'چارلز دیکنز', translator: 'مسعود رجب‌نیا', publisher: 'خوارزمی', pages: 850, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 88, title: 'اولیور توئیست', author: 'چارلز دیکنز', translator: 'محمدرضا جعفری', publisher: 'نشر نو', pages: 420, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 89, title: 'مروارید', author: 'جان اشتاین‌بک', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 120, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 90, title: 'در نبردی مشکوک (مزدور)', author: 'جان اشتاین‌بک', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 410, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 91, title: 'دشت بهشت', author: 'جان اشتاین‌بک', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 290, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 92, title: 'به خدای ناشناخته', author: 'جان اشتاین‌بک', translator: 'شهرزاد لولاچی', publisher: 'افق', pages: 350, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 93, title: 'راسته کنروسازی', author: 'جان اشتاین‌بک', translator: 'سیروس طاهباز', publisher: 'ماهی', pages: 210, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 94, title: 'تورتیلا فلت', author: 'جان اشتاین‌بک', translator: 'صفدر تقی‌زاده', publisher: 'علمی فرهنگی', pages: 280, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 95, title: 'دزیره', author: 'آن ماری سلینکو', translator: 'پرویز شهدی', publisher: 'نشر مجید', pages: 710, genre: 'رمان', nationality: 'اتریش' },
+            { id: 96, title: 'آس و پاس در پاریس و لندن', author: 'جورج اورول', translator: 'بهمن دارالشفایی', publisher: 'ماهی', pages: 250, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 97, title: 'روزهای برمه', author: 'جورج اورول', translator: 'زهرا کریمی', publisher: 'نشر مجید', pages: 340, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 98, title: 'هوای تازه', author: 'جورج اورول', translator: 'الهه هاشمی', publisher: 'مجید', pages: 320, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 99, title: 'به سوی کاتالونیا', author: 'جورج اورول', translator: 'تورج دارایی', publisher: 'علمی فرهنگی', pages: 290, genre: 'زندگی‌نامه', nationality: 'انگلیس' },
+            { id: 100, title: 'تس دوربرویل', author: 'توماس هاردی', translator: 'ابراهیم یونسی', publisher: 'نشر نو', pages: 580, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 101, title: 'جود گمنام', author: 'توماس هاردی', translator: 'ابراهیم یونسی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 102, title: 'مادام بوواری', author: 'گوستاو فلوبر', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 480, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 103, title: 'تربیت احساسات', author: 'گوستاو فلوبر', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 520, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 104, title: 'بابا گوریو', author: 'انوره دو بالزاک', translator: 'م.ا. به‌آذین', publisher: 'نیلوفر', pages: 350, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 105, title: 'اوژنی گرانده', author: 'انوره دو بالزاک', translator: 'عبدالله توکل', publisher: 'ناهید', pages: 290, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 106, title: 'چرم ساغری', author: 'انوره دو بالزاک', translator: 'محمود اعتمادزاده', publisher: 'ناهید', pages: 310, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 107, title: 'سرخ و سیاه', author: 'استاندال', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 720, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 108, title: 'صومعه پارم', author: 'استاندال', translator: 'اردشیر نیک‌پور', publisher: 'نیلوفر', pages: 680, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 109, title: 'کنت مونت کریستو', author: 'الکساندر دوما', translator: 'محسن فرزاد', publisher: 'افق', pages: 1200, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 110, title: 'سه تفنگدار', author: 'الکساندر دوما', translator: 'محمدطاهر میرزا', publisher: 'هرمس', pages: 1150, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 111, title: 'در جستجوی زمان از دست رفته', author: 'مارسل پروست', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 3500, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 112, title: 'سفر به انتهای شب', author: 'لویی فردینان سلین', translator: 'فرهاد غبرایی', publisher: 'جامی', pages: 610, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 113, title: 'دن کیشوت', author: 'میگل د سروانتس', translator: 'محمد قاضی', publisher: 'ثالث', pages: 1300, genre: 'رمان', nationality: 'اسپانیا' },
+            { id: 114, title: 'گرگ بیابان', author: 'هرمان هسه', translator: 'قاسم کبیری', publisher: 'فردوس', pages: 320, genre: 'رمان', nationality: 'آلمان' },
+            { id: 115, title: 'کوه جادو', author: 'توماس مان', translator: 'حسن نکوروح', publisher: 'نگاه', pages: 950, genre: 'رمان', nationality: 'آلمان' },
+            { id: 116, title: 'بودنبروک‌ها', author: 'توماس مان', translator: 'علی‌اصغر حداد', publisher: 'ماهی', pages: 850, genre: 'رمان', nationality: 'آلمان' },
+            { id: 117, title: 'مسیح باز مصلوب', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', publisher: 'خوارزمی', pages: 550, genre: 'رمان', nationality: 'یونان' },
+            { id: 118, title: 'آخرین وسوسه مسیح', author: 'نیکوس کازانتزاکیس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'یونان' },
+            { id: 119, title: 'آزادی یا مرگ', author: 'نیکوس کازانتزاکیس', translator: 'محمد قاضی', publisher: 'خوارزمی', pages: 580, genre: 'رمان', nationality: 'یونان' },
+            { id: 120, title: 'گزارش به گرکو', author: 'نیکوس کازانتزاکیس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 670, genre: 'زندگی‌نامه', nationality: 'یونان' },
+            { id: 121, title: 'نام گل سرخ', author: 'اومبرتو اکو', translator: 'شهرام طاهری', publisher: 'شباویز', pages: 650, genre: 'رمان', nationality: 'ایتالیا' },
+            { id: 122, title: 'آونگ فوکو', author: 'اومبرتو اکو', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 800, genre: 'رمان', nationality: 'ایتالیا' },
+            { id: 123, title: 'اولیس', author: 'جیمز جویس', translator: 'اکرم پدرام‌نیا', publisher: 'نیلوفر', pages: 1100, genre: 'رمان', nationality: 'ایرلند' },
+            { id: 124, title: 'دوبلینی‌ها', author: 'جیمز جویس', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 290, genre: 'داستان کوتاه', nationality: 'ایرلند' },
+            { id: 125, title: 'سیمای مرد هنرمند در جوانی', author: 'جیمز جویس', translator: 'منوچهر بدیعی', publisher: 'نیلوفر', pages: 350, genre: 'رمان', nationality: 'ایرلند' },
+            { id: 126, title: 'خانم دالووی', author: 'ویرجینیا وولف', translator: 'فرزانه طاهری', publisher: 'نیلوفر', pages: 260, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 127, title: 'اتاقی از آن خود', author: 'ویرجینیا وولف', translator: 'صفورا نوربخش', publisher: 'نیلوفر', pages: 180, genre: 'فلسفه', nationality: 'انگلیس' },
+            { id: 128, title: 'تصویر دوریان گری', author: 'اسکار وایلد', translator: 'ابوالحسن تهامی', publisher: 'نگاه', pages: 310, genre: 'رمان', nationality: 'ایرلند' },
+            { id: 129, title: 'اهمیت ارنست بودن', author: 'اسکار وایلد', translator: 'ایوب آقاخانی', publisher: 'قطره', pages: 120, genre: 'نمایشنامه', nationality: 'ایرلند' },
+            { id: 130, title: 'غرور و تعصب', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 450, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 131, title: 'اما', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 520, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 132, title: 'عقل و احساس', author: 'جین آستن', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 410, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 133, title: 'جین ایر', author: 'شارلوت برونته', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 620, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 134, title: 'موبی دیک', author: 'هرمان ملویل', translator: 'پرویز داریوش', publisher: 'امیرکبیر', pages: 850, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 135, title: 'ماجراهای هاکلبری فین', author: 'مارک تواین', translator: 'نجف دریابندری', publisher: 'خوارزمی', pages: 420, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 136, title: 'کشتن مرغ مینا', author: 'هارپر لی', translator: 'فخرالدین میررمضانی', publisher: 'امیرکبیر', pages: 380, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 137, title: 'سلاخ‌خانه شماره پنج', author: 'کورت ونه‌گوت', translator: 'علی‌اصغر بهرامی', publisher: 'روشنگران', pages: 270, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 138, title: 'گهواره گربه', author: 'کورت ونه‌گوت', translator: 'علی‌اصغر بهرامی', publisher: 'افق', pages: 290, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 139, title: 'تبصره ۲۲', author: 'جوزف هلر', translator: 'احسان نوروزی', publisher: 'چشمه', pages: 540, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 140, title: 'گفتگو در کاتدرال', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'لوح فکر', pages: 710, genre: 'رمان', nationality: 'پرو' },
+            { id: 141, title: 'عصر قهرمان', author: 'ماریو بارگاس یوسا', translator: 'مهدی غبرایی', publisher: 'چشمه', pages: 450, genre: 'رمان', nationality: 'پرو' },
+            { id: 142, title: 'جنگ آخرالزمان', author: 'ماریو بارگاس یوسا', translator: 'عبدالله کوثری', publisher: 'آگه', pages: 850, genre: 'رمان', nationality: 'پرو' },
+            { id: 143, title: 'مرگ آرتمیو کروز', author: 'کارلوس فوئنتس', translator: 'مهدی سحابی', publisher: 'تندر', pages: 380, genre: 'رمان', nationality: 'مکزیک' },
+            { id: 144, title: 'لی‌‌لی‌بازی', author: 'خولیو کورتاسار', translator: 'کیومرث پارسای', publisher: 'آریابان', pages: 750, genre: 'رمان', nationality: 'آرژانتین' },
+            { id: 145, title: 'پدرو پارامو', author: 'خوان رولفو', translator: 'احمد گلشیری', publisher: 'آفرینگان', pages: 180, genre: 'رمان', nationality: 'مکزیک' },
+            { id: 146, title: 'خانه ارواح', author: 'ایزابل آلنده', translator: 'حشمت کامرانی', publisher: 'قطره', pages: 540, genre: 'رمان', nationality: 'شیلی' },
+            { id: 147, title: 'دنیای قشنگ نو', author: 'آلدوس هاکسلی', translator: 'سعید حمیدیان', publisher: 'نیلوفر', pages: 290, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 148, title: 'فارنهایت ۴۵۱', author: 'ری بردبری', translator: 'علی شیعه‌علی', publisher: 'سبزان', pages: 220, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 149, title: 'سرگذشت ندیمه', author: 'مارگارت اتوود', translator: 'سهیل سمی', publisher: 'ققنوس', pages: 380, genre: 'رمان', nationality: 'کانادا' },
+            { id: 150, title: 'کافکا در کرانه', author: 'هاروکی موراکامی', translator: 'مهدی غبرایی', publisher: 'نیلوفر', pages: 610, genre: 'رمان', nationality: 'ژاپن' },
+            { id: 151, title: 'جنگل نروژی', author: 'هاروکی موراکامی', translator: 'مهدی غبرایی', publisher: 'نیکا', pages: 420, genre: 'رمان', nationality: 'ژاپن' },
+            { id: 152, title: 'تعقیب گوسفند وحشی', author: 'هاروکی موراکامی', translator: 'محمود مرادی', publisher: 'ثالث', pages: 350, genre: 'رمان', nationality: 'ژاپن' },
+            { id: 153, title: 'نام من سرخ', author: 'اورهان پاموک', translator: 'عین‌له غریب', publisher: 'چشمه', pages: 580, genre: 'رمان', nationality: 'ترکیه' },
+            { id: 154, title: 'موزه معصومیت', author: 'اورهان پاموک', translator: 'مریم طباطبایی', publisher: 'پوینده', pages: 650, genre: 'رمان', nationality: 'ترکیه' },
+            { id: 155, title: 'قلعه سفید', author: 'اورهان پاموک', translator: 'ارسلان فصیحی', publisher: 'ققنوس', pages: 240, genre: 'رمان', nationality: 'ترکیه' },
+            { id: 156, title: 'بار هستی', author: 'میلان کوندرا', translator: 'پرویز همایون‌پور', publisher: 'قطره', pages: 320, genre: 'رمان', nationality: 'چک' },
+            { id: 157, title: 'شوخی', author: 'میلان کوندرا', translator: 'فروغ پوریاوری', publisher: 'روشنگران', pages: 390, genre: 'رمان', nationality: 'چک' },
+            { id: 158, title: 'جاودانگی', author: 'میلان کوندرا', translator: 'حشمت کامرانی', publisher: 'قطره', pages: 410, genre: 'رمان', nationality: 'چک' },
+            { id: 159, title: 'نانا', author: 'امیل زولا', translator: 'علی‌اکبر کسمایی', publisher: 'امیرکبیر', pages: 450, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 160, title: 'پول', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 520, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 161, title: 'شاهکار', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 490, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 162, title: 'لولیتا', author: 'ولادیمیر نابوکوف', translator: 'اکرم پدرام‌نیا', publisher: 'زریاب', pages: 420, genre: 'رمان', nationality: 'روسیه' },
+            { id: 163, title: 'دعوت به مراسم گردن‌زنی', author: 'ولادیمیر نابوکوف', translator: 'احمد اخوت', publisher: 'فردا', pages: 250, genre: 'رمان', nationality: 'روسیه' },
+            { id: 164, title: 'دفاع لوژین', author: 'ولادیمیر نابوکوف', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 280, genre: 'رمان', nationality: 'روسیه' },
+            { id: 165, title: 'ابشالوم، ابشالوم!', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 470, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 166, title: 'روشنایی ماه اوت', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 520, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 167, title: 'حریم', author: 'ویلیام فاکنر', translator: 'فرهاد غبرایی', publisher: 'نیلوفر', pages: 340, genre: 'رمان', nationality: 'آمریکا' },
+            { id: 168, title: 'بازمانده روز', author: 'کازوئو ایشی‌گورو', translator: 'نجف دریابندری', publisher: 'کارنامه', pages: 310, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 169, title: 'هرگز رهایم مکن', author: 'کازوئو ایشی‌گورو', translator: 'مهدی غبرایی', publisher: 'افق', pages: 350, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 170, title: 'غول مدفون', author: 'کازوئو ایشی‌گورو', translator: 'امیرمهدی حقیقت', publisher: 'چشمه', pages: 340, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 171, title: 'خداحافظ گاری کوپر', author: 'رومن گاری', translator: 'سروش حبیبی', publisher: 'نیلوفر', pages: 280, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 172, title: 'زندگی در پیش رو', author: 'رومن گاری', translator: 'لیلی گلستان', publisher: 'امیرکبیر', pages: 250, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 173, title: 'میعاد در سپیده‌دم', author: 'رومن گاری', translator: 'مهدی غبرایی', publisher: 'کتاب‌سرای تندیس', pages: 410, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 174, title: 'سیمای زنی در میان جمع', author: 'هاینریش بل', translator: 'مرتضی کلانتریان', publisher: 'آگه', pages: 450, genre: 'رمان', nationality: 'آلمان' },
+            { id: 175, title: 'قطار به موقع رسید', author: 'هاینریش بل', translator: 'کیکاووس جهانداری', publisher: 'چشمه', pages: 180, genre: 'رمان', nationality: 'آلمان' },
+            { id: 176, title: 'طبل حلبی', author: 'گونتر گراس', translator: 'عبدالرحمن صدریه', publisher: 'نیلوفر', pages: 720, genre: 'رمان', nationality: 'آلمان' },
+            { id: 177, title: 'موش و گربه', author: 'گونتر گراس', translator: 'کامران جمالی', publisher: 'نیلوفر', pages: 210, genre: 'رمان', nationality: 'آلمان' },
+            { id: 178, title: 'سال‌های سگ', author: 'گونتر گراس', translator: 'حسن نقره‌چی', publisher: 'نیلوفر', pages: 680, genre: 'رمان', nationality: 'آلمان' },
+            { id: 179, title: 'مرد بدون ویژگی‌ها', author: 'روبرت موزیل', translator: 'محمود حدادی', publisher: 'نیلوفر', pages: 1200, genre: 'رمان', nationality: 'اتریش' },
+            { id: 180, title: 'کیمیاگر', author: 'پائولو کوئیلو', translator: 'آرش حجازی', publisher: 'کاروان', pages: 220, genre: 'رمان', nationality: 'برزیل' },
+            { id: 181, title: 'ملت عشق', author: 'الیف شافاک', translator: 'ارسلان فصیحی', publisher: 'ققنوس', pages: 510, genre: 'رمان', nationality: 'ترکیه' },
+            { id: 182, title: 'دستیار', author: 'روبرت والزر', translator: 'ناصر غیاثی', publisher: 'چشمه', pages: 290, genre: 'رمان', nationality: 'سوئیس' },
+            { id: 183, title: 'بیابان تاتارها', author: 'دینو بوتزاتی', translator: 'سروش حبیبی', publisher: 'کتاب خورشید', pages: 260, genre: 'رمان', nationality: 'ایتالیا' },
+            { id: 184, title: 'شطرنج‌‌باز', author: 'اشتفان تسوایگ', translator: 'علی‌اصغر حداد', publisher: 'ماهی', pages: 110, genre: 'داستان کوتاه', nationality: 'اتریش' },
+            { id: 185, title: 'دنیای دیروز', author: 'اشتفان تسوایگ', translator: 'مهشید میرمعزی', publisher: 'ثالث', pages: 480, genre: 'زندگی‌نامه', nationality: 'اتریش' },
+            { id: 186, title: 'وجدان زنو', author: 'ایتالو اسوو', translator: 'مرتضی کلانتریان', publisher: 'آگه', pages: 510, genre: 'رمان', nationality: 'ایتالیا' },
+            { id: 187, title: 'عشق اول', author: 'ایوان تورگنیف', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 140, genre: 'رمان', nationality: 'روسیه' },
+            { id: 188, title: 'پدران و پسران', author: 'ایوان تورگنیف', translator: 'مهری آهی', publisher: 'ناهید', pages: 320, genre: 'رمان', nationality: 'روسیه' },
+            { id: 189, title: 'آبلوموف', author: 'ایوان گنچاروف', translator: 'سروش حبیبی', publisher: 'فرهنگ معاصر', pages: 650, genre: 'رمان', nationality: 'روسیه' },
+            { id: 190, title: 'مرگ قسطی', author: 'لویی فردینان سلین', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 680, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 191, title: 'گارد سفید', author: 'میخائیل بولگاکف', translator: 'پروانه فخام‌زاده', publisher: 'نشر نو', pages: 410, genre: 'رمان', nationality: 'روسیه' },
+            { id: 192, title: 'مرفین', author: 'میخائیل بولگاکف', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 110, genre: 'داستان کوتاه', nationality: 'روسیه' },
+            { id: 193, title: 'انسان در جستجوی معنا', author: 'ویکتور فرانکل', translator: 'نهضت صالحیان', publisher: 'درسا', pages: 210, genre: 'روان‌شناسی', nationality: 'اتریش' },
+            { id: 194, title: 'انسان خردمند', author: 'یووال نوح هراری', translator: 'نیک گرگین', publisher: 'فرهنگ نشر نو', pages: 620, genre: 'جامعه‌شناسی', nationality: 'اسرائیل' },
+            { id: 195, title: 'تاریخ جنون', author: 'میشل فوکو', translator: 'فاطمه ولیانی', publisher: 'هرمس', pages: 410, genre: 'فلسفه', nationality: 'فرانسه' },
+            { id: 196, title: 'مراقبت و تنبیه', author: 'میشل فوکو', translator: 'نیکو سرخوش', publisher: 'نشر نی', pages: 430, genre: 'فلسفه', nationality: 'فرانسه' },
+            { id: 197, title: 'سرمایه (جلد اول)', author: 'کارل مارکس', translator: 'حسن مرتضوی', publisher: 'لاهیتا', pages: 950, genre: 'فلسفه سیاسی', nationality: 'آلمان' },
+            { id: 198, title: 'لویاتان', author: 'توماس هابز', translator: 'حسین بشیریه', publisher: 'نشر نی', pages: 710, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
+            { id: 199, title: 'تأملات', author: 'مارکوس اورلیوس', translator: 'عرفان ثابتی', publisher: 'ققنوس', pages: 220, genre: 'فلسفه', nationality: 'روم' },
+            { id: 200, title: 'درباره آزادی', author: 'جان استوارت میل', translator: 'جواد شیخ‌الاسلامی', publisher: 'علمی فرهنگی', pages: 250, genre: 'فلسفه سیاسی', nationality: 'انگلیس' },
+            { id: 201, title: 'فلسفه تاریخ', author: 'گئورگ ویلهلم فریدریش هگل', translator: 'محمود عنایت', publisher: 'شفیعی', pages: 410, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 202, title: 'هستی و زمان', author: 'مارتین هایدگر', translator: 'سیاوش جمادی', publisher: 'ققنوس', pages: 850, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 203, title: 'نقد عقل محض', author: 'ایمانوئل کانت', translator: 'بهروز نظری', publisher: 'ققنوس', pages: 920, genre: 'فلسفه', nationality: 'آلمان' },
+            { id: 204, title: 'سیاست', author: 'ارسطو', translator: 'حمید عنایت', publisher: 'خوارزمی', pages: 390, genre: 'فلسفه سیاسی', nationality: 'یونان' },
+            { id: 205, title: 'اخلاق نیکوماخوسی', author: 'ارسطو', translator: 'محمدحسن لطفی', publisher: 'طرح نو', pages: 410, genre: 'فلسفه', nationality: 'یونان' },
+            { id: 206, title: 'شاهنامه', author: 'فردوسی', translator: 'تصحیح جلال خالقی مطلق', publisher: 'دایره المعارف', pages: 3500, genre: 'شعر', nationality: 'ایران' },
+            { id: 207, title: 'هزار و یک شب', author: 'نامشخص', translator: 'عبداللطیف طسوجی', publisher: 'هرمس', pages: 1800, genre: 'داستان کوتاه', nationality: 'ایران/عربی' },
+            { id: 208, title: 'تاریخ بیهقی', author: 'ابوالفضل بیهقی', translator: 'تصحیح علی‌اکبر فیاض', publisher: 'علم', pages: 1100, genre: 'تاریخی', nationality: 'ایران' },
+            { id: 209, title: 'ما', author: 'یوگنی زامیاتین', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 290, genre: 'رمان', nationality: 'روسیه' },
+            { id: 210, title: 'کوتوله', author: 'پار لاگرکویست', translator: 'حسین درویش', publisher: 'نگاه', pages: 210, genre: 'رمان', nationality: 'سوئد' },
+            { id: 211, title: 'دن آرام (۴ جلد)', author: 'میخائیل شولوخوف', translator: 'م.ا. به‌آذین', publisher: 'فردوس', pages: 2100, genre: 'رمان', nationality: 'روسیه' },
+            { id: 212, title: 'خاطرات یک کشیش روستا', author: 'ژرژ برنانوس', translator: 'قاسم غریفی', publisher: 'نیلوفر', pages: 340, genre: 'رمان', nationality: 'فرانسه' },
+            { id: 213, title: 'سیلماریلیون', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 550, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 214, title: 'ارباب حلقه‌ها (۳ جلد)', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 1400, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 215, title: 'هابیت', author: 'جی. آر. آر. تالکین', translator: 'رضا علیزاده', publisher: 'روزنه', pages: 420, genre: 'رمان', nationality: 'انگلیس' },
+            { id: 216, title: 'هنر جنگ', author: 'سون تزو', translator: 'حسن حبیبی', publisher: 'ققنوس', pages: 120, genre: 'فلسفه', nationality: 'چین' },
+            { id: 217, title: 'مکبث', author: 'ویلیام شکسپیر', translator: 'داریوش آشوری', publisher: 'آگه', pages: 180, genre: 'نمایشنامه', nationality: 'انگلیس' },
+            { id: 218, title: 'اتلو', author: 'ویلیام شکسپیر', translator: 'م.ا. به‌آذین', publisher: 'نیلوفر', pages: 190, genre: 'نمایشنامه', nationality: 'انگلیس' },
+            { id: 219, title: 'شاه لیر', author: 'ویلیام شکسپیر', translator: 'جواد پیمان', publisher: 'علمی فرهنگی', pages: 210, genre: 'نمایشنامه', nationality: 'انگلیس' },
+            { id: 220, title: 'بهشت گمشده', author: 'جان میلتون', translator: 'شجاع‌الدین شفا', publisher: 'امیرکبیر', pages: 610, genre: 'شعر', nationality: 'انگلیس' },
+            { id: 221, title: 'سنگ صبور', author: 'صادق چوبک', translator: 'تألیفی', publisher: 'جاویدان', pages: 410, genre: 'رمان', nationality: 'ایران' },
+            { id: 222, title: 'شازده احتجاب', author: 'هوشنگ گلشیری', translator: 'تألیفی', publisher: 'نیلوفر', pages: 120, genre: 'رمان', nationality: 'ایران' },
+            { id: 223, title: 'سووشون', author: 'سیمین دانشور', translator: 'تألیفی', publisher: 'خوارزمی', pages: 310, genre: 'رمان', nationality: 'ایران' },
+            { id: 224, title: 'زنان بدون مردان', author: 'شهرنوش پارسی‌پور', translator: 'تألیفی', publisher: 'علم', pages: 180, genre: 'رمان', nationality: 'ایران' }
         ];
 
-        // متغیرهای مرتب‌سازی
+        const PERSIAN_ORDINALS = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
+
         let mustReadSortColumn = 'id';
         let mustReadSortOrder = 'asc';
+
+        // حذف برچسب‌های تکراری (بار اول، بار دوم و...) برای یکسان‌سازی عنوان پایه
+        function getBaseTitle(title) {
+            return String(title || '').replace(/\s*\(بار\s+[^)]+\)/g, '').trim();
+        }
 
         function parseReadDate(dateStr) {
             if (!dateStr || typeof dateStr !== 'string') {
@@ -956,6 +1010,22 @@
             const month = parts.length > 1 ? parts[1] : null;
             const day = parts.length > 2 ? parts[2] : null;
             return { year, month, day, full: dateStr };
+        }
+
+        function renderStarsHTML(rating) {
+            if (!rating) {
+                return '<span class="text-xs text-slate-400">بدون امتیاز</span>';
+            }
+            let html = '<span class="inline-flex items-center gap-0.5" title="' + rating + ' از 5 ستاره">';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    html += '<span class="text-amber-400 text-base leading-none">&#9733;</span>';
+                } else {
+                    html += '<span class="text-slate-200 text-base leading-none">&#9733;</span>';
+                }
+            }
+            html += '</span>';
+            return html;
         }
 
         function sortMustReadTable(column) {
@@ -1020,80 +1090,56 @@
                 Chart.defaults.plugins.tooltip.bodyFont = { size: 12 };
             }
 
-            // --- اضافه کردن اطلاعات موجودی کتابخانه و علاقه مندی‌ها ---
-            const notOwnedIds = new Set([
-                110, 129, 130, 132, 133, 135, 143, 148, 153, 154, 158, 159, 160, 163, 168, 172, 173, 174, 177, 
-                178, 179, 181, 185, 188, 198, 199, 204, 205, 208, 215, 216, 217, 218, 219, 220, 224, 225, 
-                226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 242, 243, 244, 246, 247, 
-                249, 250, 251, 252, 253, 254, 255, 256, 259, 260, 261, 262, 263, 265, 267, 268, 269, 271, 
-                272, 273, 274, 275, 276, 277, 278, 279, 280, 282, 284, 285, 286, 289, 290, 291, 292, 293, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305
-            ]);
-            
-            const userRatings = {
-                1: 2, 2: 5, 3: 4, 4: 5, 5: 5, 6: 3, 7: 3, 8: 3, 9: 5, 10: 5, 11: 4, 12: 3, 13: 4, 14: 3, 15: 5, 16: 5, 17: 5, 18: 4, 19: 5, 20: 5,
-                21: 4, 22: 3, 23: 4, 24: 5, 25: 3, 26: 5, 27: 3, 28: 4, 29: 5, 30: 4, 31: 4, 32: 3, 33: 4, 34: 2, 35: 5, 36: 5, 37: 4, 38: 4, 39: 4, 40: 5,
-                41: 4, 42: 4, 43: 4, 44: 4, 45: 4, 46: 4, 47: 4, 48: 5, 49: 4, 50: 4, 51: 4, 52: 4, 53: 5, 54: 4, 55: 4, 56: 5, 57: 3, 58: 5, 59: 4, 60: 4,
-                61: 4, 62: 4, 63: 4, 64: 4, 65: 3, 66: 5, 67: 3, 68: 3, 69: 4, 70: 5, 71: 4, 72: 4, 73: 4, 74: 4, 75: 4, 76: 3, 77: 5, 78: 3, 79: 4, 80: 3,
-                81: 3, 82: 3, 83: 3, 84: 3, 85: 3, 86: 4, 87: 3, 88: 2, 89: 3, 90: 3, 91: 3, 92: 3, 93: 3, 94: 3, 95: 3, 96: 3, 97: 3, 98: 3, 99: 3, 100: 3,
-                101: 3, 102: 3, 103: 4, 104: 4, 105: 4, 106: 4, 107: 5, 108: 5, 109: 5, 110: 5, 111: 5, 112: 5, 113: 3, 114: 3, 115: 5, 116: 5, 117: 5, 118: 5, 119: 5, 120: 5,
-                121: 4, 122: 4, 123: 5, 124: 5, 125: 4, 126: 4, 127: 5, 128: 5, 129: 3, 130: 3, 131: 5, 132: 3, 133: 3, 134: 4, 135: 3, 136: 5, 137: 4, 138: 5, 139: 5, 140: 5,
-                141: 3, 142: 4, 143: 5, 144: 4, 145: 4, 146: 5, 147: 4, 148: 5, 149: 4, 150: 5, 151: 5, 152: 5, 153: 3, 154: 3, 155: 5, 156: 4, 157: 5, 158: 4, 159: 4, 160: 5,
-                161: 5, 162: 5, 163: 5, 164: 4, 165: 5, 166: 5, 167: 5, 168: 5, 169: 5, 170: 3, 171: 5, 172: 3, 173: 3, 174: 4, 175: 5, 176: 5, 177: 4, 178: 4, 179: 5, 180: 5,
-                181: 5, 182: 5, 183: 5, 184: 3, 185: 4, 186: 5, 187: 5, 188: 5, 189: 5, 190: 5, 191: 5, 192: 5, 193: 5, 194: 5, 195: 5, 196: 5, 197: 5, 198: 4, 199: 3, 200: 4,
-                201: 5, 202: 4, 203: 4, 204: 5, 205: 5, 206: 5, 207: 4, 208: 5, 209: 4, 210: 4, 211: 5, 212: 5, 213: 5, 214: 3, 215: 3, 216: 3, 217: 3, 218: 3, 219: 3, 220: 3,
-                221: 4, 222: 5, 223: 5, 224: 5, 225: 4, 226: 4, 227: 4, 228: 5, 229: 4, 230: 3, 231: 3, 232: 3, 233: 3, 234: 3, 235: 3, 236: 3, 237: 5, 238: 4, 239: 5, 240: 4,
-                241: 3, 242: 4, 243: 5, 244: 4, 245: 4, 246: 4, 247: 4, 248: 5, 249: 4, 250: 5, 251: 5, 252: 3, 253: 4, 254: 4, 255: 3, 256: 5, 257: 5, 258: 5, 259: 3, 260: 4,
-                261: 4, 262: 2, 263: 5, 264: 5, 265: 4, 266: 5, 267: 1, 268: 3, 269: 5, 270: 5, 271: 3, 272: 3, 273: 3, 274: 4, 275: 5, 276: 3, 277: 1, 278: 3, 279: 5, 280: 3,
-                281: 5, 282: 3, 283: 5, 284: 4, 285: 4, 286: 3, 287: 5, 289: 5, 290: 2, 291: 5, 292: 3, 293: 3, 294: 5, 295: 5, 296: 3, 297: 4, 298: 3, 299: 3, 300: 3, 301: 5, 302: 5, 303: 4, 304: 4, 305: 4
-            };
-
-            booksData.forEach(book => {
-                book.owned = !notOwnedIds.has(book.id);
-                book.rating = userRatings[book.id] || null;
-            });
-
-            // --- محاسبه خودکار شماره تکرار خوانش برای کتاب‌های یکسان (عنوان + نویسنده) ---
-            const PERSIAN_ORDINALS = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
-            const getBaseTitle = (title) => (title || '').replace(/\s*\(بار\s+[^)]+\)\s*/g, '').trim();
-
-            const processedData = booksData.map(book => {
+            // پردازش داده‌ها، شماره‌گذاری خودکار تکرار خوانش و اتصال موجودی و امتیازها
+            const rawProcessed = booksData.map(book => {
                 const dateInfo = parseReadDate(book.readYear);
+                const baseTitle = getBaseTitle(book.title);
+                const isOwned = !notOwnedIds.has(book.id);
+                const rating = userRatings[book.id] || 0;
                 return {
                     ...book,
                     ...dateInfo,
-                    baseTitle: getBaseTitle(book.title)
+                    baseTitle,
+                    isOwned,
+                    rating
                 };
             });
 
-            // گروه‌بندی کتاب‌های هم‌عنوان و هم‌نویسنده و مرتب‌سازی صعودی بر اساس تاریخ خوانش
-            const bookGroups = {};
-            processedData.forEach(book => {
-                const key = `${book.baseTitle}__${(book.author || '').trim()}`;
-                if (!bookGroups[key]) bookGroups[key] = [];
-                bookGroups[key].push(book);
+            // مرتب‌سازی صعودی (قدیمی به جدید) برای شماره‌گذاری دقیق دفعات مطالعه هر کتاب
+            const chronological = [...rawProcessed].sort((a, b) => {
+                const cmpDate = a.full.localeCompare(b.full);
+                if (cmpDate !== 0) return cmpDate;
+                return a.id - b.id;
             });
 
-            Object.values(bookGroups).forEach(group => {
-                group.sort((a, b) => {
-                    if (a.full !== b.full) return a.full.localeCompare(b.full);
-                    return (a.id || 0) - (b.id || 0);
-                });
-                group.forEach((book, idx) => {
-                    book.readNumber = idx + 1;
-                    book.totalReadsOfBook = group.length;
-                    book.readOrdinal = PERSIAN_ORDINALS[idx] || String(idx + 1);
-                    book.displayTitle = group.length > 1
-                        ? `${book.baseTitle} (بار ${book.readOrdinal})`
-                        : book.title;
-                });
+            const workGroups = {};
+            chronological.forEach(book => {
+                const key = `${book.baseTitle}|||${book.author}`;
+                if (!workGroups[key]) workGroups[key] = [];
+                workGroups[key].push(book);
             });
 
-            processedData.sort((a, b) => {
-                if (a.full.length !== b.full.length) return b.full.length - a.full.length; 
-                if (b.full !== a.full) return b.full.localeCompare(a.full);
-                return (b.id || 0) - (a.id || 0);
+            Object.values(workGroups).forEach(group => {
+                if (group.length > 1) {
+                    group.forEach((book, idx) => {
+                        const ordinal = PERSIAN_ORDINALS[idx] || `${idx + 1}`;
+                        book.readCountIndex = idx + 1;
+                        book.totalReadsOfWork = group.length;
+                        book.displayTitle = `${book.baseTitle} (بار ${ordinal})`;
+                    });
+                } else {
+                    group[0].readCountIndex = 1;
+                    group[0].totalReadsOfWork = 1;
+                    group[0].displayTitle = group[0].baseTitle;
+                }
             });
-            // -------------------------------------------------------------
+
+            // مرتب‌سازی نزولی (جدید به قدیمی) برای نمایش در جداول و خط زمانی
+            const processedData = [...chronological].sort((a, b) => {
+                const cmpDate = b.full.localeCompare(a.full);
+                if (cmpDate !== 0) return cmpDate;
+                return b.id - a.id;
+            });
 
             populateKPIs(processedData);
             populateMustReadTable(mustReadBooksData);
@@ -1124,7 +1170,7 @@
         });
 
         function populateKPIs(data) {
-            const uniqueTitles = new Set(data.map(b => `${b.baseTitle}__${(b.author || '').trim()}`));
+            const uniqueTitles = new Set(data.map(b => `${b.baseTitle}|||${b.author}`));
             document.getElementById('total-books').textContent = uniqueTitles.size;
 
             const authors = [...new Set(data.map(a => a.author))];
@@ -1139,7 +1185,6 @@
             const currentYearBooks = data.filter(b => b.year === latestYear).length;
             document.getElementById('current-year-books').textContent = currentYearBooks;
 
-            // محاسبه ساعات مطالعه و میانگین روزانه
             let totalHours = 0;
             let totalMonthsWithData = 0;
             for (const month in readingHoursData) {
@@ -1162,7 +1207,7 @@
             if (!tableBody) return; 
             tableBody.innerHTML = ''; 
             data.forEach((book, index) => {
-                const rowNum = index + 1;
+                const rowNum = mustReadSortColumn === 'id' && mustReadSortOrder === 'asc' ? book.id : (index + 1);
                 const tableRow = `
                     <tr class="bg-white border-b border-indigo-50 hover:bg-indigo-50/50 transition-colors">
                         <td class="px-4 py-4 font-medium">${rowNum}</td>
@@ -1183,33 +1228,23 @@
             const tableBody = document.getElementById('books-table-body');
             if (!tableBody) return; 
             tableBody.innerHTML = ''; 
-            const totalBooks = data.length; 
-            data.forEach((book, index) => {
-                const rowNum = totalBooks - index; 
-                
-                const ownedHtml = book.owned ? '<span class="text-teal-600 font-bold text-lg">✔</span>' : '<span class="text-red-500 font-bold text-lg">✘</span>';
-                
-                let ratingHtml = '<span class="text-slate-300">-</span>';
-                if (book.rating) {
-                    ratingHtml = '<span class="text-amber-400 tracking-widest text-lg">' + '★'.repeat(book.rating) + '<span class="text-slate-200">' + '★'.repeat(5 - book.rating) + '</span></span>';
-                }
-
-                const titleHtml = book.totalReadsOfBook > 1
-                    ? `${book.baseTitle} <span class="inline-block text-xs font-medium bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full mr-1">بار ${book.readOrdinal}</span>`
-                    : book.displayTitle;
+            data.forEach(book => {
+                const ownedBadge = book.isOwned
+                    ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs" title="موجود در کتابخانه">&#10004;</span>'
+                    : '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 text-rose-600 font-bold text-xs" title="ناموجود در کتابخانه">&#10008;</span>';
 
                 const tableRow = `
-                    <tr class="bg-white border-b hover:bg-slate-50">
-                        <td class="px-4 py-4 font-medium text-slate-900">${rowNum}</td>
-                        <td class="px-4 py-4 font-semibold text-slate-800">${titleHtml}</td>
-                        <td class="px-4 py-4">${book.author}</td>
-                        <td class="px-4 py-4">${book.translator || '---'}</td>
-                        <td class="px-4 py-4">${book.originalPubDate}</td>
-                        <td class="px-4 py-4 text-teal-700 font-medium">${book.readYear}</td>
-                        <td class="px-4 py-4 text-center">${ownedHtml}</td>
-                        <td class="px-4 py-4 text-center" dir="ltr">${ratingHtml}</td>
-                        <td class="px-4 py-4">${book.genre}</td>
-                        <td class="px-4 py-4">${book.nationality}</td>
+                    <tr class="bg-white border-b hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3.5 font-medium text-slate-900">${book.id}</td>
+                        <td class="px-4 py-3.5 font-semibold text-slate-800">${book.displayTitle}</td>
+                        <td class="px-4 py-3.5">${book.author}</td>
+                        <td class="px-4 py-3.5">${book.translator || '---'}</td>
+                        <td class="px-4 py-3.5">${book.originalPubDate}</td>
+                        <td class="px-4 py-3.5 text-teal-700 font-medium">${book.readYear}</td>
+                        <td class="px-4 py-3.5">${book.genre}</td>
+                        <td class="px-4 py-3.5">${book.nationality}</td>
+                        <td class="px-4 py-3.5 text-center">${ownedBadge}</td>
+                        <td class="px-4 py-3.5 text-center whitespace-nowrap">${renderStarsHTML(book.rating)}</td>
                     </tr>`;
                 tableBody.innerHTML += tableRow;
             });
@@ -1265,19 +1300,15 @@
                     let monthName = (monthKey !== 'نامشخص') ? JALALI_MONTHS[parseInt(monthKey, 10) - 1] : '';
                     let yearMonthTitle = monthName ? `${monthName} ${year}` : `سال ${year}`;
                     yearMonthTitle += ` <span class="text-teal-600 text-sm md:text-base font-semibold">(${books.length} کتاب)</span>`;
-
+                    
                     books.sort((a, b) => {
-                        if (b.full !== a.full) return b.full.localeCompare(a.full);
-                        return (b.id || 0) - (a.id || 0);
+                        const cmp = b.full.localeCompare(a.full);
+                        return cmp !== 0 ? cmp : b.id - a.id;
                     });
                     
                     let monthBooksHTML = books.map(book => {
                         const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
-                        const repeatBadge = book.totalReadsOfBook > 1
-                            ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">بار ${book.readOrdinal}</span>`
-                            : '';
-                        const titleText = book.totalReadsOfBook > 1 ? book.baseTitle : book.displayTitle;
-                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${titleText}</strong>${repeatBadge} - ${book.author}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
+                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${book.displayTitle}</strong> - ${book.author}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
                     }).join('');
 
                     timelineHTML += `
@@ -1309,12 +1340,12 @@
             }, {});
 
             const sortedAuthors = Object.keys(groupedByAuthor).sort((a, b) => {
-                 const uniqueTitlesA = new Set(groupedByAuthor[a].map(b => b.baseTitle)).size;
-                 const uniqueTitlesB = new Set(groupedByAuthor[b].map(b => b.baseTitle)).size;
-                 if (uniqueTitlesB !== uniqueTitlesA) {
+                const uniqueTitlesA = new Set(groupedByAuthor[a].map(b => b.baseTitle)).size;
+                const uniqueTitlesB = new Set(groupedByAuthor[b].map(b => b.baseTitle)).size;
+                if (uniqueTitlesB !== uniqueTitlesA) {
                     return uniqueTitlesB - uniqueTitlesA;
-                 }
-                 return groupedByAuthor[b].length - groupedByAuthor[a].length;
+                }
+                return groupedByAuthor[b].length - groupedByAuthor[a].length;
             });
 
             let html = '';
@@ -1323,48 +1354,28 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    const key = book.baseTitle;
-                    if (!acc[key]) {
-                        acc[key] = { book: book, readYears: [] };
+                    if (!acc[book.baseTitle]) {
+                        acc[book.baseTitle] = { book: book, readYears: [] };
                     }
-                    acc[key].readYears.push(book.readYear);
+                    acc[book.baseTitle].readYears.push(book.readYear);
                     return acc;
                 }, {});
 
                 const headerId = `author-header-${index}`;
                 const contentId = `author-content-${index}`;
 
-                let authorDisplayName = author;
-                if (author === 'لئو تولستوی') {
-                    authorDisplayName = `<a href="tolstoy.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;
-                } else if (author === 'فئودور داستایوفسکی') {
-                    authorDisplayName = `<a href="dostoevsky.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;
-                } else if (author === 'ژان پل سارتر') {
-                    authorDisplayName = `<a href="sartre.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;    
-                } else if (author === 'آلبر کامو') {
-                    authorDisplayName = `<a href="camus.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;    
-                } else if (author === 'افلاطون') {
-                    authorDisplayName = `<a href="plato.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;    
-                } else if (author === 'میخائیل بولگاکف') {
-                    authorDisplayName = `<a href="bulgakov.html" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()">${author}</a>`;    
-                }
-
                 let booksHTML = Object.values(booksByTitle).map((group, idx) => {
                     const rowNum = idx + 1;
                     const book = group.book;
-                    // Safely cast to string to prevent localeCompare crash on accidental numbers
-                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
+                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a, b) => a.localeCompare(b)).join(' - '); 
+                    const repeatBadge = group.readYears.length > 1 ? ` <span class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-medium">(${group.readYears.length} بار خوانش)</span>` : '';
                     const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
-                    const countBadge = group.readYears.length > 1
-                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
-                        : '';
-                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${titleText}</strong>${countBadge}${translatorText} - ${datesText}
+                                    <strong>${book.baseTitle}</strong>${repeatBadge}${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1373,7 +1384,7 @@
                     <div class="border border-slate-200 rounded-lg overflow-hidden">
                         <div id="${headerId}" class="author-accordion-header accordion-header accordion-header-rtl bg-slate-50 p-4 flex justify-between items-center cursor-pointer hover:bg-slate-100 closed">
                             <h3 class="accordion-title font-bold text-lg text-slate-800">
-                                ${authorDisplayName} 
+                                ${author} 
                                 <span class="text-sm font-medium text-slate-600 mr-2">(${Object.keys(booksByTitle).length} کتاب / ${books.length} بار خوانش)</span>
                             </h3>
                             <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
@@ -1402,12 +1413,12 @@
             }, {});
 
             const sortedTranslators = Object.keys(groupedByTranslator).sort((a, b) => {
-                 const uniqueTitlesA = new Set(groupedByTranslator[a].map(b => `${b.baseTitle}__${b.author}`)).size;
-                 const uniqueTitlesB = new Set(groupedByTranslator[b].map(b => `${b.baseTitle}__${b.author}`)).size;
-                 if (uniqueTitlesB !== uniqueTitlesA) {
+                const uniqueTitlesA = new Set(groupedByTranslator[a].map(b => `${b.baseTitle}|||${b.author}`)).size;
+                const uniqueTitlesB = new Set(groupedByTranslator[b].map(b => `${b.baseTitle}|||${b.author}`)).size;
+                if (uniqueTitlesB !== uniqueTitlesA) {
                     return uniqueTitlesB - uniqueTitlesA;
-                 }
-                 return groupedByTranslator[b].length - groupedByTranslator[a].length;
+                }
+                return groupedByTranslator[b].length - groupedByTranslator[a].length;
             });
 
             let html = '';
@@ -1416,7 +1427,7 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    const key = `${book.baseTitle}__${book.author}`;
+                    const key = `${book.baseTitle}|||${book.author}`;
                     if (!acc[key]) {
                         acc[key] = { book: book, readYears: [] };
                     }
@@ -1430,17 +1441,14 @@
                 let booksHTML = Object.values(booksByTitle).map((group, idx) => {
                     const rowNum = idx + 1;
                     const book = group.book;
-                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
+                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a, b) => a.localeCompare(b)).join(' - '); 
+                    const repeatBadge = group.readYears.length > 1 ? ` <span class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-medium">(${group.readYears.length} بار خوانش)</span>` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
-                    const countBadge = group.readYears.length > 1
-                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
-                        : '';
-                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${titleText}</strong>${countBadge} (نویسنده: ${book.author}) - ${datesText}
+                                    <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${book.author}) - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1487,7 +1495,7 @@
                 books.sort((a, b) => b.full.localeCompare(a.full));
                 
                 const booksByTitle = books.reduce((acc, book) => {
-                    const key = `${book.baseTitle}__${book.author}`;
+                    const key = `${book.baseTitle}|||${book.author}`;
                     if (!acc[key]) {
                         acc[key] = { book: book, readYears: [] };
                     }
@@ -1501,19 +1509,15 @@
                 let booksHTML = Object.values(booksByTitle).map((group, idx) => {
                     const rowNum = idx + 1;
                     const book = group.book;
-                    // Safely cast to string to prevent localeCompare crash
-                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
+                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a, b) => a.localeCompare(b)).join(' - '); 
+                    const repeatBadge = group.readYears.length > 1 ? ` <span class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-medium">(${group.readYears.length} بار خوانش)</span>` : '';
                     const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
                     const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
-                    const countBadge = group.readYears.length > 1
-                        ? ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`
-                        : '';
-                    const titleText = group.readYears.length > 1 ? book.baseTitle : book.displayTitle;
 
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${titleText}</strong>${countBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
+                                    <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1539,76 +1543,70 @@
             setupDynamicAccordions('.genre-accordion-header');
         }
 
+        // باکس ۱: دسته‌بندی کتاب‌ها بر اساس امتیاز (۵ تا ۱ ستاره)
         function createRatingList(data) {
             const container = document.getElementById('rating-accordion-container');
             if (!container) return;
 
-            const groupedByRating = data.reduce((acc, book) => {
-                const rating = book.rating || 'بدون امتیاز';
-                if (!acc[rating]) acc[rating] = [];
-                acc[rating].push(book);
-                return acc;
-            }, {});
-
-            const sortedRatings = Object.keys(groupedByRating).sort((a, b) => {
-                if (a === 'بدون امتیاز') return 1;
-                if (b === 'بدون امتیاز') return -1;
-                return b - a;
-            });
-
+            const ratingLevels = [5, 4, 3, 2, 1];
             let html = '';
-            sortedRatings.forEach((rating, index) => {
-                const books = groupedByRating[rating];
-                books.sort((a, b) => b.full.localeCompare(a.full));
-                
-                const booksByTitle = books.reduce((acc, book) => {
-                    const key = `${book.baseTitle}__${book.author}`;
-                    if (!acc[key]) {
-                        acc[key] = { book: book, readYears: [] };
+
+            ratingLevels.forEach((star, index) => {
+                const booksInRating = data.filter(b => b.rating === star);
+                if (booksInRating.length === 0) return;
+
+                // تجمیع کتاب‌های تکراری در هر سطح امتیاز
+                const groupedWorks = {};
+                booksInRating.forEach(book => {
+                    const key = `${book.baseTitle}|||${book.author}`;
+                    if (!groupedWorks[key]) {
+                        groupedWorks[key] = {
+                            book: book,
+                            readYears: [],
+                            isOwned: book.isOwned
+                        };
                     }
-                    acc[key].readYears.push(book.readYear);
-                    return acc;
-                }, {});
+                    groupedWorks[key].readYears.push(book.readYear);
+                    if (book.isOwned) groupedWorks[key].isOwned = true;
+                });
 
-                const headerId = `rating-header-${index}`;
-                const contentId = `rating-content-${index}`;
+                const worksList = Object.values(groupedWorks).sort((a, b) => b.book.id - a.book.id);
+                const starsVisual = '&#9733;'.repeat(star);
 
-                let booksHTML = Object.values(booksByTitle).map((group, idx) => {
+                let booksHTML = worksList.map((item, idx) => {
                     const rowNum = idx + 1;
-                    const book = group.book;
-                    const dates = group.readYears.map(y => y ? String(y) : 'نامشخص').sort((a,b) => a.localeCompare(b)).join(' - '); 
-                    const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
-                    const datesText = `<span class="text-sm text-slate-500">(${dates})</span>`;
-                    let repeatBadge = '';
-                    let titleText = book.displayTitle;
-                    if (group.readYears.length > 1) {
-                        titleText = book.baseTitle;
-                        repeatBadge = ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">${group.readYears.length} بار خوانش</span>`;
-                    } else if (book.totalReadsOfBook > 1) {
-                        titleText = book.baseTitle;
-                        repeatBadge = ` <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded mr-1">بار ${book.readOrdinal}</span>`;
-                    }
+                    const book = item.book;
+                    const dates = item.readYears.sort((a, b) => a.localeCompare(b)).join(' - ');
+                    const repeatBadge = item.readYears.length > 1 ? ` <span class="text-xs bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-medium">(${item.readYears.length} بار خوانش)</span>` : '';
+                    const ownedTag = item.isOwned
+                        ? '<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full mr-2">موجود ✔</span>'
+                        : '<span class="text-xs bg-rose-100 text-rose-600 px-2 py-0.5 rounded-full mr-2">ناموجود ✘</span>';
+                    const translatorText = (book.translator && book.translator !== 'تألیفی') ? ` - ترجمه ${book.translator}` : '';
 
-                    return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
-                                <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
-                                <div>
-                                    <strong>${titleText}</strong>${repeatBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
+                    return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start justify-between flex-wrap gap-2">
+                                <div class="flex items-start">
+                                    <span class="ml-2 text-amber-500 font-bold min-w-[24px]">${rowNum}.</span>
+                                    <div>
+                                        <strong>${book.baseTitle}</strong>${repeatBadge}
+                                        <span class="text-slate-600"> (${book.author}${translatorText})</span>
+                                        <span class="text-xs text-slate-400 mr-2">[${dates}]</span>
+                                    </div>
                                 </div>
+                                <div>${ownedTag}</div>
                             </li>`;
                 }).join('');
 
-                const ratingTitle = rating === 'بدون امتیاز' ? 'بدون امتیاز' : `کتاب‌های ${rating} ستاره <span class="text-amber-400 text-lg mr-2">${'★'.repeat(rating)}</span>`;
-
                 html += `
                     <div class="border border-slate-200 rounded-lg overflow-hidden">
-                        <div id="${headerId}" class="rating-accordion-header accordion-header accordion-header-rtl bg-slate-50 p-4 flex justify-between items-center cursor-pointer hover:bg-slate-100 closed">
-                            <h3 class="accordion-title font-bold text-lg text-slate-800">
-                                ${ratingTitle}
-                                <span class="text-sm font-medium text-slate-600 mr-2">(${Object.keys(booksByTitle).length} کتاب / ${books.length} بار خوانش)</span>
+                        <div id="rating-header-${index}" class="rating-accordion-header accordion-header accordion-header-rtl bg-slate-50 p-4 flex justify-between items-center cursor-pointer hover:bg-slate-100 closed">
+                            <h3 class="accordion-title font-bold text-lg text-slate-800 flex items-center flex-wrap gap-2">
+                                <span>امتیاز ${star} ستاره</span>
+                                <span class="text-amber-400 text-xl tracking-wider">${starsVisual}</span>
+                                <span class="text-sm font-medium text-slate-600">(${worksList.length} عنوان یکتا / ${booksInRating.length} بار خوانش)</span>
                             </h3>
-                            <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
+                            <span class="accordion-toggle-icon text-2xl font-bold text-amber-500 transition-transform duration-300 transform">+</span>
                         </div>
-                        <div id="${contentId}" class="rating-collapsible-content collapsible-content bg-white">
+                        <div id="rating-content-${index}" class="rating-collapsible-content collapsible-content bg-white">
                             <ul class="space-y-1 p-4">
                                 ${booksHTML}
                             </ul>
@@ -1616,79 +1614,91 @@
                     </div>
                 `;
             });
+
             container.innerHTML = html;
             setupDynamicAccordions('.rating-accordion-header');
         }
 
+        // باکس ۲: لیست خرید (فقط کتاب‌های ۳، ۴ و ۵ ستاره که موجود نیستند)
         function createShoppingList(data) {
             const container = document.getElementById('shopping-accordion-container');
             if (!container) return;
 
-            // فیلتر کتاب‌هایی که ناموجود هستند و امتیاز ۳، ۴ یا ۵ دارند
-            const toBuy = data.filter(book => !book.owned && book.rating >= 3);
-            
-            const groupedByRating = toBuy.reduce((acc, book) => {
-                const rating = book.rating;
-                if (!acc[rating]) acc[rating] = [];
-                acc[rating].push(book);
-                return acc;
-            }, {});
+            // بررسی کتاب‌هایی که در هیچ نوبت مطالعه‌ای موجود ثبت نشده‌اند و امتیاز ۳، ۴ یا ۵ دارند
+            const worksMap = {};
+            data.forEach(book => {
+                const key = `${book.baseTitle}|||${book.author}`;
+                if (!worksMap[key]) {
+                    worksMap[key] = {
+                        book: book,
+                        maxRating: book.rating,
+                        anyOwned: book.isOwned,
+                        readYears: []
+                    };
+                }
+                if (book.rating > worksMap[key].maxRating) worksMap[key].maxRating = book.rating;
+                if (book.isOwned) worksMap[key].anyOwned = true;
+                worksMap[key].readYears.push(book.readYear);
+            });
 
-            const sortedRatings = Object.keys(groupedByRating).sort((a, b) => b - a);
+            const shoppingCandidates = Object.values(worksMap).filter(item => !item.anyOwned && item.maxRating >= 3);
+
+            const priorityLevels = [
+                { star: 5, label: 'اولویت اول: شاهکارهای ۵ ستاره ناموجود', badgeClass: 'bg-amber-100 text-amber-800' },
+                { star: 4, label: 'اولویت دوم: کتاب‌های ارزشمند ۴ ستاره ناموجود', badgeClass: 'bg-indigo-100 text-indigo-800' },
+                { star: 3, label: 'اولویت سوم: کتاب‌های خوب ۳ ستاره ناموجود', badgeClass: 'bg-slate-100 text-slate-700' }
+            ];
 
             let html = '';
-            sortedRatings.forEach((rating, index) => {
-                const books = groupedByRating[rating];
-                
-                // گروه‌بندی بر اساس عنوان پایه و نویسنده برای جلوگیری از تکرار کتاب‌هایی که چند بار خوانده شده‌اند
-                const booksByTitle = books.reduce((acc, book) => {
-                    const key = `${book.baseTitle}__${book.author}`;
-                    if (!acc[key]) {
-                        acc[key] = { book: book };
-                    }
-                    return acc;
-                }, {});
+            priorityLevels.forEach((level, index) => {
+                const items = shoppingCandidates
+                    .filter(item => item.maxRating === level.star)
+                    .sort((a, b) => b.book.id - a.book.id);
 
-                const uniqueBooks = Object.values(booksByTitle).map(g => g.book);
-                uniqueBooks.sort((a, b) => a.baseTitle.localeCompare(b.baseTitle, 'fa'));
+                if (items.length === 0) return;
 
-                const headerId = `shopping-header-${index}`;
-                const contentId = `shopping-content-${index}`;
-                
-                let booksHTML = uniqueBooks.map((book, idx) => {
-                    const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - مترجم: ${book.translator}` : '';
-                    return `<li class="text-indigo-800 py-2 border-b border-indigo-50 last:border-b-0 text-right flex items-start">
-                                <span class="ml-2 text-indigo-600 font-bold min-w-[20px]">${idx + 1}.</span>
-                                <div>
-                                    <strong>${book.baseTitle}</strong> (نویسنده: ${book.author})${translatorText}
-                                    <span class="text-xs text-slate-500 mr-2">ملیت: ${book.nationality || 'نامشخص'}</span>
+                const starsVisual = '&#9733;'.repeat(level.star);
+
+                let listHTML = items.map((item, idx) => {
+                    const rowNum = idx + 1;
+                    const book = item.book;
+                    const translatorText = (book.translator && book.translator !== 'تألیفی') ? ` — مترجم: <span class="text-indigo-700 font-medium">${book.translator}</span>` : ' — <span class="text-slate-500">تألیفی</span>';
+                    const genreBadge = `<span class="text-xs ${level.badgeClass} px-2.5 py-0.5 rounded-full font-medium">${book.genre}</span>`;
+
+                    return `<li class="text-indigo-950 py-2.5 border-b border-indigo-50 last:border-b-0 text-right flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-start">
+                                    <span class="ml-2 text-indigo-600 font-bold min-w-[24px]">${rowNum}.</span>
+                                    <div>
+                                        <strong class="text-indigo-950">${book.baseTitle}</strong>
+                                        <span class="text-slate-700"> (${book.author})</span>
+                                        ${translatorText}
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    ${genreBadge}
+                                    <span class="text-xs text-slate-400">ردیف ${book.id}</span>
                                 </div>
                             </li>`;
                 }).join('');
 
-                const ratingTitle = `کتاب‌های ${rating} ستاره <span class="text-amber-400 text-lg mr-2">${'★'.repeat(rating)}</span>`;
-
                 html += `
-                    <div class="border border-indigo-100 rounded-lg overflow-hidden">
-                        <div id="${headerId}" class="shopping-accordion-header accordion-header accordion-header-rtl bg-indigo-50/50 p-4 flex justify-between items-center cursor-pointer hover:bg-indigo-100 closed">
-                            <h3 class="accordion-title font-bold text-lg text-indigo-900">
-                                ${ratingTitle}
-                                <span class="text-sm font-medium text-indigo-600 mr-2">(${uniqueBooks.length} عنوان)</span>
+                    <div class="border border-indigo-200 rounded-lg overflow-hidden bg-white">
+                        <div id="shopping-header-${index}" class="shopping-accordion-header accordion-header accordion-header-rtl bg-indigo-100/70 p-4 flex justify-between items-center cursor-pointer hover:bg-indigo-100 closed">
+                            <h3 class="accordion-title font-bold text-lg text-indigo-950 flex items-center flex-wrap gap-2">
+                                <span>${level.label}</span>
+                                <span class="text-amber-500 text-lg">${starsVisual}</span>
+                                <span class="text-sm font-semibold text-indigo-700">(${items.length} کتاب)</span>
                             </h3>
                             <span class="accordion-toggle-icon text-2xl font-bold text-indigo-600 transition-transform duration-300 transform">+</span>
                         </div>
-                        <div id="${contentId}" class="shopping-collapsible-content collapsible-content bg-white">
+                        <div id="shopping-content-${index}" class="shopping-collapsible-content collapsible-content bg-white">
                             <ul class="space-y-1 p-4">
-                                ${booksHTML}
+                                ${listHTML}
                             </ul>
                         </div>
                     </div>
                 `;
             });
-
-            if (Object.keys(groupedByRating).length === 0) {
-                html = `<div class="text-center p-6 text-slate-500 font-bold">تمام کتاب‌های ۳، ۴ و ۵ ستاره در کتابخانه شما موجود هستند!</div>`;
-            }
 
             container.innerHTML = html;
             setupDynamicAccordions('.shopping-accordion-header');
@@ -1708,9 +1718,7 @@
         }
 
         function createCharts(data) {
-            const chartColors = ['#14b8a6', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#ec4899', '#64748b', '#0891b2', '#f97316' ];
-            
-            // 1. Author Chart
+            // ۱. نمودار نویسندگان
             const authorCounts = data.reduce((acc, book) => {
                 acc[book.author] = (acc[book.author] || 0) + 1;
                 return acc;
@@ -1750,7 +1758,7 @@
                 });
             }
 
-            // 2. Genre Chart
+            // ۲. نمودار ژانرها
             const genreCounts = data.reduce((acc, book) => {
                 let g = book.genre ? book.genre.trim() : 'نامشخص';
                 acc[g] = (acc[g] || 0) + 1;
@@ -1780,7 +1788,7 @@
                             y: { beginAtZero: true, ticks: { stepSize: 1 } },
                             x: { 
                                 ticks: { 
-                                    autoSkip: false,
+                                    autoSkip: false, 
                                     maxRotation: 45, 
                                     minRotation: 45,
                                     font: { size: 11 }
@@ -1791,7 +1799,7 @@
                 });
             }
 
-            // 3. Yearly Chart
+            // ۳. نمودار مطالعات سالانه
             const articlesByYear = data.reduce((acc, book) => {
                 const year = book.year;
                 if (year !== 'نامشخص') acc[year] = (acc[year] || 0) + 1;
@@ -1826,7 +1834,7 @@
             }
         }
 
-        // تابع برای ساخت هیستوگرام دهه‌های نگارش
+        // نمودار توزیع تاریخی مطالعات بر اساس دهه نگارش
         function createPublicationChart(data) {
             function categorizePublicationDate(dateStr) {
                 if (!dateStr) return { label: 'نامشخص', sortValue: 9999 };
@@ -1924,7 +1932,7 @@
                                 cornerRadius: 8,
                                 callbacks: {
                                     title: (context) => context[0].label,
-                                    label: (context) => ` ${context.raw} شاهکار ادبی در این برهه نوشته شده`
+                                    label: (context) => ` ${context.raw} اثر ادبی در این برهه نوشته شده`
                                 }
                             }
                         },
@@ -1936,7 +1944,7 @@
                             },
                             x: { 
                                 ticks: { 
-                                    autoSkip: false,
+                                    autoSkip: false, 
                                     maxRotation: 45, 
                                     minRotation: 45,
                                     font: { size: 11, family: "'Vazirmatn', sans-serif" }
@@ -1949,12 +1957,11 @@
             }
         }
 
-        // تابع جدید برای ساخت نمودار ساعات مطالعه
+        // نمودار ساعات مطالعه ماهانه
         function createReadingHoursChart() {
             const labels = Object.keys(readingHoursData);
             const dataValues = Object.values(readingHoursData);
 
-            // زیباسازی لیبل‌ها (مثلاً تبدیل 1404/12 به اسفند 04)
             const displayLabels = labels.map(key => {
                 const parts = key.split('/');
                 if (parts.length === 2) {
@@ -2044,7 +2051,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        obs.unobserve(entry.target);
+                        obs.unobserve(entry.target); 
                     }
                 });
             }, { threshold: 0.01 });
