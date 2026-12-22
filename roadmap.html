@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -183,7 +182,7 @@
             padding: 0.75rem 0.9rem;
             box-shadow: 0 18px 30px -10px rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(6px);
-            max-width: min(580px, calc(100vw - 2rem));
+            max-width: min(880px, calc(100vw - 1.5rem));
             width: max-content;
             font-family: 'Vazirmatn', sans-serif;
             text-align: right;
@@ -200,6 +199,7 @@
             <ul class="flex space-x-5 space-x-reverse font-semibold hidden lg:flex text-sm">
                 <li><a href="#kpis" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">شاخص‌ها</a></li>
                 <li><a href="#must-read-section" class="text-slate-600 hover:text-indigo-600 transition-colors duration-200">آنچه باید بخوانم</a></li>
+                <li><a href="#currently-reading-section" class="text-slate-600 hover:text-emerald-600 transition-colors duration-200">در حال مطالعه</a></li>
                 <li><a href="#full-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">لیست کامل</a></li>
                 <li><a href="#author-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">نویسندگان</a></li>
                 <li><a href="#translator-list-section" class="text-slate-600 hover:text-teal-600 transition-colors duration-200">مترجمان</a></li>
@@ -270,6 +270,37 @@
                             </tr>
                         </thead>
                         <tbody id="must-read-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش جدید: کتاب‌های در حال مطالعه -->
+        <div id="currently-reading-section" class="bg-emerald-50 rounded-xl shadow-sm border border-emerald-200 p-6 md:p-8 mb-16 reveal-on-scroll">
+            <div id="currently-reading-accordion-header" class="accordion-header accordion-header-rtl flex justify-between items-center cursor-pointer">
+                <h2 class="accordion-title text-2xl font-bold text-emerald-900 flex flex-wrap items-center gap-2">
+                    <span>کتاب‌های در حال مطالعه</span>
+                    <span id="currently-reading-count-badge" class="text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full">۲ کتاب</span>
+                </h2>
+                <span class="accordion-toggle-icon text-2xl font-bold text-emerald-600 transition-transform duration-300 transform">−</span>
+            </div>
+            <div id="currently-reading-accordion-content" class="collapsible-content open">
+                <div class="mt-6 scrollable-table-container border-emerald-100">
+                    <table class="w-full text-sm text-right text-emerald-900">
+                        <thead class="text-xs text-emerald-950 uppercase bg-emerald-100 sticky-header">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 w-[7%]">ردیف</th>
+                                <th scope="col" class="px-4 py-3 w-[25%]">عنوان کتاب</th>
+                                <th scope="col" class="px-4 py-3 w-[18%]">نویسنده</th>
+                                <th scope="col" class="px-4 py-3 w-[16%]">مترجم / مصحح</th>
+                                <th scope="col" class="px-4 py-3">ناشر</th>
+                                <th scope="col" class="px-4 py-3">ژانر</th>
+                                <th scope="col" class="px-4 py-3">ملیت</th>
+                                <th scope="col" class="px-4 py-3 text-center">وضعیت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="currently-reading-table-body">
                         </tbody>
                     </table>
                 </div>
@@ -475,14 +506,16 @@
             '1405/06': 108, // شهریور 1405
             '1405/07': 148, // مهر 1405
             '1405/08': 134, // آبان 1405
-            '1405/09': 120, // آذر 1405
+            '1405/09': 171, // آذر 1405
             '1405/10': 0,   // دی 1405
             '1405/11': 0,   // بهمن 1405
             '1405/12': 0    // اسفند 1405
         };
 
-        // داده‌های کامل کتاب‌های مطالعه شده (۳۱۶ رکورد)
+        // داده‌های کامل کتاب‌های مطالعه شده (۳۱۸ رکورد)
         const booksData = [
+            { id: 318, title: 'در باب قتل', author: 'تامس دی‌کوئینسی', translator: 'نصراله مرادیانی', originalPubDate: '۱۸۲۷', readYear: '1405/10/01', genre: 'جستار و نقد ادبی', nationality: 'انگلیس' },
+            { id: 317, title: 'داستان‌های بلکین', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', originalPubDate: '۱۸۳۱', readYear: '1405/09/29', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 316, title: 'در کمال خونسردی', author: 'ترومن کاپوتی', translator: 'نصراله مرادیانی', originalPubDate: '۱۹۶۶', readYear: '1405/09/29', genre: 'رمان', nationality: 'آمریکا' },
             { id: 315, title: 'دختر پرتقالی', author: 'یوستین گردر', translator: 'مهوش خرمی‌پور', originalPubDate: '۲۰۰۳', readYear: '1405/09/27', genre: 'رمان', nationality: 'نروژ' },
             { id: 314, title: 'تصویر دوریان گری', author: 'اسکار وایلد', translator: 'ابوالحسن تهامی', originalPubDate: '۱۸۹۰', readYear: '1405/09/26', genre: 'رمان', nationality: 'ایرلند' },
@@ -810,7 +843,7 @@
             272, 273, 274, 275, 276, 277, 278, 279, 280, 282, 284, 285, 286, 289, 290, 291, 292, 293, 
             295, 296, 297, 298, 299, 300, 301,
             302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 
-            313, 314, 315
+            313, 314, 315, 316, 317, 318
         ]);
 
         // امتیازات ستاره‌ای (۱ تا ۵ ستاره) برای کتاب‌ها بر اساس شماره ردیف
@@ -831,8 +864,14 @@
             261: 4, 262: 2, 263: 5, 264: 5, 265: 4, 266: 5, 267: 1, 268: 3, 269: 5, 270: 5, 271: 3, 272: 3, 273: 3, 274: 4, 275: 5, 276: 3, 277: 1, 278: 3, 279: 5, 280: 3,
             281: 5, 282: 3, 283: 5, 284: 4, 285: 4, 286: 3, 287: 5, 289: 5, 290: 2, 291: 5, 292: 3, 293: 3, 294: 5, 295: 5, 296: 3, 297: 4, 298: 3, 299: 3, 300: 3, 301: 5,
             302: 5, 303: 4, 304: 4, 305: 4, 306: 5, 307: 5, 308: 5, 309: 4, 310: 5, 311: 5, 312: 5, 313: 2, 314: 5,
-            315: 4, 316: 3
+            315: 4, 316: 3, 317: 5, 318: 3
         };
+
+        // داده‌های کتاب‌های در حال مطالعه
+        const currentlyReadingBooksData = [
+            { id: 1, title: 'شاهنامه', author: 'فردوسی', translator: 'تصحیح جلال خالقی مطلق', publisher: 'دایرةالمعارف بزرگ اسلامی', genre: 'شعر و منظومه (حماسی)', nationality: 'ایران', status: 'در حال مطالعه' },
+            { id: 2, title: 'دفتر یادداشت روزانۀ یک نویسنده', author: 'فئودور داستایوفسکی', translator: 'ابراهیم یونسی', publisher: 'نشر معین', genre: 'جستار و نثر ادبی', nationality: 'روسیه', status: 'در حال مطالعه' }
+        ];
 
         // داده‌های کتاب‌های برنامه (شاهکارهای جهانی)
         const mustReadBooksData = [
@@ -843,7 +882,6 @@
             { id: 5, title: 'طاعون', author: 'آلبر کامو', translator: 'رضا سیدحسینی', publisher: 'انتشارات نیلوفر', pages: 341, genre: 'رمان', nationality: 'فرانسه' },
             { id: 6, title: 'مادر', author: 'ماکسیم گورکی', translator: 'علی‌اصغر خبره‌زاده', publisher: 'انتشارات نگاه', pages: 480, genre: 'رمان', nationality: 'روسیه' },
             { id: 7, title: 'فراسوی نیک و بد', author: 'فریدریش نیچه', translator: 'داریوش آشوری', publisher: 'انتشارات خوارزمی', pages: 376, genre: 'فلسفه', nationality: 'آلمان' },
-            { id: 8, title: 'یادداشت‌های روزانه یک نویسنده', author: 'فئودور داستایوفسکی', translator: 'ابراهیم یونسی', publisher: 'نشر معین', pages: 648, genre: 'فلسفه', nationality: 'روسیه' },
             { id: 9, title: 'جای خالی سلوچ', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 501, genre: 'رمان', nationality: 'ایران' },
             { id: 10, title: 'قصر', author: 'فرانتس کافکا', translator: 'علی‌اصغر حداد', publisher: 'نشر ماهی', pages: 412, genre: 'رمان', nationality: 'اتریش' },
             { id: 11, title: 'انسان طاغی', author: 'آلبر کامو', translator: 'مهبد ایرانی‌طلب', publisher: 'نشر قطره', pages: 448, genre: 'فلسفه سیاسی', nationality: 'فرانسه' },
@@ -889,7 +927,6 @@
             { id: 51, title: 'روسپی بزرگوار', author: 'ژان پل سارتر', translator: 'عبدالحسین نوشین', publisher: 'نشر قطره', pages: 110, genre: 'نمایشنامه', nationality: 'فرانسه' },
             { id: 52, title: 'نامه‌های داستایوفسکی', author: 'فئودور داستایوفسکی', translator: 'اصغر رستگار', publisher: 'انتشارات نگاه', pages: 512, genre: 'زندگی‌نامه', nationality: 'روسیه' },
             { id: 53, title: 'ملکوت خداوند درون شماست', author: 'لئو تولستوی', translator: 'شهرام نقش‌تبریزی', publisher: 'نشر نی', pages: 360, genre: 'فلسفه دینی', nationality: 'روسیه' },
-            { id: 54, title: 'داستان‌های بلکین', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌‌برآب', publisher: 'نشر هرمس', pages: 190, genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 55, title: 'کالسکه', author: 'نیکلای گوگول', translator: 'خشایار دیهیمی', publisher: 'نشر نی', pages: 72, genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 56, title: 'همه پسران من', author: 'آرتور میلر', translator: 'حسن ملکی', publisher: 'نشر قطره', pages: 160, genre: 'نمایشنامه', nationality: 'آمریکا' },
             { id: 57, title: 'سلوک', author: 'محمود دولت‌آبادی', translator: 'تألیفی', publisher: 'نشر چشمه', pages: 224, genre: 'رمان', nationality: 'ایران' },
@@ -1040,7 +1077,6 @@
             { id: 202, title: 'نقد عقل محض', author: 'ایمانوئل کانت', translator: 'بهروز نظری', publisher: 'ققنوس', pages: 920, genre: 'فلسفه', nationality: 'آلمان' },
             { id: 203, title: 'سیاست', author: 'ارسطو', translator: 'حمید عنایت', publisher: 'خوارزمی', pages: 390, genre: 'فلسفه سیاسی', nationality: 'یونان' },
             { id: 204, title: 'اخلاق نیکوماخوسی', author: 'ارسطو', translator: 'محمدحسن لطفی', publisher: 'طرح نو', pages: 410, genre: 'فلسفه', nationality: 'یونان' },
-            { id: 205, title: 'شاهنامه', author: 'فردوسی', translator: 'تصحیح جلال خالقی مطلق', publisher: 'دایره المعارف', pages: 3500, genre: 'شعر', nationality: 'ایران' },
             { id: 206, title: 'هزار و یک شب', author: 'نامشخص', translator: 'عبداللطیف طسوجی', publisher: 'هرمس', pages: 1800, genre: 'داستان کوتاه', nationality: 'ایران/عربی' },
             { id: 207, title: 'تاریخ بیهقی', author: 'ابوالفضل بیهقی', translator: 'تصحیح علی‌اکبر فیاض', publisher: 'علم', pages: 1100, genre: 'تاریخی', nationality: 'ایران' },
             { id: 208, title: 'ما', author: 'یوگنی زامیاتین', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 290, genre: 'رمان', nationality: 'روسیه' },
@@ -1062,6 +1098,41 @@
         ];
 
         const PERSIAN_ORDINALS = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
+
+        // نگاشت لینک صفحه نویسندگان (قابل ویرایش مستقیم در صورت داشتن آدرس‌های اختصاصی)
+        const authorLinks = {
+            'مولانا': 'https://fa.wikipedia.org/wiki/%D9%85%D9%88%D9%84%D9%88%DB%8C',
+            'حافظ شیرازی': 'https://fa.wikipedia.org/wiki/%D8%AD%D8%A7%D9%81%D8%B8',
+            'عمر خیام': 'https://fa.wikipedia.org/wiki/%D8%AE%DB%8C%D8%A7%D9%85',
+            'هوشنگ ابتهاج (سایه)': 'https://fa.wikipedia.org/wiki/%D9%87%D9%88%D8%B4%D9%86%DA%AF_%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D8%AC',
+            'سهروردی': 'https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%A7%D8%A8%E2%80%8C%D8%A7%D9%84%D8%AF%DB%8C%D9%86_%DB%8C%D8%AD%DB%8C%DB%8C_%D8%B3%D9%87%D8%B1%D9%88%D8%B1%D8%AF%DB%8C',
+            'مجتهد شبستری': 'https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D8%AC%D8%AA%D9%87%D8%AF_%D8%B4%D8%A8%D8%B3%D8%AA%D8%B1%DB%8C',
+            'علی اکبر سعیدی سیرجانی': 'https://fa.wikipedia.org/wiki/%D8%B9%D9%84%DB%8C%E2%80%8C%D8%A7%DA%A9%D8%A8%D8%B1_%D8%B3%D8%B9%DB%8C%D8%AF%DB%8C_%D8%B3%DB%8C%D8%B1%D8%AC%D8%A7%D9%86%DB%8C',
+            'اروین یالوم': 'https://fa.wikipedia.org/wiki/%D8%A7%D8%B1%D9%88%DB%8C%D9%86_%D8%AF%DB%8C._%DB%8C%D8%A7%D9%84%D9%88%D9%85',
+            'اف اسکات فیتزجرالد': 'https://fa.wikipedia.org/wiki/%D8%A7%D9%81._%D8%A7%D8%B3%DA%A9%D8%A7%D8%AA_%D9%81%DB%8C%D8%AA%D8%B2%D8%AC%D8%B1%D8%A7%D9%84%D8%AF',
+            'جی دی سلینجر': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%AF%DB%8C._%D8%B3%D9%84%DB%8C%D9%86%D8%AC%D8%B1',
+            'ژان پل سارتر': 'https://fa.wikipedia.org/wiki/%DA%98%D8%A7%D9%86-%D9%BE%D9%84_%D8%B3%D8%A7%D8%B1%D8%AA%D8%B1',
+            'ژان کلود کریر': 'https://fa.wikipedia.org/wiki/%DA%98%D8%A7%D9%86-%DA%A9%D9%84%D9%88%D8%AF_%DA%A9%D8%B1%DB%8C%D8%B1',
+            'تامس دی‌کوئینسی': 'https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B3_%D8%AF%DA%A9%D9%88%D8%A6%DB%8C%D9%86%D8%B3%DB%8C',
+            'جی. آر. آر. تالکین': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%A2%D8%B1._%D8%A2%D8%B1._%D8%AA%D8%A7%D9%84%DA%A9%DB%8C%D9%86'
+        };
+
+        // دریافت لینک اختصاصی یا صفحه ویکی‌پدیای فارسی برای هر نویسنده
+        function getAuthorUrl(author) {
+            const cleanName = String(author || '').trim();
+            if (!cleanName || cleanName === 'نامشخص') return null;
+            if (authorLinks[cleanName]) return authorLinks[cleanName];
+            return 'https://fa.wikipedia.org/wiki/' + encodeURIComponent(cleanName.replace(/\s+/g, '_'));
+        }
+
+        // ساخت تگ لینک کلیک‌پذیر برای نام نویسنده (بازشدن در تب جدید بدون تداخل با آکاردئون)
+        function renderAuthorLink(author, extraClass = '') {
+            const cleanName = String(author || 'نامشخص').trim();
+            const url = getAuthorUrl(cleanName);
+            if (!url) return escapeHTML(cleanName);
+            const linkClass = extraClass || 'text-teal-700 hover:text-teal-900 hover:underline underline-offset-4 decoration-teal-400 transition-colors';
+            return `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="${linkClass}" title="باز کردن صفحه ${escapeHTML(cleanName)} در تب جدید">${escapeHTML(cleanName)}</a>`;
+        }
 
         let mustReadSortColumn = 'id';
         let mustReadSortOrder = 'asc';
@@ -1192,6 +1263,7 @@
             'سقوط': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'فلسفی / اگزیستانسیال' },
 
             // داستان کوتاه / مجموعه داستان (Short Story)
+            'داستان‌های بلکین': { standardGenre: 'داستان کوتاه', subGenre: 'مجموعه داستان / کلاسیک روسی' },
             'دشمنان': { standardGenre: 'داستان کوتاه', subGenre: 'رئالیسم روان‌شناختی' },
             'رویای آدم مضحک': { standardGenre: 'داستان کوتاه', subGenre: 'فلسفی / خیالی' },
             'سه‌تار': { standardGenre: 'داستان کوتاه', subGenre: 'مجموعه داستان / اجتماعی' },
@@ -1280,6 +1352,7 @@
             'شبگیر': { standardGenre: 'شعر و منظومه', subGenre: 'شعر معاصر' },
 
             // جستار، نقد و نثر ادبی (Essay & Literary Prose)
+            'در باب قتل': { standardGenre: 'جستار و نثر ادبی', subGenre: 'جستار ادبی و زیبایی‌شناسی خشونت' },
             'فواید گیاه‌خواری': { standardGenre: 'جستار و نثر ادبی', subGenre: 'جستار اجتماعی و فلسفی' },
             'حدیث خوش سعدی': { standardGenre: 'جستار و نثر ادبی', subGenre: 'نقد ادبی و سعدی‌پژوهی' },
             'یادداشت‌های زمستانی، برداشت‌های تابستانی': { standardGenre: 'جستار و نثر ادبی', subGenre: 'سفرنامه و جستار فلسفی' },
@@ -1599,9 +1672,11 @@
 
             populateKPIs(processedData);
             populateMustReadTable(mustReadBooksData);
+            populateCurrentlyReadingTable(currentlyReadingBooksData);
             populateTable(processedData);
             
             setupAccordion('must-read-accordion-header', 'must-read-accordion-content');
+            setupAccordion('currently-reading-accordion-header', 'currently-reading-accordion-content');
             setupAccordion('main-table-accordion-header', 'main-table-accordion-content');
             setupAccordion('author-list-accordion-header', 'author-list-accordion-content');
             setupAccordion('translator-list-accordion-header', 'translator-list-accordion-content');
@@ -1663,12 +1738,12 @@
             if (!tableBody) return; 
             tableBody.innerHTML = ''; 
             data.forEach((book, index) => {
-                const rowNum = mustReadSortColumn === 'id' && mustReadSortOrder === 'asc' ? book.id : (index + 1);
+                const rowNum = mustReadSortColumn === 'id' && mustReadSortOrder === 'desc' ? (data.length - index) : (index + 1);
                 const tableRow = `
                     <tr class="bg-white border-b border-indigo-50 hover:bg-indigo-50/50 transition-colors">
                         <td class="px-4 py-4 font-medium">${rowNum}</td>
                         <td class="px-4 py-4 font-bold text-indigo-900">${book.title}</td>
-                        <td class="px-4 py-4">${book.author}</td>
+                        <td class="px-4 py-4">${renderAuthorLink(book.author, 'text-indigo-700 hover:text-indigo-950 hover:underline underline-offset-4 decoration-indigo-400 transition-colors font-medium')}</td>
                         <td class="px-4 py-4 text-indigo-700 font-medium">${book.translator}</td>
                         <td class="px-4 py-4 text-slate-500">${book.publisher}</td>
                         <td class="px-4 py-4 text-center font-bold bg-indigo-50/30">${book.pages}</td>
@@ -1678,6 +1753,33 @@
                 tableBody.innerHTML += tableRow;
             });
             updateMustReadSortIcons();
+        }
+
+        function populateCurrentlyReadingTable(data) {
+            const tableBody = document.getElementById('currently-reading-table-body');
+            const badge = document.getElementById('currently-reading-count-badge');
+            if (badge) badge.textContent = `${data.length} کتاب`;
+            if (!tableBody) return;
+            tableBody.innerHTML = '';
+            data.forEach((book, index) => {
+                const tableRow = `
+                    <tr class="bg-white border-b border-emerald-50 hover:bg-emerald-50/60 transition-colors">
+                        <td class="px-4 py-3.5 font-medium text-emerald-950">${index + 1}</td>
+                        <td class="px-4 py-3.5 font-bold text-emerald-950">${escapeHTML(book.title)}</td>
+                        <td class="px-4 py-3.5">${renderAuthorLink(book.author, 'text-emerald-700 hover:text-emerald-950 hover:underline underline-offset-4 decoration-emerald-400 transition-colors font-medium')}</td>
+                        <td class="px-4 py-3.5 text-emerald-800">${escapeHTML(book.translator || '---')}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${escapeHTML(book.publisher || '---')}</td>
+                        <td class="px-4 py-3.5 text-emerald-700 font-medium">${escapeHTML(book.genre || '---')}</td>
+                        <td class="px-4 py-3.5">${escapeHTML(book.nationality || '---')}</td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                ${escapeHTML(book.status || 'در حال مطالعه')}
+                            </span>
+                        </td>
+                    </tr>`;
+                tableBody.innerHTML += tableRow;
+            });
         }
 
         function populateTable(data) {
@@ -1693,7 +1795,7 @@
                     <tr class="bg-white border-b hover:bg-slate-50 transition-colors">
                         <td class="px-4 py-3.5 font-medium text-slate-900">${book.id}</td>
                         <td class="px-4 py-3.5 font-semibold text-slate-800">${book.displayTitleHTML}</td>
-                        <td class="px-4 py-3.5">${book.author}</td>
+                        <td class="px-4 py-3.5">${renderAuthorLink(book.author)}</td>
                         <td class="px-4 py-3.5">${book.translator || '---'}</td>
                         <td class="px-4 py-3.5">${book.originalPubDate}</td>
                         <td class="px-4 py-3.5 text-teal-700 font-medium">${book.readYear}</td>
@@ -1767,7 +1869,7 @@
                     
                     let monthBooksHTML = books.map(book => {
                         const translatorText = (book.translator && !['تألیفی', 'تصحیح شفیعی کدکنی'].includes(book.translator)) ? ` - ${book.translator}` : '';
-                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${book.displayTitleHTML}</strong> - ${book.author}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
+                        return `<li class="text-slate-700 text-right py-1 border-b border-slate-100 last:border-0"><strong class="text-slate-800">${book.displayTitleHTML}</strong> - ${renderAuthorLink(book.author)}${translatorText} <span class="text-xs text-slate-400 mr-2">(${book.readYear})</span></li>`;
                     }).join('');
 
                     timelineHTML += `
@@ -1843,7 +1945,7 @@
                     <div class="border border-slate-200 rounded-lg overflow-hidden">
                         <div id="${headerId}" class="author-accordion-header accordion-header accordion-header-rtl bg-slate-50 p-4 flex justify-between items-center cursor-pointer hover:bg-slate-100 closed">
                             <h3 class="accordion-title font-bold text-lg text-slate-800">
-                                ${author} 
+                                ${renderAuthorLink(author, 'text-slate-800 hover:text-teal-700 hover:underline underline-offset-4 decoration-teal-500 transition-colors')}
                                 <span class="text-sm font-medium text-slate-600 mr-2">(${Object.keys(booksByTitle).length} کتاب / ${books.length} بار خوانش)</span>
                             </h3>
                             <span class="accordion-toggle-icon text-2xl font-bold text-teal-600 transition-transform duration-300 transform">+</span>
@@ -1907,7 +2009,7 @@
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${book.author}) - ${datesText}
+                                    <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${renderAuthorLink(book.author)}) - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -1976,7 +2078,7 @@
                     return `<li class="text-slate-700 py-2 border-b border-slate-100 last:border-b-0 text-right flex items-start">
                                 <span class="ml-2 text-teal-600 font-bold min-w-[20px]">${rowNum}.</span>
                                 <div>
-                                    <strong>${book.baseTitle}</strong>${repeatBadge}${subBadge} (نویسنده: ${book.author})${translatorText} - ${datesText}
+                                    <strong>${book.baseTitle}</strong>${repeatBadge}${subBadge} (نویسنده: ${renderAuthorLink(book.author)})${translatorText} - ${datesText}
                                 </div>
                             </li>`;
                 }).join('');
@@ -2058,7 +2160,7 @@
                                 <div class="flex items-start">
                                     <span class="ml-2 text-amber-500 font-bold min-w-[20px]">${idx + 1}.</span>
                                     <div>
-                                        <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${book.author})${translatorText}
+                                        <strong>${book.baseTitle}</strong>${repeatBadge} (نویسنده: ${renderAuthorLink(book.author)})${translatorText}
                                         <span class="text-sm text-slate-500 mr-1">(${dates})</span>
                                     </div>
                                 </div>
@@ -2140,7 +2242,7 @@
                                     <span class="ml-2 text-indigo-600 font-bold min-w-[24px]">${idx + 1}.</span>
                                     <div>
                                         <strong class="text-indigo-950">${book.baseTitle}</strong>
-                                        <span class="text-slate-600"> — ${book.author}${translatorText}</span>
+                                        <span class="text-slate-600"> — ${renderAuthorLink(book.author, 'text-indigo-700 hover:text-indigo-950 hover:underline underline-offset-4 decoration-indigo-400 transition-colors')}${translatorText}</span>
                                         <span class="inline-block text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md mr-1.5">${escapeHTML(book.standardGenre)}</span>
                                     </div>
                                 </div>
@@ -2199,7 +2301,49 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // ساخت و موقعیت‌یابی Tooltip شناور سفارشی برای نمودارهای دارای فهرست طولانی
+        // ساختار یکپارچه و فاخر ردیف‌های Tooltip (دقیقاً مشابه فرمت روسیه، حداکثر ۱۱ ردیف در هر ستون و تقسیم خودکار به چند ستون)
+        const MAX_TOOLTIP_ROWS_PER_COL = 11;
+
+        function buildLuxRowsGridHTML(rows, accentClass = 'text-sky-300') {
+            if (!rows || rows.length === 0) return '';
+            const colCount = Math.ceil(rows.length / MAX_TOOLTIP_ROWS_PER_COL);
+            const rowsPerCol = Math.ceil(rows.length / colCount);
+            const columns = [];
+
+            for (let i = 0; i < rows.length; i += rowsPerCol) {
+                columns.push(rows.slice(i, i + rowsPerCol));
+            }
+
+            const colsHTML = columns.map(col => {
+                const itemsHTML = col.map(row => `
+                    <div class="flex items-center justify-between gap-4 bg-slate-800/80 border border-slate-700/80 rounded-md px-2.5 py-1 text-xs">
+                        <span class="text-slate-100 font-medium truncate max-w-[195px]">${escapeHTML(row.label)}</span>
+                        <span class="${row.accentClass || accentClass} font-bold whitespace-nowrap">${row.valueHTML}</span>
+                    </div>
+                `).join('');
+                return `<div class="flex flex-col gap-1 min-w-[205px] flex-1">${itemsHTML}</div>`;
+            }).join('');
+
+            return `<div class="flex flex-wrap sm:flex-nowrap items-start gap-2">${colsHTML}</div>`;
+        }
+
+        function buildLuxTooltipHTML({ title, subtitle = '', badge = '', badgeClass = 'bg-sky-500/20 text-sky-200', description = '', rows = [], accentClass = 'text-sky-300', footerNote = '' }) {
+            const headerHTML = `
+                <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-700/80 pb-1.5 mb-2">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <span class="font-bold text-sm text-white">${escapeHTML(title)}</span>
+                        ${subtitle ? `<span class="text-[11px] text-slate-400">(${escapeHTML(subtitle)})</span>` : ''}
+                    </div>
+                    ${badge ? `<span class="text-[11px] ${badgeClass} px-2 py-0.5 rounded-full font-medium whitespace-nowrap">${badge}</span>` : ''}
+                </div>
+            `;
+            const descHTML = description ? `<div class="text-[11px] text-slate-300 mb-2">${escapeHTML(description)}</div>` : '';
+            const bodyHTML = buildLuxRowsGridHTML(rows, accentClass);
+            const footerHTML = footerNote ? `<div class="text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-slate-700/70">${footerNote}</div>` : '';
+            return `${headerHTML}${descHTML}${bodyHTML}${footerHTML}`;
+        }
+
+        // ساخت و موقعیت‌یابی Tooltip شناور سفارشی برای تمامی نمودارها
         function renderRichExternalTooltip(context, buildHTML) {
             const { chart, tooltip } = context;
             const containerEl = chart.canvas.parentNode?.parentNode;
@@ -2242,7 +2386,7 @@
             tooltipEl.style.visibility = 'visible';
             tooltipEl.style.opacity = '1';
 
-            // محاسبه موقعیت دقیق و جلوگیری از بیرون‌زدگی از لبه‌های کانتینر و نوار بالایی
+            // محاسبه موقعیت دقیق نسبت به صفحه تا کادرهای چندستونه هرگز از صفحه بیرون نزنند
             const containerRect = containerEl.getBoundingClientRect();
             const canvasRect = chart.canvas.getBoundingClientRect();
             const caretXRel = (canvasRect.left - containerRect.left) + tooltip.caretX;
@@ -2251,9 +2395,10 @@
             const tipW = tooltipEl.offsetWidth;
             const tipH = tooltipEl.offsetHeight;
 
+            const minLeft = 12 - containerRect.left;
+            const maxLeft = window.innerWidth - containerRect.left - tipW - 12;
             let left = caretXRel - (tipW / 2);
-            const maxLeft = Math.max(8, containerEl.clientWidth - tipW - 8);
-            left = Math.max(8, Math.min(left, maxLeft));
+            left = maxLeft >= minLeft ? Math.max(minLeft, Math.min(left, maxLeft)) : minLeft;
 
             const usableAbove = (canvasRect.top + tooltip.caretY) - 76;
             const spaceBelow = window.innerHeight - (canvasRect.top + tooltip.caretY);
@@ -2276,18 +2421,26 @@
         }
 
         function createCharts(data) {
-            // ۱. نمودار نویسندگان (تجمیع نویسندگان تک‌کتاب در ستون «سایر نویسندگان»)
+            // ۱. نمودار نویسندگان (تجمیع نویسندگان تک‌کتاب در ستون «سایر نویسندگان» با Tooltip فاخر و چندستونه)
             const authorStats = data.reduce((acc, book) => {
                 const author = (book.author || 'نامشخص').trim();
                 if (!acc[author]) {
-                    acc[author] = { name: author, count: 0, uniqueTitles: new Set() };
+                    acc[author] = { name: author, count: 0, worksMap: {} };
                 }
                 acc[author].count += 1;
-                acc[author].uniqueTitles.add(book.baseTitle);
+                if (!acc[author].worksMap[book.baseTitle]) {
+                    acc[author].worksMap[book.baseTitle] = { title: book.baseTitle, reads: 0 };
+                }
+                acc[author].worksMap[book.baseTitle].reads += 1;
                 return acc;
             }, {});
 
-            const allAuthorEntries = Object.values(authorStats);
+            const allAuthorEntries = Object.values(authorStats).map(a => ({
+                name: a.name,
+                count: a.count,
+                works: Object.values(a.worksMap).sort((x, y) => (y.reads - x.reads) || x.title.localeCompare(y.title, 'fa'))
+            }));
+
             const frequentAuthors = allAuthorEntries
                 .filter(a => a.count > 1)
                 .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'fa'));
@@ -2298,7 +2451,8 @@
             const authorChartItems = frequentAuthors.map(a => ({
                 label: a.name,
                 count: a.count,
-                uniqueCount: a.uniqueTitles.size,
+                uniqueCount: a.works.length,
+                works: a.works,
                 isOther: false
             }));
 
@@ -2308,7 +2462,7 @@
                     count: singleReadAuthors.length,
                     uniqueCount: singleReadAuthors.length,
                     isOther: true,
-                    authors: singleReadAuthors.map(a => a.name)
+                    authors: singleReadAuthors.map(a => ({ name: a.name, bookTitle: a.works[0]?.title || '' }))
                 });
             }
 
@@ -2339,26 +2493,30 @@
                                     if (!item) return '';
 
                                     if (item.isOther) {
-                                        const pills = item.authors
-                                            .map(name => `<span class="inline-block bg-slate-800 border border-slate-700 text-slate-100 text-[11px] px-2 py-0.5 rounded-full">${escapeHTML(name)}</span>`)
-                                            .join('');
-                                        return `
-                                            <div class="flex items-center justify-between gap-3 border-b border-slate-700/80 pb-1.5 mb-2">
-                                                <span class="font-bold text-sm text-white">سایر نویسندگان</span>
-                                                <span class="text-[11px] bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full font-medium">${item.count} نویسنده · هر کدام ۱ مطالعه</span>
-                                            </div>
-                                            <div class="flex flex-wrap gap-1.5">${pills}</div>
-                                        `;
+                                        const rows = item.authors.map(a => ({
+                                            label: a.name,
+                                            valueHTML: '۱ کتاب'
+                                        }));
+                                        return buildLuxTooltipHTML({
+                                            title: 'سایر نویسندگان',
+                                            badge: `${item.count} نویسنده · هر کدام ۱ مطالعه`,
+                                            badgeClass: 'bg-teal-500/20 text-teal-200',
+                                            rows,
+                                            accentClass: 'text-teal-300'
+                                        });
                                     }
 
-                                    const uniqueLine = item.uniqueCount !== item.count
-                                        ? `<div class="text-[11px] text-slate-300 mt-0.5">عناوین یکتا: <span class="font-bold text-teal-300">${item.uniqueCount}</span> کتاب</div>`
-                                        : '';
-                                    return `
-                                        <div class="font-bold text-sm text-white mb-1">${escapeHTML(item.label)}</div>
-                                        <div class="text-xs text-slate-200">تعداد دفعات مطالعه: <span class="font-bold text-teal-300">${item.count}</span></div>
-                                        ${uniqueLine}
-                                    `;
+                                    const rows = item.works.map(w => ({
+                                        label: w.title,
+                                        valueHTML: w.reads > 1 ? `${w.reads} بار خوانش` : '۱ بار'
+                                    }));
+                                    return buildLuxTooltipHTML({
+                                        title: item.label,
+                                        badge: `${item.count} مطالعه · ${item.uniqueCount} عنوان`,
+                                        badgeClass: 'bg-teal-500/20 text-teal-200',
+                                        rows,
+                                        accentClass: 'text-teal-300'
+                                    });
                                 })
                             }
                         },
@@ -2377,7 +2535,7 @@
                 });
             }
 
-            // ۲. نمودار کشورها (نمایش نویسندگان و تعداد کتاب‌های هر کشور در Tooltip)
+            // ۲. نمودار کشورها (فرمت فاخر و یکپارچه ردیفی دقیقاً مشابه روسیه با تقسیم چندستونه خودکار برای کشورهای پرتعداد)
             const countryStats = data.reduce((acc, book) => {
                 const country = (book.nationality || 'نامشخص').trim();
                 const author = (book.author || 'نامشخص').trim();
@@ -2443,52 +2601,20 @@
                                     const country = sortedCountries[dataPoint.dataIndex];
                                     if (!country) return '';
 
-                                    const hasRepeats = country.authors.some(a => a.uniqueCount !== a.count);
-                                    const isDense = country.authors.length > 8;
+                                    const rows = country.authors.map(a => ({
+                                        label: a.name,
+                                        valueHTML: a.uniqueCount !== a.count
+                                            ? `${a.count} مطالعه (${a.uniqueCount} کتاب)`
+                                            : `${a.count} کتاب`
+                                    }));
 
-                                    let bodyHTML = '';
-                                    if (isDense) {
-                                        const pills = country.authors.map(a => {
-                                            const countLabel = a.uniqueCount !== a.count
-                                                ? `${a.count} <span class="text-slate-400 font-normal">(${a.uniqueCount})</span>`
-                                                : `${a.count}`;
-                                            return `
-                                                <span class="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-full px-2 py-0.5 text-[11px]">
-                                                    <span class="text-slate-100">${escapeHTML(a.name)}</span>
-                                                    <span class="bg-sky-500/20 text-sky-300 font-bold px-1.5 rounded-full text-[10px]">${countLabel}</span>
-                                                </span>
-                                            `;
-                                        }).join('');
-                                        bodyHTML = `<div class="flex flex-wrap gap-1.5">${pills}</div>`;
-                                    } else {
-                                        const rows = country.authors.map(a => {
-                                            const countLabel = a.uniqueCount !== a.count
-                                                ? `${a.count} مطالعه (${a.uniqueCount} کتاب)`
-                                                : `${a.count} کتاب`;
-                                            return `
-                                                <div class="flex items-center justify-between gap-4 bg-slate-800/80 border border-slate-700/80 rounded-md px-2.5 py-1 text-xs">
-                                                    <span class="text-slate-100 font-medium">${escapeHTML(a.name)}</span>
-                                                    <span class="text-sky-300 font-bold whitespace-nowrap">${countLabel}</span>
-                                                </div>
-                                            `;
-                                        }).join('');
-                                        bodyHTML = `<div class="flex flex-col gap-1 min-w-[210px]">${rows}</div>`;
-                                    }
-
-                                    const footerNote = (isDense && hasRepeats)
-                                        ? `<div class="text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-slate-700/70">عدد آبی: تعداد کل مطالعه · عدد داخل پرانتز: عناوین یکتا</div>`
-                                        : '';
-
-                                    return `
-                                        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-700/80 pb-1.5 mb-2">
-                                            <span class="font-bold text-sm text-white">${escapeHTML(country.name)}</span>
-                                            <span class="text-[11px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded-full font-medium">
-                                                ${country.totalReads} مطالعه · ${country.uniqueCount} عنوان · ${country.authors.length} نویسنده
-                                            </span>
-                                        </div>
-                                        ${bodyHTML}
-                                        ${footerNote}
-                                    `;
+                                    return buildLuxTooltipHTML({
+                                        title: country.name,
+                                        badge: `${country.totalReads} مطالعه · ${country.uniqueCount} عنوان · ${country.authors.length} نویسنده`,
+                                        badgeClass: 'bg-sky-500/20 text-sky-200',
+                                        rows,
+                                        accentClass: 'text-sky-300'
+                                    });
                                 })
                             }
                         },
@@ -2515,35 +2641,87 @@
             // ۳. نمودار گونه‌ها و فرم‌های ادبی بر اساس استاندارد جهانی (قابل تعویض بین دقیق و کلان)
             renderGenreChart(data, currentGenreChartMode);
 
-            // ۴. نمودار مطالعات سالانه
-            const articlesByYear = data.reduce((acc, book) => {
+            // ۴. نمودار مطالعات سالانه (با Tooltip فاخر و منظم مشابه سایر نمودارها)
+            const yearDetailsMap = data.reduce((acc, book) => {
                 const year = book.year;
-                if (year !== 'نامشخص') acc[year] = (acc[year] || 0) + 1;
+                if (year === 'نامشخص') return acc;
+                if (!acc[year]) {
+                    acc[year] = { year, count: 0, uniqueWorks: new Set(), monthsMap: {}, authorsMap: {} };
+                }
+                acc[year].count += 1;
+                acc[year].uniqueWorks.add(`${book.baseTitle}|||${book.author}`);
+                if (book.month) {
+                    const mIdx = parseInt(book.month, 10);
+                    if (!isNaN(mIdx) && mIdx >= 1 && mIdx <= 12) {
+                        acc[year].monthsMap[mIdx] = (acc[year].monthsMap[mIdx] || 0) + 1;
+                    }
+                }
+                acc[year].authorsMap[book.author] = (acc[year].authorsMap[book.author] || 0) + 1;
                 return acc;
             }, {});
-            const sortedYears = Object.entries(articlesByYear).sort(([a], [b]) => a.localeCompare(b));
+
+            const sortedYearEntries = Object.values(yearDetailsMap).sort((a, b) => a.year.localeCompare(b.year));
 
             const yearlyCtx = document.getElementById('yearlyProductionChart')?.getContext('2d');
             if (yearlyCtx) {
                 new Chart(yearlyCtx, {
                     type: 'line',
                     data: {
-                        labels: sortedYears.map(([key]) => key),
+                        labels: sortedYearEntries.map(y => y.year),
                         datasets: [{
                             label: 'تعداد کتاب‌ها',
-                            data: sortedYears.map(([, val]) => val),
+                            data: sortedYearEntries.map(y => y.count),
                             borderColor: '#8b5cf6',
                             backgroundColor: 'rgba(139, 92, 246, 0.1)',
                             fill: true,
                             tension: 0.3,
                             pointBackgroundColor: '#8b5cf6',
-                            pointRadius: 4
+                            pointRadius: 4,
+                            pointHoverRadius: 6
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: false,
+                                external: (context) => renderRichExternalTooltip(context, (dataPoint) => {
+                                    const entry = sortedYearEntries[dataPoint.dataIndex];
+                                    if (!entry) return '';
+
+                                    const monthKeys = Object.keys(entry.monthsMap).map(Number).sort((a, b) => a - b);
+                                    let rows;
+                                    let description = '';
+                                    if (monthKeys.length > 0) {
+                                        description = 'تفکیک مطالعات به تفکیک ماه‌های این سال:';
+                                        rows = monthKeys.map(m => ({
+                                            label: JALALI_MONTHS[m - 1] || `ماه ${m}`,
+                                            valueHTML: `${entry.monthsMap[m]} مطالعه`
+                                        }));
+                                    } else {
+                                        description = 'نویسندگان مطالعه شده در این سال:';
+                                        rows = Object.entries(entry.authorsMap)
+                                            .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], 'fa'))
+                                            .map(([author, cnt]) => ({
+                                                label: author,
+                                                valueHTML: `${cnt} کتاب`
+                                            }));
+                                    }
+
+                                    return buildLuxTooltipHTML({
+                                        title: `سال ${entry.year}`,
+                                        badge: `${entry.count} مطالعه · ${entry.uniqueWorks.size} عنوان`,
+                                        badgeClass: 'bg-violet-500/20 text-violet-200',
+                                        description,
+                                        rows,
+                                        accentClass: 'text-violet-300'
+                                    });
+                                })
+                            }
+                        },
                         scales: { y: { beginAtZero: true, ticks: { stepSize: 5 } } }
                     }
                 });
@@ -2648,27 +2826,20 @@
                                 if (!item) return '';
 
                                 const pct = totalReads > 0 ? ((item.count / totalReads) * 100).toFixed(1).replace('.', '/') : '0';
-                                const topSubs = item.subs.slice(0, 8).map(([name, cnt]) => `
-                                    <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 text-slate-100 rounded-full px-2 py-0.5 text-[11px]">
-                                        <span>${escapeHTML(name)}</span>
-                                        <span class="text-teal-300 font-bold">${cnt}</span>
-                                    </span>
-                                `).join('');
-                                const moreNote = item.subs.length > 8
-                                    ? `<span class="text-[10px] text-slate-400 self-center">+${item.subs.length - 8} مورد دیگر</span>`
-                                    : '';
+                                const rows = item.subs.map(([name, cnt]) => ({
+                                    label: name,
+                                    valueHTML: `${cnt} مطالعه`
+                                }));
 
-                                return `
-                                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-700/80 pb-1.5 mb-1.5">
-                                        <div>
-                                            <span class="font-bold text-sm text-white">${escapeHTML(item.label)}</span>
-                                            ${item.en ? `<span class="text-[11px] text-slate-400 mr-1.5">(${escapeHTML(item.en)})</span>` : ''}
-                                        </div>
-                                        <span class="text-[11px] bg-slate-700 text-slate-100 px-2 py-0.5 rounded-full font-semibold">${item.count} مطالعه · ${item.uniqueCount} اثر (${pct}٪)</span>
-                                    </div>
-                                    ${item.criteria ? `<div class="text-[11px] text-slate-300 mb-2">${escapeHTML(item.criteria)}</div>` : ''}
-                                    ${topSubs ? `<div class="text-[10px] text-slate-400 mb-1">${mode === 'macro' ? 'تفکیک فرم‌های ادبی:' : 'گرایش‌ها و زیرژانرها:'}</div><div class="flex flex-wrap gap-1.5">${topSubs}${moreNote}</div>` : ''}
-                                `;
+                                return buildLuxTooltipHTML({
+                                    title: item.label,
+                                    subtitle: item.en,
+                                    badge: `${item.count} مطالعه · ${item.uniqueCount} اثر (${pct}٪)`,
+                                    badgeClass: 'bg-teal-500/20 text-teal-200',
+                                    description: item.criteria,
+                                    rows,
+                                    accentClass: 'text-teal-300'
+                                });
                             })
                         }
                     },
@@ -2722,89 +2893,115 @@
                     if (yearMatch) {
                         let year = parseInt(yearMatch[0]);
                         
-                        if (year < 1200) return { label: 'قرون گذشته', sortValue: 1000 }; 
-                        
-                        if (year >= 1200 && year <= 1499) {
-                            let approxGregorian = year + 621;
-                            miladiDecade = Math.floor(approxGregorian / 10) * 10;
+                        if (year < 1200) return { label: 'قرون گذشته', sortValue: 1000 };
+                        // تبدیل سال‌های شمسی (۱۲۰۰ تا ۱۴۵۰) به معادل میلادی
+                        if (year <= 1450) {
+                            year += 621;
                         }
-                        
-                        if (year >= 1500) {
-                            miladiDecade = Math.floor(year / 10) * 10;
-                        }
+                        if (year < 1800) return { label: 'قرون گذشته', sortValue: 1000 };
+                        miladiDecade = Math.floor(year / 10) * 10;
                     }
                 }
 
                 if (miladiDecade !== null) {
-                    let shamsiDecade = Math.round((miladiDecade - 621) / 10) * 10;
-                    return { label: `${miladiDecade} - ${shamsiDecade}`, sortValue: miladiDecade };
+                    return { label: `دهه ${miladiDecade}`, sortValue: miladiDecade };
                 }
-                
                 return { label: 'نامشخص', sortValue: 9999 };
             }
 
-            const decadeCounts = {};
-            const decadeSortValues = {};
-            
+            const decadeDetails = {};
             data.forEach(book => {
-                const bucket = categorizePublicationDate(book.originalPubDate);
-                if (bucket.label === 'نامشخص') return; 
-                
-                decadeCounts[bucket.label] = (decadeCounts[bucket.label] || 0) + 1;
-                decadeSortValues[bucket.label] = bucket.sortValue;
+                const { label, sortValue } = categorizePublicationDate(book.originalPubDate);
+                if (!decadeDetails[label]) {
+                    decadeDetails[label] = {
+                        label,
+                        sortValue,
+                        count: 0,
+                        uniqueWorks: new Set(),
+                        worksMap: {}
+                    };
+                }
+                decadeDetails[label].count += 1;
+                const workKey = `${book.baseTitle}|||${book.author}`;
+                decadeDetails[label].uniqueWorks.add(workKey);
+                if (!decadeDetails[label].worksMap[workKey]) {
+                    decadeDetails[label].worksMap[workKey] = {
+                        title: book.baseTitle,
+                        author: book.author,
+                        reads: 0
+                    };
+                }
+                decadeDetails[label].worksMap[workKey].reads += 1;
             });
 
-            const sortedDecades = Object.keys(decadeCounts).sort((a, b) => decadeSortValues[a] - decadeSortValues[b]);
-            const decadeData = sortedDecades.map(label => decadeCounts[label]);
+            const sortedDecades = Object.values(decadeDetails)
+                .map(d => ({
+                    label: d.label,
+                    sortValue: d.sortValue,
+                    count: d.count,
+                    uniqueCount: d.uniqueWorks.size,
+                    works: Object.values(d.worksMap).sort((a, b) => (b.reads - a.reads) || a.title.localeCompare(b.title, 'fa'))
+                }))
+                .sort((a, b) => a.sortValue - b.sortValue);
 
             const pubDecadeCtx = document.getElementById('publicationDecadeChart')?.getContext('2d');
             if (pubDecadeCtx) {
-                let gradient = pubDecadeCtx.createLinearGradient(0, 0, 0, 400);
-                gradient.addColorStop(0, 'rgba(244, 63, 94, 0.85)'); 
-                gradient.addColorStop(1, 'rgba(244, 63, 94, 0.1)');
+                const gradient = pubDecadeCtx.createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, 'rgba(245, 158, 11, 0.9)');
+                gradient.addColorStop(1, 'rgba(217, 119, 6, 0.35)');
 
                 new Chart(pubDecadeCtx, {
                     type: 'bar',
                     data: {
-                        labels: sortedDecades,
+                        labels: sortedDecades.map(d => d.label),
                         datasets: [{
-                            label: 'تعداد کتاب‌ها',
-                            data: decadeData,
+                            label: 'تعداد مطالعه',
+                            data: sortedDecades.map(d => d.count),
                             backgroundColor: gradient,
-                            borderColor: '#e11d48', 
+                            borderColor: '#d97706',
                             borderWidth: 1.5,
-                            borderRadius: 6,
-                            hoverBackgroundColor: '#be123c' 
+                            borderRadius: 5,
+                            hoverBackgroundColor: '#b45309'
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: { 
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                                titleFont: { size: 14, family: "'Vazirmatn', sans-serif" },
-                                bodyFont: { size: 13, family: "'Vazirmatn', sans-serif" },
-                                padding: 12,
-                                cornerRadius: 8,
-                                callbacks: {
-                                    title: (context) => context[0].label,
-                                    label: (context) => ` ${context.raw} اثر ادبی در این برهه نوشته شده`
-                                }
+                                enabled: false,
+                                external: (context) => renderRichExternalTooltip(context, (dataPoint) => {
+                                    const entry = sortedDecades[dataPoint.dataIndex];
+                                    if (!entry) return '';
+
+                                    const rows = entry.works.map(w => ({
+                                        label: `${w.title} (${w.author})`,
+                                        valueHTML: w.reads > 1 ? `${w.reads} بار خوانش` : '۱ کتاب'
+                                    }));
+
+                                    return buildLuxTooltipHTML({
+                                        title: entry.label,
+                                        badge: `${entry.count} مطالعه · ${entry.uniqueCount} اثر`,
+                                        badgeClass: 'bg-amber-500/20 text-amber-200',
+                                        rows,
+                                        accentClass: 'text-amber-300'
+                                    });
+                                })
                             }
                         },
-                        scales: { 
-                            y: { 
-                                beginAtZero: true, 
-                                ticks: { stepSize: 1, font: { family: "'Vazirmatn', sans-serif" } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 5, font: { family: "'Vazirmatn', sans-serif" } },
                                 grid: { color: '#f1f5f9' }
                             },
-                            x: { 
-                                ticks: { 
-                                    autoSkip: false, 
-                                    maxRotation: 45, 
-                                    minRotation: 45,
+                            x: {
+                                ticks: {
+                                    autoSkip: false,
+                                    maxRotation: 45,
+                                    minRotation: 0,
                                     font: { size: 11, family: "'Vazirmatn', sans-serif" }
                                 },
                                 grid: { display: false }
@@ -2815,16 +3012,34 @@
             }
         }
 
-        // نمودار ساعات مطالعه ماهانه
+        // نمودار ساعات مطالعه ماهانه (با Tooltip فاخر و یکپارچه)
         function createReadingHoursChart() {
-            const labels = Object.keys(readingHoursData);
+            const monthKeys = Object.keys(readingHoursData);
             const dataValues = Object.values(readingHoursData);
+            const totalAllHours = dataValues.reduce((sum, v) => sum + (v || 0), 0);
 
-            const displayLabels = labels.map(key => {
+            const booksCountByMonth = globalProcessedBooks.reduce((acc, book) => {
+                if (book.year && book.month) {
+                    const key = `${book.year}/${book.month}`;
+                    acc[key] = (acc[key] || 0) + 1;
+                }
+                return acc;
+            }, {});
+
+            const displayLabels = monthKeys.map(key => {
                 const parts = key.split('/');
                 if (parts.length === 2) {
                     const monthIndex = parseInt(parts[1]) - 1;
                     return `${JALALI_MONTHS[monthIndex]} ${parts[0].substring(2)}`; 
+                }
+                return key;
+            });
+
+            const fullLabels = monthKeys.map(key => {
+                const parts = key.split('/');
+                if (parts.length === 2) {
+                    const monthIndex = parseInt(parts[1]) - 1;
+                    return `${JALALI_MONTHS[monthIndex]} ${parts[0]}`;
                 }
                 return key;
             });
@@ -2857,17 +3072,34 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
                         plugins: { 
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                                titleFont: { size: 14, family: "'Vazirmatn', sans-serif" },
-                                bodyFont: { size: 13, family: "'Vazirmatn', sans-serif" },
-                                padding: 12,
-                                cornerRadius: 8,
-                                callbacks: {
-                                    label: (context) => ` ${context.raw} ساعت`
-                                }
+                                enabled: false,
+                                external: (context) => renderRichExternalTooltip(context, (dataPoint) => {
+                                    const idx = dataPoint.dataIndex;
+                                    const monthKey = monthKeys[idx];
+                                    const hours = dataValues[idx] || 0;
+                                    const booksCnt = booksCountByMonth[monthKey] || 0;
+                                    const dailyAvg = hours > 0 ? (hours / 30).toFixed(1).replace('.', '/') : '۰';
+                                    const sharePct = (totalAllHours > 0 && hours > 0) ? ((hours / totalAllHours) * 100).toFixed(1).replace('.', '/') : '۰';
+
+                                    const rows = [
+                                        { label: 'مجموع مطالعه ماه', valueHTML: `${hours} ساعت` },
+                                        { label: 'میانگین روزانه', valueHTML: `${dailyAvg} ساعت` },
+                                        { label: 'کتاب‌های ثبت‌شده در ماه', valueHTML: `${booksCnt} مطالعه` },
+                                        { label: 'سهم از کل ساعات مطالعه', valueHTML: `${sharePct}٪` }
+                                    ];
+
+                                    return buildLuxTooltipHTML({
+                                        title: fullLabels[idx] || monthKey,
+                                        badge: `${hours} ساعت`,
+                                        badgeClass: 'bg-indigo-500/20 text-indigo-200',
+                                        rows,
+                                        accentClass: 'text-indigo-300'
+                                    });
+                                })
                             }
                         },
                         scales: { 
