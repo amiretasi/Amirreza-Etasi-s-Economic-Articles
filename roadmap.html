@@ -182,8 +182,12 @@
             padding: 0.75rem 0.9rem;
             box-shadow: 0 18px 30px -10px rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(6px);
-            max-width: min(880px, calc(100vw - 1.5rem));
+            max-width: min(960px, calc(100vw - 1.5rem));
+            max-height: calc(100vh - 5.5rem);
             width: max-content;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            overflow-y: auto;
             font-family: 'Vazirmatn', sans-serif;
             text-align: right;
             line-height: 1.5;
@@ -1099,7 +1103,17 @@
 
         const PERSIAN_ORDINALS = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
 
-        // نگاشت لینک صفحه نویسندگان (قابل ویرایش مستقیم در صورت داشتن آدرس‌های اختصاصی)
+        // لینک صفحات اختصاصی نویسندگان (دقیقاً مطابق کد قبلی شما)
+        const customAuthorPages = {
+            'لئو تولستوی': 'tolstoy.html',
+            'فئودور داستایوفسکی': 'dostoevsky.html',
+            'ژان پل سارتر': 'sartre.html',
+            'آلبر کامو': 'camus.html',
+            'افلاطون': 'plato.html',
+            'میخائیل بولگاکف': 'bulgakov.html'
+        };
+
+        // نگاشت لینک ویکی‌پدیای فارسی برای سایر نویسندگان
         const authorLinks = {
             'مولانا': 'https://fa.wikipedia.org/wiki/%D9%85%D9%88%D9%84%D9%88%DB%8C',
             'حافظ شیرازی': 'https://fa.wikipedia.org/wiki/%D8%AD%D8%A7%D9%81%D8%B8',
@@ -1111,7 +1125,6 @@
             'اروین یالوم': 'https://fa.wikipedia.org/wiki/%D8%A7%D8%B1%D9%88%DB%8C%D9%86_%D8%AF%DB%8C._%DB%8C%D8%A7%D9%84%D9%88%D9%85',
             'اف اسکات فیتزجرالد': 'https://fa.wikipedia.org/wiki/%D8%A7%D9%81._%D8%A7%D8%B3%DA%A9%D8%A7%D8%AA_%D9%81%DB%8C%D8%AA%D8%B2%D8%AC%D8%B1%D8%A7%D9%84%D8%AF',
             'جی دی سلینجر': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%AF%DB%8C._%D8%B3%D9%84%DB%8C%D9%86%D8%AC%D8%B1',
-            'ژان پل سارتر': 'https://fa.wikipedia.org/wiki/%DA%98%D8%A7%D9%86-%D9%BE%D9%84_%D8%B3%D8%A7%D8%B1%D8%AA%D8%B1',
             'ژان کلود کریر': 'https://fa.wikipedia.org/wiki/%DA%98%D8%A7%D9%86-%DA%A9%D9%84%D9%88%D8%AF_%DA%A9%D8%B1%DB%8C%D8%B1',
             'تامس دی‌کوئینسی': 'https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B3_%D8%AF%DA%A9%D9%88%D8%A6%DB%8C%D9%86%D8%B3%DB%8C',
             'جی. آر. آر. تالکین': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%A2%D8%B1._%D8%A2%D8%B1._%D8%AA%D8%A7%D9%84%DA%A9%DB%8C%D9%86'
@@ -1121,17 +1134,23 @@
         function getAuthorUrl(author) {
             const cleanName = String(author || '').trim();
             if (!cleanName || cleanName === 'نامشخص') return null;
+            if (customAuthorPages[cleanName]) return customAuthorPages[cleanName];
             if (authorLinks[cleanName]) return authorLinks[cleanName];
             return 'https://fa.wikipedia.org/wiki/' + encodeURIComponent(cleanName.replace(/\s+/g, '_'));
         }
 
-        // ساخت تگ لینک کلیک‌پذیر برای نام نویسنده (بازشدن در تب جدید بدون تداخل با آکاردئون)
+        // ساخت تگ لینک کلیک‌پذیر برای نام نویسنده (صفحات اختصاصی شما با استایل نیلی، و سایر نویسندگان به ویکی‌پدیا در تب جدید)
         function renderAuthorLink(author, extraClass = '') {
             const cleanName = String(author || 'نامشخص').trim();
             const url = getAuthorUrl(cleanName);
             if (!url) return escapeHTML(cleanName);
+
+            if (customAuthorPages[cleanName]) {
+                return `<a href="${escapeHTML(url)}" class="text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" onclick="event.stopPropagation()" title="صفحه اختصاصی ${escapeHTML(cleanName)}">${escapeHTML(cleanName)}</a>`;
+            }
+
             const linkClass = extraClass || 'text-teal-700 hover:text-teal-900 hover:underline underline-offset-4 decoration-teal-400 transition-colors';
-            return `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="${linkClass}" title="باز کردن صفحه ${escapeHTML(cleanName)} در تب جدید">${escapeHTML(cleanName)}</a>`;
+            return `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="${linkClass}" title="باز کردن صفحه ویکی‌پدیای ${escapeHTML(cleanName)} در تب جدید">${escapeHTML(cleanName)}</a>`;
         }
 
         let mustReadSortColumn = 'id';
@@ -2291,7 +2310,6 @@
             });
         }
 
-        // پاکسازی رشته‌های متنی پیش از درج در HTML
         function escapeHTML(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -2301,12 +2319,19 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // ساختار یکپارچه و فاخر ردیف‌های Tooltip (دقیقاً مشابه فرمت روسیه، حداکثر ۱۱ ردیف در هر ستون و تقسیم خودکار به چند ستون)
+        // ساختار یکپارچه و فاخر ردیف‌های Tooltip (دقیقاً مشابه فرمت روسیه، با محاسبه هوشمند ستون‌ها برای جلوگیری از بیرون‌زدگی)
         const MAX_TOOLTIP_ROWS_PER_COL = 11;
 
         function buildLuxRowsGridHTML(rows, accentClass = 'text-sky-300') {
             if (!rows || rows.length === 0) return '';
-            const colCount = Math.ceil(rows.length / MAX_TOOLTIP_ROWS_PER_COL);
+
+            // محاسبه دقیق تعداد ستون‌های مجاز متناسب با عرض صفحه تا هیچ ردیفی از کادر بیرون نزند
+            const availWidth = Math.max(240, Math.min(960, window.innerWidth - 24) - 30);
+            const colMinWidth = 190;
+            const colGap = 8;
+            const maxColsFit = Math.max(1, Math.min(4, Math.floor((availWidth + colGap) / (colMinWidth + colGap))));
+            const desiredCols = Math.ceil(rows.length / MAX_TOOLTIP_ROWS_PER_COL);
+            const colCount = Math.max(1, Math.min(maxColsFit, desiredCols));
             const rowsPerCol = Math.ceil(rows.length / colCount);
             const columns = [];
 
@@ -2314,17 +2339,24 @@
                 columns.push(rows.slice(i, i + rowsPerCol));
             }
 
+            const maxColWidth = Math.floor((availWidth - (colCount - 1) * colGap) / colCount);
+            const trackMin = Math.min(colMinWidth, maxColWidth);
+
             const colsHTML = columns.map(col => {
                 const itemsHTML = col.map(row => `
-                    <div class="flex items-center justify-between gap-4 bg-slate-800/80 border border-slate-700/80 rounded-md px-2.5 py-1 text-xs">
-                        <span class="text-slate-100 font-medium truncate max-w-[195px]">${escapeHTML(row.label)}</span>
-                        <span class="${row.accentClass || accentClass} font-bold whitespace-nowrap">${row.valueHTML}</span>
+                    <div class="flex items-center justify-between gap-3 bg-slate-800/80 border border-slate-700/80 rounded-md px-2.5 py-1 text-xs min-w-0">
+                        <span class="text-slate-100 font-medium truncate">${escapeHTML(row.label)}</span>
+                        <span class="${row.accentClass || accentClass} font-bold whitespace-nowrap shrink-0">${row.valueHTML}</span>
                     </div>
                 `).join('');
-                return `<div class="flex flex-col gap-1 min-w-[205px] flex-1">${itemsHTML}</div>`;
+                return `<div class="flex flex-col gap-1 min-w-0">${itemsHTML}</div>`;
             }).join('');
 
-            return `<div class="flex flex-wrap sm:flex-nowrap items-start gap-2">${colsHTML}</div>`;
+            const gridTemplate = colCount === 1
+                ? `minmax(${trackMin}px, ${availWidth}px)`
+                : `repeat(${colCount}, minmax(${trackMin}px, ${maxColWidth}px))`;
+
+            return `<div class="grid items-start gap-2 w-full" style="grid-template-columns: ${gridTemplate};">${colsHTML}</div>`;
         }
 
         function buildLuxTooltipHTML({ title, subtitle = '', badge = '', badgeClass = 'bg-sky-500/20 text-sky-200', description = '', rows = [], accentClass = 'text-sky-300', footerNote = '' }) {
@@ -2377,7 +2409,8 @@
             containerEl.style.zIndex = '40';
 
             const dataPoint = tooltip.dataPoints[0];
-            const cacheKey = `${chart.canvas.id}:${chart.canvas.dataset.mode || ''}:${dataPoint.dataIndex}`;
+            const widthBucket = Math.round(window.innerWidth / 50);
+            const cacheKey = `${chart.canvas.id}:${chart.canvas.dataset.mode || ''}:${dataPoint.dataIndex}:${widthBucket}`;
             if (tooltipEl.dataset.lastKey !== cacheKey) {
                 tooltipEl.innerHTML = buildHTML(dataPoint);
                 tooltipEl.dataset.lastKey = cacheKey;
