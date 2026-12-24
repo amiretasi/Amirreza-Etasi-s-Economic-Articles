@@ -516,8 +516,14 @@
             '1405/12': 0    // اسفند 1405
         };
 
-        // داده‌های کامل کتاب‌های مطالعه شده (۳۱۸ رکورد)
+        // داده‌های کامل کتاب‌های مطالعه شده (۳۲۴ رکورد)
         const booksData = [
+            { id: 324, title: 'کلود ولگرد', author: 'ویکتور هوگو', translator: 'محمد قاضی', originalPubDate: '۱۸۳۴', readYear: '1405/10/04', genre: 'رمان', nationality: 'فرانسه' },
+            { id: 323, title: 'دعوت به مراسم گردن‌زنی', author: 'ولادیمیر نابوکوف', translator: 'احمد اخوت', originalPubDate: '۱۹۳۸', readYear: '1405/10/03', genre: 'رمان', nationality: 'روسیه' },
+            { id: 322, title: 'آخرین روز یک محکوم', author: 'ویکتور هوگو', translator: 'محمد قاضی', originalPubDate: '۱۸۲۹', readYear: '1405/10/02', genre: 'رمان', nationality: 'فرانسه' },
+            { id: 321, title: 'انسان در جستجوی معنا', author: 'ویکتور فرانکل', translator: 'نهضت صالحیان', originalPubDate: '۱۹۴۶', readYear: '1405/10/01', genre: 'روان‌شناسی', nationality: 'اتریش' },
+            { id: 320, title: 'گیرنده شناخته نشد', author: 'کاترین کرسمن تیلور', translator: 'بهمن دارالشفایی', originalPubDate: '۱۹۳۸', readYear: '1405/09/30', genre: 'داستان کوتاه', nationality: 'آمریکا' },
+            { id: 319, title: 'شرط‌بندی', author: 'آنتون چخوف', translator: 'سروژ استپانیان', originalPubDate: '۱۸۸۹', readYear: '1405/09/30', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 318, title: 'در باب قتل', author: 'تامس دی‌کوئینسی', translator: 'نصراله مرادیانی', originalPubDate: '۱۸۲۷', readYear: '1405/10/01', genre: 'جستار و نقد ادبی', nationality: 'انگلیس' },
             { id: 317, title: 'داستان‌های بلکین', author: 'الکساندر پوشکین', translator: 'حمیدرضا آتش‌برآب', originalPubDate: '۱۸۳۱', readYear: '1405/09/29', genre: 'داستان کوتاه', nationality: 'روسیه' },
             { id: 316, title: 'در کمال خونسردی', author: 'ترومن کاپوتی', translator: 'نصراله مرادیانی', originalPubDate: '۱۹۶۶', readYear: '1405/09/29', genre: 'رمان', nationality: 'آمریکا' },
@@ -847,7 +853,7 @@
             272, 273, 274, 275, 276, 277, 278, 279, 280, 282, 284, 285, 286, 289, 290, 291, 292, 293, 
             295, 296, 297, 298, 299, 300, 301,
             302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 
-            313, 314, 315, 316, 317, 318
+            313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324
         ]);
 
         // امتیازات ستاره‌ای (۱ تا ۵ ستاره) برای کتاب‌ها بر اساس شماره ردیف
@@ -868,7 +874,7 @@
             261: 4, 262: 2, 263: 5, 264: 5, 265: 4, 266: 5, 267: 1, 268: 3, 269: 5, 270: 5, 271: 3, 272: 3, 273: 3, 274: 4, 275: 5, 276: 3, 277: 1, 278: 3, 279: 5, 280: 3,
             281: 5, 282: 3, 283: 5, 284: 4, 285: 4, 286: 3, 287: 5, 289: 5, 290: 2, 291: 5, 292: 3, 293: 3, 294: 5, 295: 5, 296: 3, 297: 4, 298: 3, 299: 3, 300: 3, 301: 5,
             302: 5, 303: 4, 304: 4, 305: 4, 306: 5, 307: 5, 308: 5, 309: 4, 310: 5, 311: 5, 312: 5, 313: 2, 314: 5,
-            315: 4, 316: 3, 317: 5, 318: 3
+            315: 4, 316: 3, 317: 5, 318: 3, 319: 5, 320: 5, 321: 4, 322: 5, 323: 5, 324: 5
         };
 
         // داده‌های کتاب‌های در حال مطالعه
@@ -1038,7 +1044,6 @@
             { id: 159, title: 'پول', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 520, genre: 'رمان', nationality: 'فرانسه' },
             { id: 160, title: 'شاهکار', author: 'امیل زولا', translator: 'علی‌اکبر معصوم‌بیگی', publisher: 'نگاه', pages: 490, genre: 'رمان', nationality: 'فرانسه' },
             { id: 161, title: 'لولیتا', author: 'ولادیمیر نابوکوف', translator: 'اکرم پدرام‌نیا', publisher: 'زریاب', pages: 420, genre: 'رمان', nationality: 'روسیه' },
-            { id: 162, title: 'دعوت به مراسم گردن‌زنی', author: 'ولادیمیر نابوکوف', translator: 'احمد اخوت', publisher: 'فردا', pages: 250, genre: 'رمان', nationality: 'روسیه' },
             { id: 163, title: 'دفاع لوژین', author: 'ولادیمیر نابوکوف', translator: 'رضا رضایی', publisher: 'نشر نی', pages: 280, genre: 'رمان', nationality: 'روسیه' },
             { id: 164, title: 'ابشالوم، ابشالوم!', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 470, genre: 'رمان', nationality: 'آمریکا' },
             { id: 165, title: 'روشنایی ماه اوت', author: 'ویلیام فاکنر', translator: 'صالح حسینی', publisher: 'نیلوفر', pages: 520, genre: 'رمان', nationality: 'آمریکا' },
@@ -1068,7 +1073,6 @@
             { id: 189, title: 'مرگ قسطی', author: 'لویی فردینان سلین', translator: 'مهدی سحابی', publisher: 'مرکز', pages: 680, genre: 'رمان', nationality: 'فرانسه' },
             { id: 190, title: 'گارد سفید', author: 'میخائیل بولگاکف', translator: 'پروانه فخام‌زاده', publisher: 'نشر نو', pages: 410, genre: 'رمان', nationality: 'روسیه' },
             { id: 191, title: 'مرفین', author: 'میخائیل بولگاکف', translator: 'بابک شهاب', publisher: 'بیدگل', pages: 110, genre: 'داستان کوتاه', nationality: 'روسیه' },
-            { id: 192, title: 'انسان در جستجوی معنا', author: 'ویکتور فرانکل', translator: 'نهضت صالحیان', publisher: 'درسا', pages: 210, genre: 'روان‌شناسی', nationality: 'اتریش' },
             { id: 193, title: 'انسان خردمند', author: 'یووال نوح هراری', translator: 'نیک گرگین', publisher: 'فرهنگ نشر نو', pages: 620, genre: 'جامعه‌شناسی', nationality: 'اسرائیل' },
             { id: 194, title: 'تاریخ جنون', author: 'میشل فوکو', translator: 'فاطمه ولیانی', publisher: 'هرمس', pages: 410, genre: 'فلسفه', nationality: 'فرانسه' },
             { id: 195, title: 'مراقبت و تنبیه', author: 'میشل فوکو', translator: 'نیکو سرخوش', publisher: 'نشر نی', pages: 430, genre: 'فلسفه', nationality: 'فرانسه' },
@@ -1127,6 +1131,7 @@
             'جی دی سلینجر': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%AF%DB%8C._%D8%B3%D9%84%DB%8C%D9%86%D8%AC%D8%B1',
             'ژان کلود کریر': 'https://fa.wikipedia.org/wiki/%DA%98%D8%A7%D9%86-%DA%A9%D9%84%D9%88%D8%AF_%DA%A9%D8%B1%DB%8C%D8%B1',
             'تامس دی‌کوئینسی': 'https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D9%85%D8%B3_%D8%AF%DA%A9%D9%88%D8%A6%DB%8C%D9%86%D8%B3%DB%8C',
+            'کاترین کرسمن تیلور': 'https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%AA%D8%B1%DB%8C%D9%86_%D8%AA%DB%8C%D9%84%D9%88%D8%B1',
             'جی. آر. آر. تالکین': 'https://fa.wikipedia.org/wiki/%D8%AC%DB%8C._%D8%A2%D8%B1._%D8%A2%D8%B1._%D8%AA%D8%A7%D9%84%DA%A9%DB%8C%D9%86'
         };
 
@@ -1189,6 +1194,7 @@
         // نگاشت استاندارد هر عنوان به گونه ادبی دقیق و زیرژانر
         const LITERARY_CLASSIFICATION_MAP = {
             // رمان بلند (Novel)
+            'دعوت به مراسم گردن‌زنی': { standardGenre: 'رمان بلند', subGenre: 'پادآرمان‌شهر / فراداستان' },
             'تصویر دوریان گری': { standardGenre: 'رمان بلند', subGenre: 'گوتیک / فلسفی' },
             'به سوی فانوس دریایی': { standardGenre: 'رمان بلند', subGenre: 'مدرنیسم / جریان سیال ذهن' },
             'نون والقلم': { standardGenre: 'رمان بلند', subGenre: 'تمثیل سیاسی / نقالانه' },
@@ -1239,6 +1245,7 @@
             'تهوع': { standardGenre: 'رمان بلند', subGenre: 'اگزیستانسیالیسم / فلسفی' },
 
             // رمان کوتاه / ناولا (Novella)
+            'کلود ولگرد': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'اجتماعی / اعتراضی' },
             'دختر پرتقالی': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'فلسفی / عاشقانه' },
             'تنگنا': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'اگزیستانسیال / روان‌شناختی' },
             'آخرین روز یک محکوم': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'اجتماعی / اعتراضی' },
@@ -1282,6 +1289,8 @@
             'سقوط': { standardGenre: 'رمان کوتاه (ناولا)', subGenre: 'فلسفی / اگزیستانسیال' },
 
             // داستان کوتاه / مجموعه داستان (Short Story)
+            'شرط‌بندی': { standardGenre: 'داستان کوتاه', subGenre: 'فلسفی / اخلاقی' },
+            'گیرنده شناخته نشد': { standardGenre: 'داستان کوتاه', subGenre: 'نامه‌نگارانه / ضد فاشیسم' },
             'داستان‌های بلکین': { standardGenre: 'داستان کوتاه', subGenre: 'مجموعه داستان / کلاسیک روسی' },
             'دشمنان': { standardGenre: 'داستان کوتاه', subGenre: 'رئالیسم روان‌شناختی' },
             'رویای آدم مضحک': { standardGenre: 'داستان کوتاه', subGenre: 'فلسفی / خیالی' },
@@ -1453,6 +1462,7 @@
             'مصائب حلاج': { standardGenre: 'عرفان و تصوف', subGenre: 'تاریخ و پژوهش تصوف' },
 
             // روان‌شناسی و روان‌کاوی (Psychology)
+            'انسان در جستجوی معنا': { standardGenre: 'روان‌شناسی و روان‌کاوی', subGenre: 'معنادرمانی / خاطرات' },
             'موسی و یکتاپرستی': { standardGenre: 'روان‌شناسی و روان‌کاوی', subGenre: 'روان‌کاوی فرهنگ و دین' },
             'سه رساله در مورد مسائل جنسی': { standardGenre: 'روان‌شناسی و روان‌کاوی', subGenre: 'روان‌کاوی کلاسیک' },
             'تفکر، سریع و آهسته': { standardGenre: 'روان‌شناسی و روان‌کاوی', subGenre: 'روان‌شناسی شناختی' },
